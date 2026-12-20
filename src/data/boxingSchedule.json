@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-30",
+  "updatedAt": "2026-12-20",
   "note": "ボクシングは安定した無料APIが無いため、試合結果はGitHub Actions(scripts/update-boxing-data.mjs)が毎日、選手本人のWikipedia記事の戦績表からAI(Gemma)に読み取らせて反映しています(相手の名前・日付・試合方法の数字が記事に書かれているか、勝敗が両選手の記事で一致するかを確かめたものだけ)。今後の試合の追加と、引き分け・無効試合・中止は自動では反映しないので手動で直すこと。",
   "results": [
     {
@@ -162,6 +162,14 @@
       "fighters": ["Agit Kabayel", "Nelson Hysa"],
       "winner": "Agit Kabayel",
       "method": "TKO(2回2分42秒)"
+    },
+    {
+      "date": "2026-12-19",
+      "venue": "Belfast, Northern Ireland",
+      "cardName": "Anthony Cacace vs Nick Ball（WBA世界スーパーフェザー級タイトルマッチ、カケースの初防衛戦）",
+      "fighters": ["Anthony Cacace", "Nick Ball"],
+      "winner": "Anthony Cacace",
+      "method": "判定(Unanimous Decision, 12回)"
     }
   ],
   "fights": [
@@ -178,12 +186,6 @@
       "cardName": "Tyson Fury vs Anthony Joshua（ヘビー級、英国の元世界王者同士の初対決）",
       "fighters": ["Tyson Fury", "Anthony Joshua"],
       "broadcast": "Netflix"
-    },
-    {
-      "date": "2026-12-19",
-      "venue": "Belfast, Northern Ireland",
-      "cardName": "Anthony Cacace vs Nick Ball（WBA世界スーパーフェザー級タイトルマッチ、カケースの初防衛戦）",
-      "fighters": ["Anthony Cacace", "Nick Ball"]
     }
   ]
 }
