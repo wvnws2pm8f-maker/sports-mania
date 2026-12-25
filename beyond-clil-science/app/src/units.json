@@ -1,0 +1,27 @@
+[
+  {
+    "id": "plant",
+    "tab": "植物編",
+    "title": "Project: Botanical Archive",
+    "lead": "植物の体に残された証拠から、見えない法則と生き残り戦略を逆算する。",
+    "scope": "中1・2 生物｜植物の観察・分類・つくりと働き",
+    "art": "leaf",
+    "colors": { "field": "#17452b", "soft": "#dcebc9", "accent": "#b92f52" },
+    "blocks": {}
+  },
+  {
+    "id": "geology",
+    "tab": "地学編",
+    "title": "大地の変化",
+    "lead": "火山、地震、地層。足もとの石に刻まれた地球のメカニズムを読み解く。",
+    "scope": "中1 地学｜大地の変化",
+    "art": "strata",
+    "colors": { "field": "#5a2418", "soft": "#f3dcc4", "accent": "#0f6f7c" },
+    "blocks": {
+      "1": "火と石の暗号",
+      "2": "揺れる大地のルール",
+      "3": "石に刻まれた歴史書",
+      "4": "統合"
+    }
+  }
+]

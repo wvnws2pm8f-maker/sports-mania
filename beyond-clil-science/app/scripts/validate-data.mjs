@@ -1,0 +1,85 @@
+// lenses.json と 各単元の episodes.json が DESIGN_RULES.md 第5章のスキーマに合っているか調べる。
+// エラー(❌)があれば公開用ビルドを止める。注意(⚠️)は設計ルールの確認をうながすだけで、止めない。
+import fs from 'node:fs'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
+const errors = []
+const warns = []
+
+function read(rel) {
+  try { return JSON.parse(fs.readFileSync(path.join(root, rel), 'utf8')) } catch (e) { errors.push(`${rel}: 読み込めません（${e.message}）`) }
+}
+
+const lensIds = new Set((read('lenses.json')?.lenses ?? []).map((l) => l.id))
+if (lensIds.size !== 7) errors.push(`lenses.json: レンズは7つ必要です（現在${lensIds.size}）`)
+
+const ALLOWED = {
+  comparison_card: ['card', 'fill_in'],
+  stepped_hints: ['hint', 'fill_in'],
+  matching: ['match_item', 'choices', 'extend']
+}
+const FIELDS = { card: ['label', 'detail'], hint: ['text'], fill_in: ['template'], match_item: ['item'], choices: ['options'], extend: ['text'] }
+
+const text = (v) => typeof v === 'string' && v.trim() !== ''
+const list = (v) => Array.isArray(v) && v.length > 0 && v.every(text)
+
+const dirs = fs.readdirSync(root).filter((d) => fs.existsSync(path.join(root, d, 'episodes.json')))
+for (const dir of dirs) {
+  const rel = `${dir}/episodes.json`
+  const eps = read(rel)
+  if (!eps) continue
+  if (!Array.isArray(eps)) { errors.push(`${rel}: 全体を [ ] で囲んだ配列にしてください`); continue }
+  const seen = new Set()
+  let sinceEnglish = 0
+  for (const [i, e] of eps.entries()) {
+    const at = `${rel} Ep.${e.episode_id ?? `（${i + 1}番目）`}`
+    const need = (ok, field) => ok || errors.push(`${at}: ${field} がない、または形式がちがいます`)
+    need(Number.isInteger(e.episode_id), 'episode_id')
+    if (seen.has(e.episode_id)) errors.push(`${at}: episode_id が重複しています`)
+    seen.add(e.episode_id)
+    need(Number.isInteger(e.block), 'block')
+    need(text(e.title), 'title')
+    need(text(e.unit), 'unit')
+    need(text(e.step1_riddle?.en), 'step1_riddle.en')
+    need(text(e.step1_riddle?.ja), 'step1_riddle.ja')
+    need(list(e.step2_verification), 'step2_verification')
+    need(text(e.step3_puzzle?.title), 'step3_puzzle.title')
+    need(text(e.step3_puzzle?.prompt), 'step3_puzzle.prompt')
+    need(list(e.step3_puzzle?.key_knowledge), 'step3_puzzle.key_knowledge')
+    const ids = e.step4_clil?.recommended_lens_ids
+    need(Array.isArray(ids) && ids.length > 0 && ids.every((x) => lensIds.has(x)), 'step4_clil.recommended_lens_ids')
+    need(list(e.step4_clil?.recommended_frames), 'step4_clil.recommended_frames')
+    need(text(e.step4_clil?.example_output), 'step4_clil.example_output')
+    for (const lv of ['lv1', 'lv2', 'lv3']) need(text(e.exercises?.[lv]?.q) && text(e.exercises?.[lv]?.a), `exercises.${lv}`)
+    need(text(e.communication_gallery?.prompt), 'communication_gallery.prompt')
+
+    const c = e.culture_bonus_riddle ?? {}
+    need(typeof c.is_english_challenge === 'boolean', 'culture_bonus_riddle.is_english_challenge')
+    for (const f of ['question', 'answer', 'real_world_connection']) need(text(c[f]), `culture_bonus_riddle.${f}`)
+    const allowed = ALLOWED[c.scaffold_type]
+    need(allowed, 'culture_bonus_riddle.scaffold_type')
+    need(Array.isArray(c.scaffolds) && c.scaffolds.length > 0, 'culture_bonus_riddle.scaffolds')
+    const sc = Array.isArray(c.scaffolds) ? c.scaffolds : []
+    for (const s of sc) {
+      if (allowed && !allowed.includes(s.type)) errors.push(`${at}: scaffolds の type "${s.type}" は ${c.scaffold_type} では使えません（${allowed.join(' / ')}）`)
+      for (const f of FIELDS[s.type] ?? []) need(f === 'options' ? list(s[f]) : text(s[f]), `scaffolds(${s.type}).${f}`)
+    }
+    if (c.scaffold_type === 'matching') {
+      const options = sc.find((s) => s.type === 'choices')?.options ?? []
+      need(options.length > 0 && sc.some((s) => s.type === 'match_item'), 'scaffolds の match_item と choices')
+      if (options.length === 2) warns.push(`${at}: マッチングの選択肢が2つだけです（第3章NG3「2択」に近い形）`)
+      if (!sc.some((s) => s.type === 'extend')) warns.push(`${at}: matching に「思考を伸ばす1行」(extend) がありません`)
+    }
+    if (c.scaffold_type === 'comparison_card' && sc.filter((s) => s.type === 'card').length < 2) errors.push(`${at}: comparison_card にはカードが2枚必要です`)
+    if (c.is_english_challenge) sinceEnglish = 0
+    else if (++sinceEnglish === 5) warns.push(`${at}: 英語チャレンジが5話以上ありません（目安は3〜4話に1回）`)
+  }
+  console.log(`${rel}: ${eps.length}話`)
+}
+
+warns.forEach((w) => console.log(`⚠️  ${w}`))
+errors.forEach((e) => console.error(`❌ ${e}`))
+console.log(errors.length ? `\n${errors.length}件のエラーがあります。` : '\nスキーマのエラーはありません。')
+process.exit(errors.length ? 1 : 0)

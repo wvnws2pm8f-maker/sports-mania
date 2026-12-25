@@ -1,0 +1,95 @@
+{
+  "lenses": [
+    {
+      "id": 1,
+      "icon": "🔍",
+      "name": "共通性・多様性",
+      "thinking_type": "比較・対比",
+      "prompt_ja": "何と同じで、何が違うか？ どんな観点で仲間分けできるか？",
+      "frames": [
+        { "id": "1A", "nuance": "基本・比較級", "template": "A is [形] than B." },
+        { "id": "1B", "nuance": "明確な対比", "template": "A is different from B because [理由]." },
+        { "id": "1C", "nuance": "対照", "template": "A [働き], but B [働き]." },
+        { "id": "1D", "nuance": "代替・戦略の比較", "template": "A uses [X] instead of [Y]." }
+      ]
+    },
+    {
+      "id": 2,
+      "icon": "⚖️",
+      "name": "量的・関係的／条件制御",
+      "thinking_type": "因果関係・理由",
+      "prompt_ja": "どの条件を変えると、結果がどう変わるか？ 原因と結果は何か？",
+      "frames": [
+        { "id": "2A", "nuance": "結論ファースト", "template": "[結果] because [理由]." },
+        { "id": "2B", "nuance": "原因→結果", "template": "[原因], so [結果]." },
+        { "id": "2C", "nuance": "仮説・条件の因果", "template": "If [条件], [結果]." },
+        { "id": "2D", "nuance": "不可欠性の強調", "template": "Without [必要なもの], [結果] cannot happen." }
+      ]
+    },
+    {
+      "id": 3,
+      "icon": "⏳",
+      "name": "時間的・空間的",
+      "thinking_type": "変化・プロセス",
+      "prompt_ja": "時間がたつとどう変化するか？ 拡大（ミクロ）や全体（マクロ）で見るとどうなるか？",
+      "frames": [
+        { "id": "3A", "nuance": "変化", "template": "[元の姿] becomes [変化後の姿]." },
+        { "id": "3B", "nuance": "時間経過＋変身", "template": "After [出来事], [元の姿] changes into [変化後の姿]." },
+        { "id": "3C", "nuance": "比例・連動", "template": "When [条件が変化], [結果] becomes [状態]." }
+      ]
+    },
+    {
+      "id": 4,
+      "icon": "⚙️",
+      "name": "構造と機能",
+      "thinking_type": "目的・機能",
+      "prompt_ja": "なぜこの形・配置になっているのか？ どんな役割を果たしているのか？",
+      "frames": [
+        { "id": "4A", "nuance": "役割の表現", "template": "[パーツ] helps [対象] to [動詞]." },
+        { "id": "4B", "nuance": "目的の不定詞", "template": "[主語] has [パーツ] to [目的]." },
+        { "id": "4C", "nuance": "本質と装飾の切り分け", "template": "[A] is for [本質], not [装飾]." }
+      ]
+    },
+    {
+      "id": 5,
+      "icon": "🔗",
+      "name": "システム・相互作用",
+      "thinking_type": "つながり・循環",
+      "prompt_ja": "全体と部分がどう連携して1つの植物というシステムを動かしているか？",
+      "frames": [
+        { "id": "5A", "nuance": "協働・システム", "template": "[A] and [B] work together to [全体の目的]." },
+        { "id": "5B", "nuance": "運搬・循環", "template": "[A] sends [物質] to [B] through [通り道]." },
+        { "id": "5C", "nuance": "相互依存", "template": "When [A] stops working, [B] cannot [働き]." }
+      ]
+    },
+    {
+      "id": 6,
+      "icon": "🎯",
+      "name": "トレードオフ・最適化",
+      "thinking_type": "戦略・バランス",
+      "prompt_ja": "限られたエネルギーの中で、何に投資し、何を省いたか？",
+      "frames": [
+        { "id": "6A", "nuance": "エネルギー配分", "template": "[生物] saves energy on [省いたもの] to make more [投資したもの]." },
+        { "id": "6B", "nuance": "環境への最適化", "template": "[選択A] is better for [環境・条件] than [選択B]." },
+        { "id": "6C", "nuance": "制約に基づく選択", "template": "Because [制約・理由], [生物] chooses [戦略]." }
+      ]
+    },
+    {
+      "id": 7,
+      "icon": "🛡️",
+      "name": "批判的思考・妥当性の検討",
+      "thinking_type": "根拠・反証",
+      "prompt_ja": "その主張は本当に正しいか？ どんな証拠が足りないか？",
+      "frames": [
+        { "id": "7A", "nuance": "思い込みの否定＋根拠", "template": "People think [誤解], but [根拠となる事実]." },
+        { "id": "7B", "nuance": "証拠に基づく反論", "template": "The data shows that [事実], not [誤解]." },
+        { "id": "7C", "nuance": "条件の不足・限界の指摘", "template": "We cannot say [結論] because we did not test [未確認条件]." },
+        { "id": "7D", "nuance": "確かな根拠の提示", "template": "[結論] is true because [観察・実験の証拠]." }
+      ]
+    }
+  ],
+  "real_world_bridge_frames": [
+    "This helps us to [社会の課題・生活での役立ち].",
+    "We can use this idea for [農業・医療・環境・防災など]."
+  ]
+}

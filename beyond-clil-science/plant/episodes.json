@@ -1,0 +1,710 @@
+[
+  {
+    "episode_id": 1,
+    "block": 1,
+    "title": "スケッチの暗号",
+    "unit": "身近な生物の観察・スケッチの基本",
+    "step1_riddle": {
+      "en": "I have two drawings of the same flower. One is full of beautiful shadows. The other has only thin lines and words. Which one saves the truth for 100 years?",
+      "ja": "同じ花を描いた2枚の絵がある。1枚は美しい影でいっぱい。もう1枚は細い線と言葉だけ。100年後に真実を残すのはどちらだ？"
+    },
+    "step2_verification": [
+      "校庭の植物を採集し、ルーペで観察する。",
+      "影をつけた絵と、1本の細い線＋気づきメモだけの科学スケッチを描き比べる。"
+    ],
+    "step3_puzzle": {
+      "title": "前任者が消した証拠",
+      "prompt": "影を塗りつぶしたことで「葉脈の傷」が消えた事実から、科学の記録に「必要なもの／不要なもの」を仕分ける。",
+      "key_knowledge": ["1本の細い線", "影をつけない", "対象を大きく中央に描く", "気づきメモ・日時・場所の記録"]
+    },
+    "step4_clil": {
+      "recommended_lens_ids": [1, 4, 7],
+      "recommended_frames": [
+        "A scientific sketch uses [X], not [Y].",
+        "We draw [X] to [目的].",
+        "If we add [Y], we cannot see [X]."
+      ],
+      "example_output": "A scientific sketch uses thin lines, not shadows. We draw thin lines to save the true shape."
+    },
+    "exercises": {
+      "lv1": { "q": "科学スケッチの正しい描き方として、線を何本で描き、影はどうすべきか？", "a": "1本の細い線で描き、影はつけない。" },
+      "lv2": { "q": "ルーペを使うとき、観察するものを動かさずにルーペを顔に近づけてから、対象物をどう動かすか？", "a": "対象物を前後に動かしてピントを合わせる。" },
+      "lv3": { "q": "AIや写真がある時代でも、科学スケッチが新種登録の公式証拠として使われる理由は何か？", "a": "写真は光の影やピントずれで細部が隠れるが、スケッチは観察者が重要な特徴だけを整理して記録できるから。" }
+    },
+    "communication_gallery": {
+      "prompt": "描いたスケッチと、選んだレンズ＋英語一文をクラス開放ページに投稿し、友達と注目ポイントの違いを見比べよう。"
+    },
+    "culture_bonus_riddle": {
+      "is_english_challenge": false,
+      "scaffold_type": "comparison_card",
+      "question": "スマホで一瞬で写真が撮れるのに、なぜ世界の植物図鑑や新種登録の現場では、今でも「手描きの科学スケッチ」が公式の証拠として使われ続けているのか？",
+      "scaffolds": [
+        { "type": "card", "label": "写真", "detail": "一瞬で撮れるが、光の影や奥行きでピントが合わない部分が出る。" },
+        { "type": "card", "label": "科学スケッチ", "detail": "時間はかかるが、影をなくし、見たい特徴（葉脈・とげ・毛）だけをくっきり描ける。" },
+        { "type": "fill_in", "template": "写真は[ ① ]によって大切な部分が隠れることがあるが、科学スケッチは[ ② ]を整理して残せるから。" }
+      ],
+      "answer": "① 光の影やピントずれ ／ ② 見たい特徴（必要な情報）",
+      "real_world_connection": "新種発見の論文や医療の記録など、世界共通の「証拠を残す科学の文化」として今も活用されている。"
+    }
+  },
+  {
+    "episode_id": 2,
+    "block": 1,
+    "title": "ミクロの扉を開け",
+    "unit": "顕微鏡の操作と細胞",
+    "step1_riddle": {
+      "en": "To see the smallest room, start with the weakest eye. If you rush to the strongest, you will only find darkness—and broken glass.",
+      "ja": "最も小さな部屋を見るには、最も弱い目から始めよ。急いで強い目を使えば、待っているのは暗闇と割れたガラスだけだ。"
+    },
+    "step2_verification": [
+      "顕微鏡で低倍率（100倍）から高倍率（400倍）へ切り替え、明るさ・広さ・上下左右逆の見え方を実測記録する。"
+    ],
+    "step3_puzzle": {
+      "title": "消えた微生物の追跡ルート",
+      "prompt": "視野の「左下」にいたプランクトンを400倍でも中央に捉える手順と、暗くなった視野を直す部品を推理する。",
+      "key_knowledge": ["低倍率→高倍率", "視野が暗く狭くなる", "プレパラートは見えている方向へ動かす", "反射鏡・しぼりで明るさ調節"]
+    },
+    "step4_clil": {
+      "recommended_lens_ids": [3, 2, 7],
+      "recommended_frames": [
+        "When magnification increases, the view becomes [状態1] and [状態2].",
+        "First, we use [X] because it gives a [広さ] view.",
+        "If you use [高倍率] first, you cannot find [対象]."
+      ],
+      "example_output": "When magnification increases, the view becomes darker and narrower. First, we use low power because it gives a wide view."
+    },
+    "exercises": {
+      "lv1": { "q": "顕微鏡の対物レンズを低倍率から高倍率に変えると、視野の明るさと広さはどうなるか？", "a": "暗く、せまくなる。" },
+      "lv2": { "q": "顕微鏡の視野の「左下」に微生物が見えている。これを中央に移動させるには、プレパラートをどの方向に動かせばよいか？", "a": "左下" },
+      "lv3": { "q": "対物レンズをプレパラートに近づけてから、遠ざけながらピントを合わせる理由は何か？", "a": "近づけながら合わせると、勢い余って対物レンズとプレパラートがぶつかり、破損する危険があるから。" }
+    },
+    "communication_gallery": {
+      "prompt": "「低倍率と高倍率の違い」について選んだ英語フレームを投稿し、表現の違いを読み合おう。"
+    },
+    "culture_bonus_riddle": {
+      "is_english_challenge": false,
+      "scaffold_type": "stepped_hints",
+      "question": "17世紀、オランダの織物商レーウェンフックは、ある仕事道具のレンズを磨き上げて世界で初めて「微生物」を発見した。彼がもともと観察していたものは何だろう？",
+      "scaffolds": [
+        { "type": "hint", "text": "ヒント1：彼の仕事は「織物商（ぬの屋）」だった。" },
+        { "type": "hint", "text": "ヒント2：商品を売るとき、レンズで『あるもの』の細かさをチェックしていた。" },
+        { "type": "fill_in", "template": "彼は仕事で[   ]の細かさを調べるためのレンズを作っていた。" }
+      ],
+      "answer": "布の糸（織物）",
+      "real_world_connection": "見えない世界を見る技術は、現在の血液検査や水道水の微生物チェック、食中毒菌の特定など社会の安全を支えている。"
+    }
+  },
+  {
+    "episode_id": 3,
+    "block": 1,
+    "title": "4重の城壁のナゾ",
+    "unit": "花のつくりと果実・種子",
+    "step1_riddle": {
+      "en": "A flower is a castle with four walls. The colorful banner draws every eye, yet it disappears before the treasure is born. Take down the walls from the outside—who protects the hidden vault?",
+      "ja": "花は4つの城壁をもつ城だ。色とりどりの旗は皆の目を引くが、宝が生まれる前に消えてしまう。外から壁をはがせ――隠された金庫を守る者は誰だ？"
+    },
+    "step2_verification": [
+      "アブラナ等の花を外側から1枚ずつ分解して台紙に並べる標本づくり。",
+      "子房の縦割り・横割り断面観察と、咲いている花・膨らんださやの比較。"
+    ],
+    "step3_puzzle": {
+      "title": "4重の城壁のナゾ",
+      "prompt": "派手な看板（花弁）だけを取り去ったとき、金庫の宝（種子）は作られるか？『条件A：風が強い日』『条件B：風がない日（虫も来ない）』の2パターンで推理する。",
+      "key_knowledge": ["がく・花弁・おしべ・めしべ", "子房→果実", "胚珠→種子", "受粉の条件"]
+    },
+    "step4_clil": {
+      "recommended_lens_ids": [3, 2, 4],
+      "recommended_frames": [
+        "No [パーツ], no [結果].",
+        "Without [パーツ], the flower cannot make [結果].",
+        "After pollination, [元のパーツ] becomes [変化後]."
+      ],
+      "example_output": "After pollination, the ovary becomes a fruit, and ovules become seeds."
+    },
+    "exercises": {
+      "lv1": { "q": "受粉のあと、「子房」と「胚珠」はそれぞれ何に変化するか？", "a": "子房：果実 ／ 胚珠：種子" },
+      "lv2": { "q": "花のつくりで、一番外側にあり花全体を支えるつくりと、花粉をつくるつくりの名前を答えよ。", "a": "がく ／ おしべ（やく）" },
+      "lv3": { "q": "花弁をすべて取り除いたアブラナの花でも、人工授粉させれば種子はできるか。理由とともに答えよ。", "a": "できる。種子をつくるのに必要なめしべ（子房・胚珠）が残っており、受粉できれば成長するから。" }
+    },
+    "communication_gallery": {
+      "prompt": "花弁を取り去ったときの推理と、選んだ英語フレームを共有して根拠の強さを確認し合おう。"
+    },
+    "culture_bonus_riddle": {
+      "is_english_challenge": true,
+      "scaffold_type": "matching",
+      "question": "Which part of the flower do we eat?",
+      "scaffolds": [
+        { "type": "match_item", "item": "① Pea (エンドウの豆)" },
+        { "type": "match_item", "item": "② Green pepper (ピーマンの壁)" },
+        { "type": "match_item", "item": "③ Top stem of pepper (ヘタ)" },
+        { "type": "choices", "options": ["sepal (がく)", "ovary (子房)", "ovule (胚珠)"] },
+        { "type": "extend", "text": "思考を伸ばす1行：If bees disappear, what happens to ① and ②?" }
+      ],
+      "answer": "① ovule (胚珠) / ② ovary (子房) / ③ sepal (がく)",
+      "real_world_connection": "世界のミツバチ減少は、受粉不足による農作物の減収という食料問題に直結している。"
+    }
+  },
+  {
+    "episode_id": 4,
+    "block": 1,
+    "title": "蜜も花弁もない「手抜き城」の謎",
+    "unit": "裸子植物と被子植物",
+    "step1_riddle": {
+      "en": "The giant pine built a castle with no colorful banner, no sweet honey, and no vault around its seeds. Yet it rules the forest. What invisible messenger carries its gold?",
+      "ja": "巨大なマツは、派手な旗も甘い蜜も、種を包む金庫さえない城を建てた。それでも森を支配している。目に見えないどんな運び屋が、その金を運ぶのか？"
+    },
+    "step2_verification": [
+      "マツの雄花・雌花のりん片観察、花粉の顕微鏡観察（2つの空気袋）。",
+      "乾いた/濡れたまつかさの開閉比較、翼付き花粉モデルの折り紙飛行実験。"
+    ],
+    "step3_puzzle": {
+      "title": "エネルギー配分のトレードオフ",
+      "prompt": "花弁と蜜のコストを0にしたマツが、浮いたエネルギーを100%注ぎ込んだ2つの秘密（軽い翼付き花粉・圧倒的な量）を比較表で解明する。",
+      "key_knowledge": ["裸子植物", "胚珠がむき出し（子房なし）", "風媒花", "空気袋付き花粉"]
+    },
+    "step4_clil": {
+      "recommended_lens_ids": [1, 6, 7],
+      "recommended_frames": [
+        "Pine uses [X] instead of [Y].",
+        "Pine saves energy on [省いたもの] to make more [投資したもの].",
+        "Pine is different from Sakura because [理由]."
+      ],
+      "example_output": "Pine uses wind instead of insects. It saves energy on petals to make more light pollen."
+    },
+    "exercises": {
+      "lv1": { "q": "マツのように子房がなく、胚珠がむき出しになっている植物を何というか？", "a": "裸子植物" },
+      "lv2": { "q": "マツの花粉の左右についている2つのふくろは何のためにあるか？", "a": "空気を入れて軽くし、風に乗って遠くまで飛びやすくするため。" },
+      "lv3": { "q": "マツのまつかさ（雌花）は、雨が降るとうろこを閉じ、晴れて乾くと開く。その理由は？", "a": "雨の日は種子が濡れて遠くへ飛べないため閉じ、晴れて風に乗りやすい乾燥した日にだけ開いて種子を飛ばすため。" }
+    },
+    "communication_gallery": {
+      "prompt": "マツの戦略をどのレンズで言語化したかを投稿し、同じ結論でも切り口が違う表現に触れよう。"
+    },
+    "culture_bonus_riddle": {
+      "is_english_challenge": false,
+      "scaffold_type": "comparison_card",
+      "question": "春になると多くの人が「スギ花粉症」に悩まされる。同じ春に咲くのに、なぜサクラではなく、スギやヒノキがこれほど大量の花粉を空気中に飛ばすのか？",
+      "scaffolds": [
+        { "type": "card", "label": "サクラ", "detail": "花弁あり・蜜あり・花粉はねばねばして重い・1つの花の受粉確率は高い。" },
+        { "type": "card", "label": "スギ・ヒノキ", "detail": "花弁なし・蜜なし・花粉はさらさらして軽い・運ぶのは風まかせ。" },
+        { "type": "fill_in", "template": "① サクラは[  ]に運ばせるが、スギは[  ]に運ばせる。 ② だからスギは[  ]にエネルギーを使わず、[  ]に全振りした。" }
+      ],
+      "answer": "① 虫 ／ 風 ② 花弁や蜜 ／ 花粉を大量に作ること",
+      "real_world_connection": "マツやスギの種子の飛行構造は、現代の小型ドローンや環境センサーの羽根設計（バイオミミクリー）に応用されている。"
+    }
+  },
+  {
+    "episode_id": 5,
+    "block": 1,
+    "title": "太陽のデンプン工場と「消えたラベル」",
+    "unit": "葉緑体と光合成",
+    "step1_riddle": {
+      "en": "Four test tubes sit on the table, but the labels are gone! Tube A is blue. Tube B is yellow. Tubes C and D are green. One stayed in the dark. One had no plant. One met the sun. Can you restore the labels?",
+      "ja": "机の上に4本の試験管があるが、ラベルが消えている！Aは青、Bは黄、CとDは緑だ。1本は暗闇、1本は植物なし、1本は太陽を浴びた。ラベルを復元できるか？"
+    },
+    "step2_verification": [
+      "オオカナダモの顕微鏡比較（水 vs ヨウ素液で葉緑体だけが青紫色に染まる）。",
+      "BTB溶液に息を吹き込んで黄色にし、光あり・遮光・植物なしの条件で色変化を確認する。"
+    ],
+    "step3_puzzle": {
+      "title": "密閉されたガラス瓶のタイムリミット",
+      "prompt": "英語メモの手がかりと推理表（マトリックス）を使い、試験管A〜Dの実験条件をすべて特定する。",
+      "key_knowledge": ["葉緑体", "光合成", "ヨウ素液（デンプンで青紫色）", "対照実験"]
+    },
+    "step4_clil": {
+      "recommended_lens_ids": [2, 4, 7],
+      "recommended_frames": [
+        "In the light, plants take in [A] and release [B].",
+        "Chloroplasts make [物質] using [必要なもの].",
+        "Without [条件], [結果] cannot happen."
+      ],
+      "example_output": "Chloroplasts make starch using sunlight. Without light, photosynthesis cannot happen."
+    },
+    "exercises": {
+      "lv1": { "q": "光合成が行われる細胞内の緑色の粒と、つくられる養分（ヨウ素液に反応する物質）を答えよ。", "a": "葉緑体 ／ デンプン" },
+      "lv2": { "q": "光合成の条件を調べるとき、条件を1つだけ変えて他を同じにする実験を何というか？", "a": "対照実験" },
+      "lv3": { "q": "葉にヨウ素液をかけると、細胞全体ではなく特定の粒だけが青紫色に染まった。このことから何がわかるか？", "a": "デンプンは葉の細胞全体ではなく、葉緑体の中でつくられていることがわかる。" }
+    },
+    "communication_gallery": {
+      "prompt": "4本の試験管A〜Dを特定した根拠と英語フレームをクラスページに投稿し、納得できる説明を探そう。"
+    },
+    "culture_bonus_riddle": {
+      "is_english_challenge": true,
+      "scaffold_type": "stepped_hints",
+      "question": "Why do LED plant factories use RED and BLUE lights, not GREEN light?",
+      "scaffolds": [
+        { "type": "hint", "text": "Hint: A leaf looks green because it reflects (反射する) green light." },
+        { "type": "fill_in", "template": "Leaves absorb [   /   ] light, so plants use them for [   ]." }
+      ],
+      "answer": "Leaves absorb red / blue light, so plants use them for photosynthesis.",
+      "real_world_connection": "天候に左右されずビル内で野菜を育てるLED植物工場は、光合成が効率よく進む波長の光だけを選ぶことで電気代も節約している。"
+    }
+  },
+  {
+    "episode_id": 6,
+    "block": 2,
+    "title": "息を吹き込んだ緑の液体と「暗闇の逆転」",
+    "unit": "光合成と呼吸の気体収支",
+    "step1_riddle": {
+      "en": "By day, I clean the air and drink the light. Yet by night, I steal your oxygen just like an animal. Am I a hero or a thief? Check the color of the water when the lights go out.",
+      "ja": "昼、私は空気をきれいにし、光を飲む。だが夜、私は動物と同じように君の酸素を盗む。私は英雄か、それとも泥棒か？光が消えたときの水の色を確かめよ。"
+    },
+    "step2_verification": [
+      "緑色のBTB溶液に息を吹き込み、二酸化炭素が溶けると黄色に変わることを確認する。",
+      "黄色にしたBTB溶液にオオカナダモを入れ、①日光あり、②遮光、③植物なしで色の変化を観察する。"
+    ],
+    "step3_puzzle": {
+      "title": "24時間の裏切り者",
+      "prompt": "なぜ植物は昼も夜も24時間ずっと呼吸をしているのに、昼間は酸素を出して二酸化炭素を吸っているように見えるのか、「量（スピード）の引き算」で解き明かす。",
+      "key_knowledge": ["BTB溶液（酸：黄／中：緑／アルカリ：青）", "呼吸は24時間行う", "昼は光合成＞呼吸"]
+    },
+    "step4_clil": {
+      "recommended_lens_ids": [3, 2, 7],
+      "recommended_frames": [
+        "When [it is dark / the light is on], plants [release / take in] [気体].",
+        "In the light, [光合成] is stronger than [呼吸], so [結果].",
+        "People think [誤解], but [根拠となる事実]."
+      ],
+      "example_output": "People think plants only breathe at night, but they breathe all day and night."
+    },
+    "exercises": {
+      "lv1": { "q": "緑色のBTB溶液に息を吹き込むと何色になるか？また、呼吸でとり入れる気体は何か？", "a": "黄色 ／ 酸素" },
+      "lv2": { "q": "黄色にしたBTB溶液＋オオカナダモに光を当てると青色に変わった理由を「二酸化炭素」を使って説明せよ。", "a": "光合成によって、水中の二酸化炭素が使われて減ったから。" },
+      "lv3": { "q": "非常に弱い光を当て続けて二酸化炭素濃度が変化しなかったとき、光合成と呼吸はどんな関係か？", "a": "光合成で吸収するCO₂量と、呼吸で放出するCO₂量が等しくつり合っている。" }
+    },
+    "communication_gallery": {
+      "prompt": "「植物の24時間の気体収支」について選んだフレームで投稿し、クラスで共有しよう。"
+    },
+    "culture_bonus_riddle": {
+      "is_english_challenge": false,
+      "scaffold_type": "comparison_card",
+      "question": "地球温暖化対策で「森林の保護」が叫ばれるのはなぜだろう？光合成と呼吸の関係から考えよう。",
+      "scaffolds": [
+        { "type": "card", "label": "昼間の森", "detail": "光合成 ＞ 呼吸（CO₂を吸収する）" },
+        { "type": "card", "label": "夜の森", "detail": "呼吸のみ（CO₂を放出する）" },
+        { "type": "fill_in", "template": "1日全体で見ると光合成の量が[  ]ため、森は地球の[  ]を減らす働きをする。" }
+      ],
+      "answer": "上回る（多い） ／ 二酸化炭素（CO₂）",
+      "real_world_connection": "カーボンニュートラルの考え方において、森林は二酸化炭素を吸収する「地球の肺」として重要な役割を担っている。"
+    }
+  },
+  {
+    "episode_id": 7,
+    "block": 2,
+    "title": "消えた水の行方と「ワセリンの罠」",
+    "unit": "蒸散と気孔",
+    "step1_riddle": {
+      "en": "Leaves drink sunlight, yet they bleed invisible water. Where are their hidden mouths? Look at the back, not the front.",
+      "ja": "葉は太陽の光を飲むが、目に見えない水を流す。隠された口はどこにある？表ではなく、裏を見よ。"
+    },
+    "step2_verification": [
+      "葉の表・裏にワセリンを塗った枝、何もしない枝、葉を取り除いた枝で水位の減少量を測定する。",
+      "ツユクサ等の葉の裏の表皮を顕微鏡で観察し、気孔を見つける。"
+    ],
+    "step3_puzzle": {
+      "title": "見えない水の引き算マジック",
+      "prompt": "実験データ（Aそのまま12mL、B表ワセリン10mL、C裏ワセリン4mL、D茎のみ2mL）から、表・裏・茎それぞれの蒸散量を論理的な引き算で特定する。",
+      "key_knowledge": ["蒸散", "気孔", "孔辺細胞", "葉の裏側に気孔が多い"]
+    },
+    "step4_clil": {
+      "recommended_lens_ids": [4, 5, 7],
+      "recommended_frames": [
+        "Leaves have [stomata] on the [back] to [目的].",
+        "[Transpiration] helps the plant to [働き].",
+        "The data shows that [事実], not [誤解]."
+      ],
+      "example_output": "The data shows that more water leaves from the back, not the front."
+    },
+    "exercises": {
+      "lv1": { "q": "2つの三日月形の細胞（孔辺細胞）に囲まれたすき間と、そこから水蒸気が出ていく働きを何というか？", "a": "気孔 ／ 蒸散" },
+      "lv2": { "q": "Aそのまま15mL、B表にワセリン12mL、C裏にワセリン5mLのとき、表と裏の蒸散量はそれぞれ何mLか？", "a": "表：3mL ／ 裏：10mL" },
+      "lv3": { "q": "多くの陸上植物が、葉の表よりも裏に気孔を多く配置している理由は何か？", "a": "表は日光が当たり温度が上がりやすいため、必要以上に水が蒸発してしおれるのを防ぐため。" }
+    },
+    "communication_gallery": {
+      "prompt": "引き算で求めた蒸散量データと、なぜ裏に気孔が多いかを一文で投稿しよう。"
+    },
+    "culture_bonus_riddle": {
+      "is_english_challenge": true,
+      "scaffold_type": "comparison_card",
+      "question": "Why is a park cooler than a concrete road in summer?",
+      "scaffolds": [
+        { "type": "card", "label": "Concrete road", "detail": "No leaves, no water vapor → Very hot." },
+        { "type": "card", "label": "Park with trees", "detail": "Many leaves, transpiration (蒸散) → Cool." },
+        { "type": "fill_in", "template": "Trees release [   ] from [   ], so the air becomes [   ]." }
+      ],
+      "answer": "Trees release water vapor from stomata, so the air becomes cooler.",
+      "real_world_connection": "植物の蒸散は、水が気化するときに周囲の熱を奪うため、打ち水と同じく街のヒートアイランド現象を和らげる。"
+    }
+  },
+  {
+    "episode_id": 8,
+    "block": 2,
+    "title": "色水で染まる「生命のパイプライン」",
+    "unit": "茎のつくり・維管束",
+    "step1_riddle": {
+      "en": "A plant has two secret rivers inside its stem. One carries water up to the sky; the other carries sweet treasure down to the earth. Dye the stem red—which river turns crimson?",
+      "ja": "植物の茎の中には2つの秘密の川がある。1つは水を空へ運び、もう1つは甘い宝を大地へ運ぶ。茎を赤く染めよ――深紅に染まるのはどちらの川だ？"
+    },
+    "step2_verification": [
+      "ホウセンカやセロリ、トウモロコシに赤い色水を吸わせ、横切り・縦切りにしてルーペで観察する。"
+    ],
+    "step3_puzzle": {
+      "title": "内側と外側、2つの川の見取り図",
+      "prompt": "道管（内側・赤く染まる）と師管（外側・栄養分）の位置と、双子葉類（輪状）・単子葉類（散在）の断面パズルを解明する。",
+      "key_knowledge": ["維管束", "道管（水・内側）", "師管（栄養分・外側）", "輪状 vs 散在"]
+    },
+    "step4_clil": {
+      "recommended_lens_ids": [5, 1, 4],
+      "recommended_frames": [
+        "[Xylem / Phloem] sends [物質] to [場所] through the stem.",
+        "[Dicots] have vascular bundles in a circle, but [monocots] have them everywhere.",
+        "The [inner tube] is for [本質], not [装飾]."
+      ],
+      "example_output": "Xylem sends water to the leaves through the stem. The inner tube is for water, not nutrients."
+    },
+    "exercises": {
+      "lv1": { "q": "水・肥料分が通る管、栄養分が通る管、それらの束をそれぞれ何というか？", "a": "道管 ／ 師管 ／ 維管束" },
+      "lv2": { "q": "色水が輪の形で内側が赤く染まった。単子葉類か双子葉類か？染まったのは道管か師管か？", "a": "双子葉類 ／ 道管" },
+      "lv3": { "q": "水に溶けにくいデンプンが、師管を通って運ばれるときに植物がしている工夫は？", "a": "水に溶けやすい別の物質（糖など）に変えてから運んでいる。" }
+    },
+    "communication_gallery": {
+      "prompt": "道管と師管のシステムをどう表現したか、クラスページで見比べよう。"
+    },
+    "culture_bonus_riddle": {
+      "is_english_challenge": false,
+      "scaffold_type": "stepped_hints",
+      "question": "花屋さんが切り花を長持ちさせるために、水の中で茎の先端を斜めに切る「水切り」をするのはなぜだろう？",
+      "scaffolds": [
+        { "type": "hint", "text": "ヒント1：空気中で切ると、道管の中に『あるもの』が入ってしまう。" },
+        { "type": "hint", "text": "ヒント2：斜めに切ると、切り口の面積はどうなる？" },
+        { "type": "fill_in", "template": "道管に[  ]が入るのを防ぎ、切り口の[  ]を広くして水を吸いやすくするため。" }
+      ],
+      "answer": "空気（泡） ／ 面積",
+      "real_world_connection": "道管の吸水メカニズムは、園芸や切り花の保存技術、しおれた葉野菜を復活させる生活の知恵にそのまま活かされている。"
+    }
+  },
+  {
+    "episode_id": 9,
+    "block": 2,
+    "title": "地下数キロメートルの巨大ネットワーク",
+    "unit": "根のつくりと根毛",
+    "step1_riddle": {
+      "en": "The forest giant drinks a bathtub of water every day, yet it has no mouth and no hands. How can a thin white thread underground beat a thick pipe?",
+      "ja": "森の巨人は毎日バスタブ1杯分の水を飲むが、口も手もない。地下にある細い白い糸が、どうして太いパイプに勝てるのだ？"
+    },
+    "step2_verification": [
+      "湿らせたろ紙で発芽させたハツカダイコンの根をルーペで観察し、根毛を確認する。",
+      "表面積モデル工作で、細い毛が無数にあると面積がどれだけ増えるか体感する。"
+    ],
+    "step3_puzzle": {
+      "title": "表面積を爆発させる魔法",
+      "prompt": "「太い1本の根」より「細い根毛だらけ」の方が土に触れる面積が大きく、乾燥で傷つけると枯れる理由を論理的に説明する。",
+      "key_knowledge": ["主根と側根", "ひげ根", "根毛", "表面積を大きくする"]
+    },
+    "step4_clil": {
+      "recommended_lens_ids": [4, 6, 2],
+      "recommended_frames": [
+        "Roots have [root hairs] to [目的].",
+        "[Many thin hairs] are better for [条件] than [one thick pipe].",
+        "If a root loses its [パーツ], it cannot [結果]."
+      ],
+      "example_output": "Roots have root hairs to absorb more water. Many thin hairs are better than one thick pipe."
+    },
+    "exercises": {
+      "lv1": { "q": "根の先端近くにある細かな毛のようなつくりと、その利点を答えよ。", "a": "根毛 ／ 表面積を大きくし、水や肥料分を効率よく吸収できる。" },
+      "lv2": { "q": "太い主根から側根が枝分かれする根と、同じ太さのひげ根は、それぞれどちらの植物か？", "a": "主根・側根：双子葉類 ／ ひげ根：単子葉類" },
+      "lv3": { "q": "植え替え時に根の土をゴシゴシ洗い流すと枯れることがある。理由は？", "a": "細くもろい根毛が切れてしまい、水を吸収する表面積が急激に減るから。" }
+    },
+    "communication_gallery": {
+      "prompt": "表面積の利点を、自分の選んだレンズで一文にしてクラスに共有しよう。"
+    },
+    "culture_bonus_riddle": {
+      "is_english_challenge": false,
+      "scaffold_type": "comparison_card",
+      "question": "豪雨のとき、木が伐採されたハゲ山よりも、植物が茂っている森の山の方が土砂崩れが起きにくいのはなぜだろう？",
+      "scaffolds": [
+        { "type": "card", "label": "ハゲ山", "detail": "土を固定するものがなく、雨水がそのまま土を押し流す。" },
+        { "type": "card", "label": "森の山", "detail": "地下に張りめぐらされた根のネットワークが土を抱え込む。" },
+        { "type": "fill_in", "template": "植物の根が土を[   ]ことで、雨による[   ]の流出を防ぐ防災インフラになっている。" }
+      ],
+      "answer": "しっかり抱え込む（固定する） ／ 土砂",
+      "real_world_connection": "自然の根のネットワークは、防災（土砂災害・洪水リスクの軽減）に欠かせないグリーンインフラである。"
+    }
+  },
+  {
+    "episode_id": 10,
+    "block": 2,
+    "title": "葉・茎・根・花の共通点プロファイリング",
+    "unit": "単子葉類と双子葉類の分類整理",
+    "step1_riddle": {
+      "en": "I have four secret clues: one baby leaf, straight lines, a beard of roots, and scattered dots. Who am I? Match all four clues to open the twin vault!",
+      "ja": "私には4つの秘密の手がかりがある。1枚の赤ちゃんの葉、まっすぐな線、ヒゲのような根、そして散らばった点。私は誰だ？4つの手がかりを揃えて双子の金庫を開けよ！"
+    },
+    "step2_verification": [
+      "双子葉類と単子葉類の実物・カードを並べ、①子葉の数、②葉脈、③根のつくり、④維管束の並び方を比較記録する。"
+    ],
+    "step3_puzzle": {
+      "title": "4つの証拠のクロスチェック",
+      "prompt": "4つの手がかりが2つのグループにピタッと一致することを推理表で完成させ、「葉1枚から地下の根を予言する」推理力を体感する。",
+      "key_knowledge": ["双子葉類（2枚・網状脈・主根側根・輪状）", "単子葉類（1枚・平行脈・ひげ根・散在）"]
+    },
+    "step4_clil": {
+      "recommended_lens_ids": [1, 5, 7],
+      "recommended_frames": [
+        "[Dicots] have [netted veins], but [monocots] have [parallel veins].",
+        "[Monocots] have [A] and [B], so they form one group.",
+        "The data shows that this plant is a [monocot] because [根拠]."
+      ],
+      "example_output": "Dicots have netted veins, but monocots have parallel veins. The data shows that this plant is a monocot because it has parallel veins."
+    },
+    "exercises": {
+      "lv1": { "q": "単子葉類の特徴：子葉は1枚か2枚か？葉脈は網状か平行か？根は主根側根かひげ根か？", "a": "1枚 ／ 平行脈 ／ ひげ根" },
+      "lv2": { "q": "葉脈が網目状の植物。茎の維管束の並び方と、根のつくりは？", "a": "維管束：輪状 ／ 根：主根と側根" },
+      "lv3": { "q": "4つの異なる観点で分類してすべて同じ2組に分かれたとき、科学的には何が言えるか？", "a": "偶然ではなく、体のつくり全体に共通する本質的な違い（進化・系統のつながり）があるといえる。" }
+    },
+    "communication_gallery": {
+      "prompt": "「葉1枚から地下の根を予言する」推理を、選んだ英語フレームで投稿しよう。"
+    },
+    "culture_bonus_riddle": {
+      "is_english_challenge": false,
+      "scaffold_type": "matching",
+      "question": "道端の雑草を抜かずに「根の形」を当てる生活の知恵。葉を見て当てはめよう。",
+      "scaffolds": [
+        { "type": "match_item", "item": "① タンポポ（網状脈）" },
+        { "type": "match_item", "item": "② エノコログサ／ネコジャラシ（平行脈）" },
+        { "type": "choices", "options": ["主根と側根（深くまっすぐ抜けない）", "ひげ根（横に広がり土ごと抜ける）"] }
+      ],
+      "answer": "① 主根と側根 ／ ② ひげ根",
+      "real_world_connection": "園芸や家庭菜園で、雑草の葉を見るだけで根の張り方や抜きやすさを予測できる。"
+    }
+  },
+  {
+    "episode_id": 11,
+    "block": 3,
+    "title": "種子を持たない古代植物の「胞子発射」",
+    "unit": "シダ植物",
+    "step1_riddle": {
+      "en": "No flowers, no seeds, yet I conquered the Earth before the dinosaurs arrived. Turn my leaf upside down and heat the brown dots—watch my tiny cannon fire!",
+      "ja": "花も種もないのに、恐竜が来る前から地球を支配していた。私の葉を裏返し、茶色の粒を温めてみよ――小さな大砲が火を噴くのを見よ！"
+    },
+    "step2_verification": [
+      "イヌワラビ等を観察し、根・茎・葉の区別と維管束を確認する。",
+      "葉の裏の胞子のうにライトの熱を当て、胞子が弾けて飛び出す瞬間を観察する。"
+    ],
+    "step3_puzzle": {
+      "title": "葉の裏に隠されたカタパルト",
+      "prompt": "「種子がないのにどうやって仲間を広げるのか？」を、胞子のうの仕組みと乾燥時の発射から推理する。",
+      "key_knowledge": ["シダ植物", "根・茎・葉の区別あり", "維管束あり", "胞子・胞子のう"]
+    },
+    "step4_clil": {
+      "recommended_lens_ids": [1, 4, 3],
+      "recommended_frames": [
+        "Ferns are different from flowering plants because they use [spores] instead of [seeds].",
+        "Ferns have [sporangia] under their leaves to [shoot out spores].",
+        "Even without [flowers], ferns lived on Earth before [dinosaurs]."
+      ],
+      "example_output": "Ferns are different from flowering plants because they use spores instead of seeds."
+    },
+    "exercises": {
+      "lv1": { "q": "花や種子をつくらず、葉の裏の袋の中の小さな粒でふえる植物と、その粒を何というか？", "a": "シダ植物 ／ 胞子" },
+      "lv2": { "q": "シダ植物の根・茎・葉の区別と、維管束の有無は？", "a": "区別あり ／ 維管束あり" },
+      "lv3": { "q": "胞子のうが雨の日ではなく「晴れて乾燥した日」に弾ける利点は？", "a": "雨だと水滴で落ちるが、乾燥時は風に乗ってより遠くまで胞子を運べるから。" }
+    },
+    "communication_gallery": {
+      "prompt": "シダ植物の戦略を、種子植物と比較して英語フレームで投稿しよう。"
+    },
+    "culture_bonus_riddle": {
+      "is_english_challenge": false,
+      "scaffold_type": "stepped_hints",
+      "question": "私たちが使う化石燃料の1つ「石炭」は、大昔のある植物が地下に埋もれて変化したものだ。どんな植物で、当時の気候はどうだったと推測できるか？",
+      "scaffolds": [
+        { "type": "hint", "text": "ヒント1：恐竜が生まれる前の時代、森を作っていた巨大な植物。" },
+        { "type": "fill_in", "template": "大昔の[   ]植物の化石であり、当時は今より[   ]で湿った気候だったと推測できる。" }
+      ],
+      "answer": "シダ植物 ／ 温暖（暖かい）",
+      "real_world_connection": "ワラビ・ゼンマイなどの山菜文化や、過去の地球環境を知る手がかりとして化石燃料・地層研究につながっている。"
+    }
+  },
+  {
+    "episode_id": 12,
+    "block": 3,
+    "title": "根も茎も葉もない「森のスポンジ」の謎",
+    "unit": "コケ植物・藻類",
+    "step1_riddle": {
+      "en": "I look like a tiny green forest, yet I have no roots to drink and no pipes inside. Drop water on my head—how do I stay alive?",
+      "ja": "私は小さな緑の森に見えるが、水を飲む根も、体の中のパイプも持っていない。私の頭に水を落としてみよ――どうやって生きているのだ？"
+    },
+    "step2_verification": [
+      "乾かしたスギゴケを観察し、仮根を確認したのち、頭に水を落として体全体で吸水する様子を見る。"
+    ],
+    "step3_puzzle": {
+      "title": "背が高くならない理由",
+      "prompt": "なぜコケ植物は大木になれないのか、「維管束（パイプ）」と「体の支え」の2つの弱点から推理する。",
+      "key_knowledge": ["コケ植物", "根・茎・葉の区別なし", "維管束なし", "仮根（固定のみ）", "体全体から吸水"]
+    },
+    "step4_clil": {
+      "recommended_lens_ids": [1, 6, 7],
+      "recommended_frames": [
+        "Moss is different from ferns because it has no [X].",
+        "Because moss has no [pipes], it must stay [small] to [get water].",
+        "People think [rhizoids drink water], but they only [hold the plant]."
+      ],
+      "example_output": "Because moss has no vascular bundles, it must stay small to absorb water through its whole body."
+    },
+    "exercises": {
+      "lv1": { "q": "根・茎・葉の区別や維管束がなく、仮根をもつ植物と、水を吸う場所は？", "a": "コケ植物 ／ 体全体（表面）" },
+      "lv2": { "q": "コケ植物の「仮根」と被子植物の「根」の役割の違いは？", "a": "被子植物の根は水も吸うが、仮根は体を固定するだけ。" },
+      "lv3": { "q": "コケ植物が乾燥した場所や背の高い位置で育ちにくい理由を「維管束」を使って説明せよ。", "a": "水を運び上げる維管束がなく、湿った環境で体全体から直接水を吸える低い高さでしか生きられないから。" }
+    },
+    "communication_gallery": {
+      "prompt": "仮根についての思い込み（ミスリード）を修正する英語一文を投稿しよう。"
+    },
+    "culture_bonus_riddle": {
+      "is_english_challenge": false,
+      "scaffold_type": "comparison_card",
+      "question": "都市部でビルの屋上緑化に「コケ」が使われたり、大気汚染の調査に「コケ」が利用されたりするのは、コケのどんな体の特徴が理由だろう？",
+      "scaffolds": [
+        { "type": "card", "label": "屋上緑化", "detail": "厚い土がいらず、軽くて水を含みやすい。" },
+        { "type": "card", "label": "大気汚染の調査", "detail": "表面から直接、水や空気を吸収する。" },
+        { "type": "fill_in", "template": "根や[   ]がなく、[   ]から直接水や空気中の物質を吸収する特徴が活かされている。" }
+      ],
+      "answer": "維管束 ／ 体全体（表面）",
+      "real_world_connection": "環境指標生物としてのコケの役割と、ヒートアイランド対策の屋上緑化技術。"
+    }
+  },
+  {
+    "episode_id": 13,
+    "block": 3,
+    "title": "未知の植物を分類せよ！",
+    "unit": "分類の観点と基準・検索表づくり",
+    "step1_riddle": {
+      "en": "Six mystery plants arrived from the lost greenhouse. Ask only 'Yes' or 'No' questions to sort them all. One wrong question will mix the castle with the sponge!",
+      "ja": "失われた温室から6つの正体不明の植物が届いた。「Yes」か「No」で答えられる質問だけで、すべてを仕分けよ。質問を1つ間違えれば、城とスポンジが混ざってしまうぞ！"
+    },
+    "step2_verification": [
+      "未知の植物データカード6枚（花・胚珠・子葉・葉脈・根・維管束・胞子のう等）の特徴を整理する。"
+    ],
+    "step3_puzzle": {
+      "title": "最強の検索表（フローチャート）構築",
+      "prompt": "Yes/Noの分岐ルールを組み立て、植物全体の分類体系ツリーを完成させる。",
+      "key_knowledge": ["分類の観点と基準", "種子植物（被子・裸子）", "胞子でふえる植物（シダ・コケ）"]
+    },
+    "step4_clil": {
+      "recommended_lens_ids": [1, 2],
+      "recommended_frames": [
+        "To classify plants, we first ask if they [条件].",
+        "If the plant has [特徴], it belongs to [グループ名]."
+      ],
+      "example_output": "To classify plants, we first ask if they make seeds. If the plant has no seeds and no true roots, it belongs to moss."
+    },
+    "exercises": {
+      "lv1": { "q": "種子をつくる植物のうち、胚珠が子房に包まれているものを何というか？", "a": "被子植物" },
+      "lv2": { "q": "イチョウ・ワラビ・ツユクサ・ゼニゴケ・タンポポを分類せよ。", "a": "双子葉：タンポポ／単子葉：ツユクサ／裸子：イチョウ／シダ：ワラビ／コケ：ゼニゴケ" },
+      "lv3": { "q": "「生息場所」と「体のつくり」では、どちらが科学的な分類として本質的か？", "a": "体のつくり。複数の観点でも一致し、進化や系統のつながりを反映するから。" }
+    },
+    "communication_gallery": {
+      "prompt": "自分が設計した分類ルール（If文）をクラスページに投稿し、抜け漏れがないか確認し合おう。"
+    },
+    "culture_bonus_riddle": {
+      "is_english_challenge": false,
+      "scaffold_type": "matching",
+      "question": "Yes / No で段階的に答えを絞り込む「検索表」の考え方は、現代社会のどんな仕組みと同じ構造をしているだろう？",
+      "scaffolds": [
+        { "type": "match_item", "item": "① 病院の問診" },
+        { "type": "match_item", "item": "② プログラミング" },
+        { "type": "choices", "options": ["if文（条件分岐）", "症状の有無で病気を絞り込むフロー"] }
+      ],
+      "answer": "① 症状の有無で病気を絞り込むフロー ／ ② if文（条件分岐）",
+      "real_world_connection": "科学の分類思考は、情報技術（プログラミング）や医療診断の基礎アルゴリズムと共通している。"
+    }
+  },
+  {
+    "episode_id": 14,
+    "block": 3,
+    "title": "クロウ教授の最終試験：植物サバイバル設計",
+    "unit": "構造・機能・環境の統合",
+    "step1_riddle": {
+      "en": "The final vault is open. Now YOU are the creator. Design a plant that can survive in the desert, the dark forest, or the windy mountain. Every part must have a reason!",
+      "ja": "最後の金庫が開いた。今度は君が創造主だ。砂漠、暗い森、風の強い高山のいずれかで生き残る植物を設計せよ。すべてのパーツに、科学的な理由を持たせよ！"
+    },
+    "step2_verification": [
+      "過酷な環境を1つ選び、花・花粉・葉・気孔・葉緑体・維管束・根毛・胞子などの知識を組み合わせてオリジナル植物の設計図を描く。"
+    ],
+    "step3_puzzle": {
+      "title": "CLILプレゼン＆相互反論タイム",
+      "prompt": "7つの科学のメガネで自分の設計を説明し、クラスメートの批判的思考（質問）に対して根拠をもって防衛する。",
+      "key_knowledge": ["全13話の知識の統合", "構造・機能・環境の最適化"]
+    },
+    "step4_clil": {
+      "recommended_lens_ids": [4, 6, 2],
+      "recommended_frames": [
+        "Our plant lives in [環境].",
+        "It has [パーツ] to [目的].",
+        "It saves water/energy on [省いたもの] to make more [投資したもの]."
+      ],
+      "example_output": "Our plant lives in the desert. It saves water on big leaves to keep water in its thick stem."
+    },
+    "exercises": {
+      "lv1": { "q": "砂漠の植物（サボテン等）が葉をトゲのように細くする理由は？", "a": "表面積を減らして蒸散を抑え、水分の損失を防ぐため。" },
+      "lv2": { "q": "暗い森の下で生きる植物が、大きな葉を広げる理由は？", "a": "わずかな光をできるだけ多く集めて光合成をするため。" },
+      "lv3": { "q": "あなたの設計した植物が、環境変化（例：6か月間雨なし）に耐えられる理由を構造と機能で説明せよ。", "a": "（生徒のオリジナル設計に対する根拠ある記述）" }
+    },
+    "communication_gallery": {
+      "prompt": "オリジナル植物の設計図とプレゼン英語を投稿し、お互いにコメント・質問し合おう。"
+    },
+    "culture_bonus_riddle": {
+      "is_english_challenge": false,
+      "scaffold_type": "stepped_hints",
+      "question": "将来の火星移住や、乾燥が進む地球の未来で、人類が食料を作るにはどんな植物設計が必要だろうか？",
+      "scaffolds": [
+        { "type": "hint", "text": "ヒント：水が少ない・光が弱い・温度変化が大きい。" },
+        { "type": "fill_in", "template": "少ない水で育つために[   ]を減らし、効率よく[   ]できる植物が必要になる。" }
+      ],
+      "answer": "蒸散（水分損失） ／ 光合成",
+      "real_world_connection": "宇宙開発（閉鎖環境での食料生産）や気候変動に適応する品種改良の最前線につながっている。"
+    }
+  },
+  {
+    "episode_id": 15,
+    "block": 3,
+    "title": "総合演習＆パフォーマンステスト",
+    "unit": "単元全体の総括",
+    "step1_riddle": {
+      "en": "Prove your mastery of the Botanical Archive. Show your eyes, your hands, and your logic to earn the official Investigator Seal.",
+      "ja": "植物アーカイブの習熟を証明せよ。君の目、手、そして論理を示し、正式調査員の印を手にせよ。"
+    },
+    "step2_verification": [
+      "Part A：実技パフォーマンステスト（①顕微鏡ピント合わせ、②科学スケッチ、③検索表を使った30秒分類チャレンジ）。"
+    ],
+    "step3_puzzle": {
+      "title": "Part B：クロウ教授の最終認定試験",
+      "prompt": "全14話の必須知識・対照実験の条件制御・蒸散の引き算・維管束と根の予言・分類の根拠記述を網羅した総合テスト。",
+      "key_knowledge": ["全15話の総括"]
+    },
+    "step4_clil": {
+      "recommended_lens_ids": [1, 2, 3, 4, 5, 6, 7],
+      "recommended_frames": [
+        "This helps us to [社会の課題・生活での役立ち].",
+        "We can use this idea for [農業・医療・環境・防災など]."
+      ],
+      "example_output": "This helps us to make better decisions about nature based on data."
+    },
+    "exercises": {
+      "lv1": { "q": "単元全体の基本用語チェック（実技・ワークシート併用）。", "a": "（全14話のLv.1総括）" },
+      "lv2": { "q": "公立入試レベル総合問題（実験データ・計算・分類の融合）。", "a": "（全14話のLv.2総括）" },
+      "lv3": { "q": "難関私立レベル総合記述（科学的根拠に基づく反証と説明）。", "a": "（全14話のLv.3総括）" }
+    },
+    "communication_gallery": {
+      "prompt": "15時間の探究で一番気に入った「科学のメガネ」と発見をクラス全体で振り返って共有しよう。"
+    },
+    "culture_bonus_riddle": {
+      "is_english_challenge": false,
+      "scaffold_type": "stepped_hints",
+      "question": "科学を学ぶ本当の意味とは？ 身近なニュースや環境問題に直面したとき、私たちは何を根拠に判断すべきだろう？",
+      "scaffolds": [
+        { "type": "fill_in", "template": "思い込みやうわさではなく、観察や実験による[   ]をもとに多面的に判断する。" }
+      ],
+      "answer": "証拠（データ・事実）",
+      "real_world_connection": "市民としての科学的意思決定力（持続可能な社会をつくる力）へ接続。"
+    }
+  }
+]
