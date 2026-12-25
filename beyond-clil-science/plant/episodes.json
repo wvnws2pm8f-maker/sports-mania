@@ -29,7 +29,7 @@
     "exercises": {
       "lv1": { "q": "科学スケッチの正しい描き方として、線を何本で描き、影はどうすべきか？", "a": "1本の細い線で描き、影はつけない。" },
       "lv2": { "q": "ルーペを使うとき、観察するものを動かさずにルーペを顔に近づけてから、対象物をどう動かすか？", "a": "対象物を前後に動かしてピントを合わせる。" },
-      "lv3": { "q": "AIや写真がある時代でも、科学スケッチが新種登録の公式証拠として使われる理由は何か？", "a": "写真は光の影やピントずれで細部が隠れるが、スケッチは観察者が重要な特徴だけを整理して記録できるから。" }
+      "lv3": { "q": "AIや写真がある時代でも、新種を発表する論文に科学スケッチがよく使われる理由は何か？", "a": "写真は光の影やピントずれで細部が隠れるが、スケッチは観察者が重要な特徴だけを整理して記録できるから。" }
     },
     "communication_gallery": {
       "prompt": "描いたスケッチと、選んだレンズ＋英語一文をクラス開放ページに投稿し、友達と注目ポイントの違いを見比べよう。"
@@ -37,14 +37,14 @@
     "culture_bonus_riddle": {
       "is_english_challenge": false,
       "scaffold_type": "comparison_card",
-      "question": "スマホで一瞬で写真が撮れるのに、なぜ世界の植物図鑑や新種登録の現場では、今でも「手描きの科学スケッチ」が公式の証拠として使われ続けているのか？",
+      "question": "スマホで一瞬で写真が撮れるのに、なぜ植物図鑑や新種を発表する論文では、今でも「手描きの科学スケッチ」が使われ続けているのか？",
       "scaffolds": [
         { "type": "card", "label": "写真", "detail": "一瞬で撮れるが、光の影や奥行きでピントが合わない部分が出る。" },
         { "type": "card", "label": "科学スケッチ", "detail": "時間はかかるが、影をなくし、見たい特徴（葉脈・とげ・毛）だけをくっきり描ける。" },
         { "type": "fill_in", "template": "写真は[ ① ]によって大切な部分が隠れることがあるが、科学スケッチは[ ② ]を整理して残せるから。" }
       ],
       "answer": "① 光の影やピントずれ ／ ② 見たい特徴（必要な情報）",
-      "real_world_connection": "新種発見の論文や医療の記録など、世界共通の「証拠を残す科学の文化」として今も活用されている。"
+      "real_world_connection": "新種の公式な証拠になるのは、原則として博物館などに保管される実物の「タイプ標本」。スケッチは、その標本のどこが他の種とちがうのかを、世界中の研究者に伝える役割をもつ。"
     }
   },
   {
@@ -198,17 +198,17 @@
     "title": "太陽のデンプン工場と「消えたラベル」",
     "unit": "葉緑体と光合成",
     "step1_riddle": {
-      "en": "Four test tubes sit on the table, but the labels are gone! Tube A is blue. Tube B is yellow. Tubes C and D are green. One stayed in the dark. One had no plant. One met the sun. Can you restore the labels?",
-      "ja": "机の上に4本の試験管があるが、ラベルが消えている！Aは青、Bは黄、CとDは緑だ。1本は暗闇、1本は植物なし、1本は太陽を浴びた。ラベルを復元できるか？"
+      "en": "Four test tubes of green BTB solution sat on the table, but the labels are gone! Now Tube A is blue. Tube B is yellow. Tubes C and D are still green. Two tubes had a water plant, and two had no plant. In each pair, one met the sun and one stayed in the dark. Can you restore the labels?",
+      "ja": "机の上に、緑色のBTB溶液を入れた4本の試験管があったが、ラベルが消えている！今、Aは青、Bは黄、CとDは緑のままだ。2本には水草が入っていて、2本には植物がない。どちらの組も、1本は太陽を浴び、もう1本は暗闇にあった。ラベルを復元できるか？"
     },
     "step2_verification": [
       "オオカナダモの顕微鏡比較（水 vs ヨウ素液で葉緑体だけが青紫色に染まる）。",
-      "BTB溶液に息を吹き込んで黄色にし、光あり・遮光・植物なしの条件で色変化を確認する。"
+      "青色のBTB溶液に息を少しずつ吹き込んで緑色にし、「オオカナダモあり・なし」×「光あり・遮光」の4本で、色の変化を比べる。"
     ],
     "step3_puzzle": {
       "title": "密閉されたガラス瓶のタイムリミット",
-      "prompt": "英語メモの手がかりと推理表（マトリックス）を使い、試験管A〜Dの実験条件をすべて特定する。",
-      "key_knowledge": ["葉緑体", "光合成", "ヨウ素液（デンプンで青紫色）", "対照実験"]
+      "prompt": "色の変化と英語メモ「Tube C stood next to Tube A.（CはAのとなりに立っていた）」を手がかりに、推理表（マトリックス）を使って、試験管A〜Dの実験条件をすべて特定する。さらに、CとDがどちらも緑のままだったことから何が言えるかを説明する。",
+      "key_knowledge": ["葉緑体", "光合成", "ヨウ素液（デンプンで青紫色）", "対照実験", "BTB溶液は二酸化炭素が減ると青、増えると黄", "CとDが緑のまま＝光だけでは色は変わらない"]
     },
     "step4_clil": {
       "recommended_lens_ids": [2, 4, 7],
@@ -467,14 +467,17 @@
     "culture_bonus_riddle": {
       "is_english_challenge": false,
       "scaffold_type": "matching",
-      "question": "道端の雑草を抜かずに「根の形」を当てる生活の知恵。葉を見て当てはめよう。",
+      "question": "道端の雑草や畑の作物を、抜かずに、切らずに「見えない部分」を当てる生活の知恵。見えている手がかりから、かくれた部分の形を予言しよう。",
       "scaffolds": [
-        { "type": "match_item", "item": "① タンポポ（網状脈）" },
-        { "type": "match_item", "item": "② エノコログサ／ネコジャラシ（平行脈）" },
-        { "type": "choices", "options": ["主根と側根（深くまっすぐ抜けない）", "ひげ根（横に広がり土ごと抜ける）"] }
+        { "type": "match_item", "item": "① タンポポの葉は網状脈 → 土の中の根は？" },
+        { "type": "match_item", "item": "② エノコログサ（ネコジャラシ）の葉は平行脈 → 土の中の根は？" },
+        { "type": "match_item", "item": "③ ホウセンカの子葉は2枚 → 茎の中の維管束は？" },
+        { "type": "match_item", "item": "④ トウモロコシの葉は平行脈 → 茎の中の維管束は？" },
+        { "type": "choices", "options": ["散らばっている", "主根と側根", "輪の形に並ぶ", "ひげ根"] },
+        { "type": "extend", "text": "思考を伸ばす1行：もしタンポポの葉だけをむしり取り、太い主根が土の中に残ったら、そのあと何が起こる？" }
       ],
-      "answer": "① 主根と側根 ／ ② ひげ根",
-      "real_world_connection": "園芸や家庭菜園で、雑草の葉を見るだけで根の張り方や抜きやすさを予測できる。"
+      "answer": "① 主根と側根 ／ ② ひげ根 ／ ③ 輪の形に並ぶ ／ ④ 散らばっている ｜ 思考を伸ばす1行：主根にたくわえた養分を使って、また葉が出てくる。",
+      "real_world_connection": "葉を見れば、雑草の抜き方を決められる。タンポポは主根ごと深く掘り、エノコログサは根もとを持って土ごと引き抜く。"
     }
   },
   {
@@ -513,14 +516,16 @@
       "prompt": "シダ植物の戦略を、種子植物と比較して英語フレームで投稿しよう。"
     },
     "culture_bonus_riddle": {
-      "is_english_challenge": false,
+      "is_english_challenge": true,
       "scaffold_type": "stepped_hints",
-      "question": "私たちが使う化石燃料の1つ「石炭」は、大昔のある植物が地下に埋もれて変化したものだ。どんな植物で、当時の気候はどうだったと推測できるか？",
+      "question": "Much of the world's coal (石炭) comes from plants that lived before the dinosaurs. What kind of plants were they? What was the climate (気候) like?",
       "scaffolds": [
-        { "type": "hint", "text": "ヒント1：恐竜が生まれる前の時代、森を作っていた巨大な植物。" },
-        { "type": "fill_in", "template": "大昔の[   ]植物の化石であり、当時は今より[   ]で湿った気候だったと推測できる。" }
+        { "type": "hint", "text": "Look: Many of these plants were very tall, but they had no flowers and no seeds." },
+        { "type": "hint", "text": "Connect: Remember the brown dots under the leaf. Which group of plants uses spores (胞子)?" },
+        { "type": "hint", "text": "Build: Today, tall tree ferns (木のように高いシダ) live in places like Okinawa. What is the weather like there?" },
+        { "type": "fill_in", "template": "Much of the coal comes from giant [   ], so the climate was [   ] and [   ]." }
       ],
-      "answer": "シダ植物 ／ 温暖（暖かい）",
+      "answer": "Much of the coal comes from giant ferns (シダ植物), so the climate was warm and wet (あたたかく、しめっていた).",
       "real_world_connection": "ワラビ・ゼンマイなどの山菜文化や、過去の地球環境を知る手がかりとして化石燃料・地層研究につながっている。"
     }
   },
@@ -607,14 +612,17 @@
     "culture_bonus_riddle": {
       "is_english_challenge": false,
       "scaffold_type": "matching",
-      "question": "Yes / No で段階的に答えを絞り込む「検索表」の考え方は、現代社会のどんな仕組みと同じ構造をしているだろう？",
+      "question": "病院の「問診」は、植物の検索表と同じ構造をしている。次の4つは、検索表のどの部品にあたるだろう？",
       "scaffolds": [
-        { "type": "match_item", "item": "① 病院の問診" },
-        { "type": "match_item", "item": "② プログラミング" },
-        { "type": "choices", "options": ["if文（条件分岐）", "症状の有無で病気を絞り込むフロー"] }
+        { "type": "match_item", "item": "① 「熱はありますか？」とたずねる" },
+        { "type": "match_item", "item": "② 37.5℃以上なら「はい」とする" },
+        { "type": "match_item", "item": "③ 「はい」の人だけに、次の質問をする" },
+        { "type": "match_item", "item": "④ 「感染症の検査へ」と案内する" },
+        { "type": "choices", "options": ["分かれ道（条件分岐）", "分類の基準（Yes / No を分ける線）", "分類先（グループ名）", "分類の観点（何に注目するか）"] },
+        { "type": "extend", "text": "思考を伸ばす1行：もし②が決まっていなかったら、問診の結果にどんな困ったことが起こる？" }
       ],
-      "answer": "① 症状の有無で病気を絞り込むフロー ／ ② if文（条件分岐）",
-      "real_world_connection": "科学の分類思考は、情報技術（プログラミング）や医療診断の基礎アルゴリズムと共通している。"
+      "answer": "① 分類の観点 ／ ② 分類の基準 ／ ③ 分かれ道（条件分岐） ／ ④ 分類先 ｜ 思考を伸ばす1行：同じ体温の人でも、判断する人によって行き先が変わってしまう。",
+      "real_world_connection": "プログラミングの if文 も「もし◯◯なら△△する」という同じ構造。科学の分類思考は、情報技術や医療の判断と共通している。"
     }
   },
   {
@@ -652,14 +660,16 @@
       "prompt": "オリジナル植物の設計図とプレゼン英語を投稿し、お互いにコメント・質問し合おう。"
     },
     "culture_bonus_riddle": {
-      "is_english_challenge": false,
+      "is_english_challenge": true,
       "scaffold_type": "stepped_hints",
-      "question": "将来の火星移住や、乾燥が進む地球の未来で、人類が食料を作るにはどんな植物設計が必要だろうか？",
+      "question": "We want to grow food on Mars (火星). There is very little water, and the sunlight is weak. What must our plant do well?",
       "scaffolds": [
-        { "type": "hint", "text": "ヒント：水が少ない・光が弱い・温度変化が大きい。" },
-        { "type": "fill_in", "template": "少ない水で育つために[   ]を減らし、効率よく[   ]できる植物が必要になる。" }
+        { "type": "hint", "text": "Look: Two things are hard for plants on Mars: water and light." },
+        { "type": "hint", "text": "Connect: Water vapor leaves the plant through the stomata (気孔). Plants make food in the chloroplasts (葉緑体). What are the names of these two processes (はたらき)?" },
+        { "type": "hint", "text": "Build: Our plant should do less of one process and be good at the other." },
+        { "type": "fill_in", "template": "Our plant must lose less water by [   ], and make food with weak light by [   ]." }
       ],
-      "answer": "蒸散（水分損失） ／ 光合成",
+      "answer": "Our plant must lose less water by transpiration (蒸散), and make food with weak light by photosynthesis (光合成).",
       "real_world_connection": "宇宙開発（閉鎖環境での食料生産）や気候変動に適応する品種改良の最前線につながっている。"
     }
   },
