@@ -203,7 +203,7 @@ function PairCards({ cards, work, set }) {
   const mine = work.card
   const shown = mine === 'all' ? cards : cards.filter((_, i) => i === mine)
   return (
-    <section className="pair">
+    <section className="memo-cards">
       <h2>自分のカードを選ぼう</h2>
       <div className="row">
         {[...cards.map((_, i) => [i, `カード${i + 1}`]), ['all', 'ひとりで解く']].map(([k, label]) => (

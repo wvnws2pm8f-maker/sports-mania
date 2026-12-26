@@ -154,8 +154,8 @@ textarea{resize:vertical;line-height:1.6;display:block}
 .words summary{min-height:44px;padding:8px 0;font-weight:700;cursor:pointer}
 .words ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:0 28px}
 .words li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 12px;border-bottom:1px solid var(--line)}
-.pair{margin:24px 0}
-.pair [aria-pressed=true]{background:var(--panel);border-color:currentColor}
+.memo-cards{margin:24px 0}
+.memo-cards [aria-pressed=true]{background:var(--panel);border-color:currentColor}
 .card-text{margin-top:12px;padding:16px 20px;border:2px solid var(--line);border-radius:8px}
 .card-text p{margin:0;white-space:pre-line}
 .card-text [lang=en]{font-size:19px;font-weight:700;margin-bottom:8px}
