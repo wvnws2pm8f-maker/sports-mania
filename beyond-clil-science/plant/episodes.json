@@ -144,32 +144,54 @@
     },
     "step1_riddle": {
       "en": "A flower is a castle with four walls. The colorful banner draws every eye, yet it disappears before the treasure is born. Take down the walls from the outside—who protects the hidden vault?",
-      "ja": "花は4つの城壁をもつ城だ。色とりどりの旗は皆の目を引くが、宝が生まれる前に消えてしまう。外から壁をはがせ――隠された金庫を守る者は誰だ？"
+      "ja": "花は4つの城壁をもつ城だ。色とりどりの旗は皆の目を引くが、宝が生まれる前に消えてしまう。外から壁をはがせ――隠された金庫を守る者は誰だ？",
+      "prediction": {
+        "question": "花が終わったあと、最後まで残ってふくらんでいくのは、どの部分？",
+        "options": ["いちばん外側の、小さな緑の部分", "色のついた、いちばん派手な部分", "粉のついた、何本もの細い棒", "まん中にある1本"]
+      }
     },
     "step2_verification": [
-      "アブラナなどの花を、ピンセットで外側から1枚ずつはがし、台紙に並べて標本を作る（がく → 花弁 → おしべ → めしべ）。",
-      "めしべの根もと（子房）を縦と横に切り、中の白い粒（胚珠）をルーペで観察する。刃物の先に指を置かない。",
-      "1本の茎の、上の咲いている花と下のふくらんださやを順に比べる。下へ行くほど時間が進んでいる。",
-      "ピーマンなどの断面で、花だったころのなごり（がく、子房のかべ、胚珠の並び）を探す。"
+      "花をピンセットで外側から1つずつはがし、はがした順に台紙に並べて標本を作る。数と形を記録してから、名前を確かめる。",
+      "いちばん内側の部品の、根もとのふくらみを縦と横に切り、中をルーペで観察する。刃の進む先に指を置かない。",
+      "1本の茎を上から下へ見て、つぼみ・花・さやを順に並べる。消えた部品、残った部品、大きくなった部品を記録する。",
+      "いちばん大きいさやを開き、中の粒の並び方を、花のときの「根もとのふくらみ」の中と比べる。"
     ],
+    "step2_table": {
+      "figure": "ep03_timeline.svg",
+      "figure_alt": "アブラナの1本の茎。上から、①つぼみ、②咲いている花、③花弁が散りかけた花、④細いさや、⑤ふくらんだ大きなさやがついている。",
+      "caption": "はがした部品の数",
+      "unit": "個",
+      "columns": ["部品", "調べた花", "別の種類の花"],
+      "bars": false,
+      "rows": ["いちばん外側", "外から2番目", "外から3番目", "いちばん内側"]
+    },
     "step3_puzzle": {
       "title": "4重の城壁のナゾ",
-      "prompt": "教授は花を、4つの部屋をもつ城にたとえた。いちばん外側の兵士（がく）、派手な看板（花弁）、粉をまく塔（おしべ）、いちばん奥の金庫（めしべ・子房・胚珠）。\n派手な看板（花弁）だけを取り去ったとき、金庫の宝（種子）は作られるか？『条件A：風が強い日』『条件B：風がない日（虫も来ない）』の2パターンで推理する。",
-      "key_knowledge": ["がく・花弁・おしべ・めしべ", "子房→果実", "胚珠→種子", "受粉の条件"],
+      "prompt": "教授は花を、4つの部屋をもつ城にたとえた。いちばん外側の兵士（がく）、派手な看板（花弁）、粉をまく塔（おしべ）、いちばん奥の金庫（めしべ）。金庫の中には、宝のもと（胚珠）が入っている。\nこの城のきまりは2つ。「粉（花粉）は、風か虫が運ぶ」「ほかの株の粉が金庫の先（柱頭）につくと、宝（種子）ができる」。\n派手な看板だけを全部取り去った。まわりには、同じ花がたくさん咲いている。『条件A：風が強い日。虫はいない』『条件B：風がない日。虫もいない』。宝はできるか？",
+      "checks": [
+        { "question": "図の①〜⑤のうち、いちばん早く咲いた花はどれ？", "options": ["①", "②", "③", "④", "⑤"], "answer": "⑤", "hint": "茎は上へのびながら、新しい花をつけていく。古い花は上と下のどちらにある？" },
+        { "question": "さやは、花のときの、どの部分がふくらんだもの？", "options": ["がく", "花弁", "おしべ", "めしべの根もと（子房）"], "answer": "めしべの根もと（子房）", "hint": "図の③を見よう。ほかの部品が落ちても、まん中に残っているのは？" },
+        { "question": "条件A（風が強い日）では、宝はできる？", "options": ["看板がないので、できない", "粉が届けば、できる", "粉がなくても、できる"], "answer": "粉が届けば、できる", "hint": "城のきまりを読み直そう。粉を運ぶのはだれだった？" },
+        { "question": "条件B（風も虫もない日）で、看板を元にもどした。宝はできる？", "options": ["看板があるので、できる", "看板があっても、できない", "看板が粉を作るので、できる"], "answer": "看板があっても、できない", "hint": "看板の仕事は何だろう？　看板を見る相手は、その日いる？" }
+      ],
+      "key_knowledge": ["花のつくりは、外側から がく・花弁・おしべ・めしべ", "おしべの先の「やく」に花粉が入っている", "めしべは、柱頭・花柱・子房からできていて、子房の中に胚珠がある", "受粉：めしべの柱頭に花粉がつくこと", "受粉のあと、子房は果実に、胚珠は種子になる"],
       "pair_talk": [
-        "上の咲いている花と、下のふくらんださやを見比べよう。何が消えて、何が大きくなった？",
-        "花の子房の中の白い粒と、さやの中の豆。並び方に共通点はある？",
-        "もし花弁だけがなくなったら、受粉は絶対にできない？"
+        "花の子房の中の白い粒と、さやの中の豆。同じものだと言える証拠は何？",
+        "条件Aと条件Bで、ちがうことは1つだけ。何がちがう？　そこから何が言える？",
+        "花弁は、種子をつくるのに「必要」？　「役に立つ」？　この2つはどうちがう？"
       ]
     },
     "step4_clil": {
-      "recommended_lens_ids": [3, 2, 4],
+      "recommended_lens_ids": [7, 2, 3, 4],
+      "task": "「No petals, no seeds.（花弁がなければ、種子はできない）」は、いつも正しい？　正しい場合とまちがっている場合がわかるように、条件を入れて英文で判定しよう。",
       "recommended_frames": [
         "No [パーツ], no [結果].",
-        "Without [パーツ], the flower cannot make [結果].",
-        "After pollination, [元のパーツ] becomes [変化後]."
+        "Without petals, the flower can still make [結果] if [条件].",
+        "[パーツ] are for [役割], not [役割ではないこと].",
+        "After pollination, [元のパーツ] becomes [変化後].",
+        "People think [思い込み], but [証拠からわかったこと]."
       ],
-      "example_output": "No pollen, no seeds. After pollination, the ovary becomes a fruit, and ovules become seeds.",
+      "example_output": "Without petals, the flower can still make seeds if pollen reaches the pistil. Petals are for calling insects, not making seeds. After pollination, the ovary becomes a fruit, and the ovules become seeds.",
       "word_bank": [
         { "en": "sepal", "ja": "がく" },
         { "en": "petal", "ja": "花弁" },
@@ -180,7 +202,9 @@
         { "en": "ovule", "ja": "胚珠" },
         { "en": "fruit", "ja": "果実" },
         { "en": "seed", "ja": "種子" },
-        { "en": "pollination", "ja": "受粉" }
+        { "en": "pollination", "ja": "受粉" },
+        { "en": "reach", "ja": "届く" },
+        { "en": "call insects", "ja": "虫を呼ぶ" }
       ]
     },
     "exercises": {
@@ -189,7 +213,7 @@
       "lv3": { "q": "子房を切ると、胚珠がたくさん入っている花（エンドウなど）と、1つだけ育つ花（サクラなど）があった。リンゴとスイカの花の胚珠の数について、種子の数をもとに推理して説明せよ。", "a": "どちらも胚珠は複数あったと考えられる。受粉のあと胚珠が種子になるので、種子が複数あれば、少なくともその数だけ胚珠があったはずだから。" }
     },
     "communication_gallery": {
-      "prompt": "花弁を取り去ったときの推理と、選んだ英語フレームを共有して根拠の強さを確認し合おう。"
+      "prompt": "「No petals, no seeds.」の判定を投稿しよう。友達の投稿を読んだら、「その条件で、花粉は本当に届く？」という目でコメントしよう。"
     },
     "culture_bonus_riddle": {
       "is_english_challenge": true,
@@ -199,11 +223,11 @@
         { "type": "match_item", "item": "① Pea (エンドウの豆)" },
         { "type": "match_item", "item": "② Green pepper (ピーマンの壁)" },
         { "type": "match_item", "item": "③ Top stem of pepper (ヘタ)" },
-        { "type": "choices", "options": ["sepal (がく)", "ovary (子房)", "ovule (胚珠)"] },
-        { "type": "extend", "text": "思考を伸ばす1行：If bees disappear, what happens to ① and ②?" }
+        { "type": "choices", "options": ["petal (花弁)", "sepal (がく)", "ovary (子房)", "ovule (胚珠)"] },
+        { "type": "extend", "text": "思考を伸ばす1行：Bees carry pumpkin (カボチャ) pollen. If bees disappear, what happens to pumpkins?" }
       ],
-      "answer": "① ovule (胚珠) / ② ovary (子房) / ③ sepal (がく)",
-      "real_world_connection": "世界のミツバチ減少は、受粉不足による農作物の減収という食料問題に直結している。"
+      "answer": "① ovule (胚珠) / ② ovary (子房) / ③ sepal (がく) ｜ 思考を伸ばす1行：No bees, no pollination. No pollination, no pumpkins.（花粉が運ばれず、実ができなくなる）",
+      "real_world_connection": "カボチャやリンゴのように、花粉を虫に運んでもらう作物は多い。だから農家は、人の手で花粉をつけたり、畑や果樹園にミツバチの巣箱を置いたりする。エンドウのように、自分の花粉で実ができる作物もある。"
     }
   },
   {

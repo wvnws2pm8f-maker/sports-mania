@@ -142,6 +142,7 @@ textarea{resize:vertical;line-height:1.6;display:block}
 .calc label{font-weight:700}
 .calc .row{align-items:center;margin-top:6px}
 .calc .row input:not([type=file]){flex:none;width:110px}
+.calc select{flex:0 1 340px;width:auto}
 .calc p{min-height:1.75em;margin:6px 0 0}
 .talk h2{font-size:20px;margin-top:32px}
 .talk li,.words li{padding:6px 0}

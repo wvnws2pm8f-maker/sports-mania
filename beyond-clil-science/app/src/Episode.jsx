@@ -117,6 +117,7 @@ function DataTable({ table, work, set }) {
   const data = work.data || {}
   const own = table.rows.map((_, i) => toNumber(data[`own${i}`]))
   const max = Math.max(...own.filter((n) => n > 0), 0)
+  const [col0, col1, col2] = table.columns || ['条件', '自分の班', 'クラスの平均']
   const put = (k, v) => set((w) => ({ data: { ...w.data, [k]: v } }))
   const cell = (k, label) => (
     <input inputMode="decimal" maxLength={8} aria-label={label} value={data[k] || ''} onChange={(e) => put(k, e.target.value)} />
@@ -124,13 +125,13 @@ function DataTable({ table, work, set }) {
   return (
     <table className="data">
       <caption>{table.caption}（{table.unit}）</caption>
-      <thead><tr><th scope="col">条件</th><th scope="col">自分の班</th><th scope="col">クラスの平均</th></tr></thead>
+      <thead><tr><th scope="col">{col0}</th><th scope="col">{col1}</th><th scope="col">{col2}</th></tr></thead>
       <tbody>
         {table.rows.map((r, i) => (
           <tr key={r}>
-            <th scope="row">{r}{own[i] > 0 && <i className="barline" style={{ width: `${(own[i] / max) * 100}%` }} />}</th>
-            <td>{cell(`own${i}`, `${r} 自分の班`)}</td>
-            <td>{cell(`avg${i}`, `${r} クラスの平均`)}</td>
+            <th scope="row">{r}{table.bars !== false && own[i] > 0 && <i className="barline" style={{ width: `${(own[i] / max) * 100}%` }} />}</th>
+            <td>{cell(`own${i}`, `${r} ${col1}`)}</td>
+            <td>{cell(`avg${i}`, `${r} ${col2}`)}</td>
           </tr>
         ))}
       </tbody>
@@ -138,8 +139,9 @@ function DataTable({ table, work, set }) {
   )
 }
 
-function Logic({ ep, work, set }) {
+function Logic({ unit, ep, work, set }) {
   const p = ep.step3_puzzle
+  const table = ep.step2_table
   const guess = [work.predict, work.guess].filter(Boolean).join('\n')
   const data = ep.step2_table?.rows.map((r, i) => work.data?.[`own${i}`] && `${r}：${work.data[`own${i}`]}${ep.step2_table.unit}`).filter(Boolean) || []
   const evidence = [...data, work.evidence].filter(Boolean).join('\n')
@@ -147,6 +149,7 @@ function Logic({ ep, work, set }) {
     <>
       <h2>{p.title}</h2>
       <p className="prompt">{p.prompt}</p>
+      {table?.figure && <img className="figure" src={figureUrl(unit.id, table.figure)} alt={table.figure_alt} />}
       {(guess || evidence) && (
         <div className="recall">
           {guess && <div><h3>最初の予想</h3><p>{guess}</p></div>}
@@ -180,19 +183,21 @@ function Logic({ ep, work, set }) {
   )
 }
 
-// 数で答える小問。まちがえたときだけヒントを出し、答えは言わない
+// 数を入れる、または選んで答える小問。まちがえたときだけヒントを出し、答えは言わない
 function Check({ id, c, value = '', onChange }) {
   const [tried, setTried] = useState(false)
-  const ok = value.trim() !== '' && Math.abs(toNumber(value) - c.answer) < 0.05
+  const ok = c.options ? value === c.answer : value.trim() !== '' && Math.abs(toNumber(value) - c.answer) < 0.05
+  const change = (e) => { onChange(e.target.value); setTried(false) }
   return (
     <li>
       <label htmlFor={id}>{c.question}</label>
       <span className="row">
-        <input id={id} inputMode="decimal" maxLength={8} value={value} onChange={(e) => { onChange(e.target.value); setTried(false) }} />
-        <span>{c.unit}</span>
+        {c.options
+          ? <select id={id} value={value} onChange={change}><option value="">選ぶ</option>{c.options.map((o) => <option key={o}>{o}</option>)}</select>
+          : <><input id={id} inputMode="decimal" maxLength={8} value={value} onChange={change} /><span>{c.unit}</span></>}
         <button className="btn ghost" disabled={!value.trim()} onClick={() => setTried(true)}>確かめる</button>
       </span>
-      <p role="status">{tried && (ok ? '正解。どんな式で求めたか、メモに残そう。' : `もう一度。${c.hint}`)}</p>
+      <p role="status">{tried && (ok ? `正解。${c.options ? 'そう言える証拠' : 'どんな式で求めたか'}を、メモに残そう。` : `もう一度。${c.hint}`)}</p>
     </li>
   )
 }

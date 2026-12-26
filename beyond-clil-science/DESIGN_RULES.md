@@ -132,8 +132,8 @@
 | `story.mislead` | その回のわな（思い込み）の説明 | 推理メモを書いたあと |
 | `story.unlock` | ナゾを解くと読める、物語の続き | 推理メモを書いたあと |
 | `step1_riddle.prediction` | 実験前の予想（`question`, `options`） | Riddle |
-| `step2_table` | 測定値の表（`caption`, `unit`, `rows`）と図（`figure`, `figure_alt`）。図は `単元/figures/` に置く | Field |
-| `step3_puzzle.checks` | 数で答える小問（`question`, `unit`, `answer`, `hint`） | Logic |
+| `step2_table` | 測定値の表（`caption`, `unit`, `rows`。列名は `columns`、棒グラフを出さないときは `bars: false`）と図（`figure`, `figure_alt`）。図は `単元/figures/` に置く | Field |
+| `step3_puzzle.checks` | 数で答える小問（`question`, `unit`, `answer`, `hint`）。選んで答えるときは `unit` の代わりに `options` | Logic |
 | `step3_puzzle.pair_talk` | 日本語でのペア議論の問い | Logic |
 | `step4_clil.word_bank` | 単語カード（`en`, `ja`） | Output |
 | `step4_clil.task` | 英語でまとめるときの条件 | Output |
@@ -146,7 +146,7 @@
 
 - **テーマ**: Project: Botanical Archive（中1・2生物「植物の観察・分類・つくりと働き」）
 - **構成**: 全15話（第1ブロック Ep.1〜5 ／ 第2ブロック Ep.6〜10 ／ 第3ブロック Ep.11〜15）
-- **ステータス**: 全15話のデータとアプリの実装が完了。Ep.7 は指導案とワークシートも作成済み（`plant/lessons/ep07/`）。授業での試行待ち。
+- **ステータス**: 全15話のデータとアプリの実装が完了。Ep.3 と Ep.7 は指導案とワークシートも作成済み（`plant/lessons/`）。授業での試行待ち。
 
 ### ② 中1地学『大地の変化』（`geology/episodes.json`）— ロードマップ確定・詳細作成前
 

@@ -61,7 +61,7 @@ for (const dir of dirs) {
     if (e.step4_clil?.word_bank) need(Array.isArray(e.step4_clil.word_bank) && e.step4_clil.word_bank.every((w) => text(w.en) && text(w.ja)), 'step4_clil.word_bank')
     const pr = e.step1_riddle?.prediction
     if (pr) need(text(pr.question) && list(pr.options), 'step1_riddle.prediction')
-    if (e.step3_puzzle?.checks) need(Array.isArray(e.step3_puzzle.checks) && e.step3_puzzle.checks.every((q) => text(q.question) && text(q.unit) && Number.isFinite(q.answer) && text(q.hint)), 'step3_puzzle.checks')
+    if (e.step3_puzzle?.checks) need(Array.isArray(e.step3_puzzle.checks) && e.step3_puzzle.checks.every((q) => text(q.question) && text(q.hint) && (q.options ? list(q.options) && q.options.includes(q.answer) : text(q.unit) && Number.isFinite(q.answer))), 'step3_puzzle.checks')
     const tb = e.step2_table
     if (tb) {
       need(text(tb.caption) && text(tb.unit) && list(tb.rows), 'step2_table')
