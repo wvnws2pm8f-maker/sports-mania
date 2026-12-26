@@ -54,10 +54,13 @@ for (const dir of dirs) {
     need(text(e.step4_clil?.example_output), 'step4_clil.example_output')
     for (const lv of ['lv1', 'lv2', 'lv3']) need(text(e.exercises?.[lv]?.q) && text(e.exercises?.[lv]?.a), `exercises.${lv}`)
     // 教材を深くするための項目（第5章）。無くても動くが、あるときは形式を確かめる
-    for (const [v, f] of [[e.grade, 'grade（学年）'], [e.story?.journal, 'story.journal（日誌）'], [e.story?.mislead, 'story.mislead（わな）'], [e.step3_puzzle?.pair_talk, 'step3_puzzle.pair_talk（ペアの問い）'], [e.step4_clil?.word_bank, 'step4_clil.word_bank（単語カード）']]) {
+    for (const [v, f] of [[e.grade, 'grade（学年）'], [e.story?.journal, 'story.journal（日誌）'], [e.story?.mislead, 'story.mislead（わな）'], [e.step3_puzzle?.pair_talk || e.step3_puzzle?.pair_cards, 'step3_puzzle.pair_talk か pair_cards（ペアの活動）'], [e.step4_clil?.word_bank, 'step4_clil.word_bank（単語カード）']]) {
       if (!v) warns.push(`${at}: ${f} がありません`)
     }
     if (e.step3_puzzle?.pair_talk) need(list(e.step3_puzzle.pair_talk), 'step3_puzzle.pair_talk')
+    const pz = e.step3_puzzle
+    if (pz?.pair_cards) need(pz.pair_cards.length === 2 && pz.pair_cards.every((c) => text(c.en) && text(c.ja_hint)), 'step3_puzzle.pair_cards（2枚）')
+    if (pz?.closing) need(text(pz.closing.question) && text(pz.closing.hint) && Array.isArray(pz.checks), 'step3_puzzle.closing（checks も必要）')
     if (e.step4_clil?.word_bank) need(Array.isArray(e.step4_clil.word_bank) && e.step4_clil.word_bank.every((w) => text(w.en) && text(w.ja)), 'step4_clil.word_bank')
     const pr = e.step1_riddle?.prediction
     if (pr) need(text(pr.question) && list(pr.options), 'step1_riddle.prediction')

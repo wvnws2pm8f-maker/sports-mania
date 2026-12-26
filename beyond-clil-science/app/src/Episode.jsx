@@ -144,6 +144,8 @@ function Logic({ unit, ep, work, set }) {
   const table = ep.step2_table
   const guess = [work.predict, work.guess].filter(Boolean).join('\n')
   const data = ep.step2_table?.rows.map((r, i) => work.data?.[`own${i}`] && `${r}：${work.data[`own${i}`]}${ep.step2_table.unit}`).filter(Boolean) || []
+  const opened = p.checks ? p.checks.filter((_, i) => work.locks?.[i]).length : 0
+  const locked = !!p.closing && opened < (p.checks?.length || 0)
   const evidence = [...data, work.evidence].filter(Boolean).join('\n')
   return (
     <>
@@ -156,12 +158,17 @@ function Logic({ unit, ep, work, set }) {
           {evidence && <div><h3>集めた証拠</h3><p>{evidence}</p></div>}
         </div>
       )}
+      {p.pair_cards && <PairCards cards={p.pair_cards} work={work} set={set} />}
       {p.checks && (
-        <ol className="calc">
-          {p.checks.map((c, i) => (
-            <Check key={c.question} id={`check${i}`} c={c} value={work.calc?.[i]} onChange={(v) => set((w) => ({ calc: { ...w.calc, [i]: v } }))} />
-          ))}
-        </ol>
+        <>
+          {p.closing && <h2 className="locks">錠 {opened}／{p.checks.length}</h2>}
+          <ol className="calc">
+            {p.checks.map((c, i) => (
+              <Check key={c.question} id={`check${i}`} c={c} value={work.calc?.[i]} onOpen={() => set((w) => ({ locks: { ...w.locks, [i]: true } }))}
+                onChange={(v) => set((w) => ({ calc: { ...w.calc, [i]: v } }))} />
+            ))}
+          </ol>
+        </>
       )}
       {p.pair_talk && (
         <section className="talk">
@@ -169,22 +176,47 @@ function Logic({ unit, ep, work, set }) {
           <ul>{p.pair_talk.map((t) => <li key={t}>{t}</li>)}</ul>
         </section>
       )}
-      <Area id="reason" rows={6} label="推理メモ" hint="日本語でも英語でも、得意な言葉で書いてよい。図や表は紙に描いて、あとで写真を投稿できる。"
+      {p.closing && (
+        <section className="closing">
+          <h2>最初の謎にもどる</h2>
+          <blockquote className="riddle"><p lang="en">{ep.step1_riddle.en}</p></blockquote>
+          {work.predict && <p>最初の予想：{work.predict}</p>}
+        </section>
+      )}
+      <Area id="reason" rows={6} label={p.closing?.question || '推理メモ'} hint={p.closing?.hint || '日本語でも英語でも、得意な言葉で書いてよい。図や表は紙に描いて、あとで写真を投稿できる。'}
         value={work.reason} onChange={(reason) => set({ reason })} />
-      <Reveal label="必須知識と照らし合わせる" locked={!work.reason?.trim()} lockedText="先に推理メモを書くと開ける。"
+      <Reveal label={p.closing ? '教授の封印を開ける' : '必須知識と照らし合わせる'} locked={locked || !work.reason?.trim()} lockedText={locked ? '錠を全部開けると、封印が開く。' : p.closing ? '最初の謎に答えると開ける。' : '先に推理メモを書くと開ける。'}
         open={work.knowOpen} onOpen={() => set({ knowOpen: true })}>
         {ep.story?.mislead && <><h3>この回のわな</h3><p>{ep.story.mislead}</p></>}
         <h3>必須知識</h3>
         <ul className="know">{p.key_knowledge.map((k) => <li key={k}>{k}</li>)}</ul>
         <p>推理に使えていなかったものがあれば、メモに書き足そう。</p>
         {ep.story?.unlock && <p className="unlock">{ep.story.unlock}</p>}
+        {ep.story?.next_mystery && <><h3>新しい謎</h3><p>{ep.story.next_mystery}</p></>}
       </Reveal>
     </>
   )
 }
 
-// 数を入れる、または選んで答える小問。まちがえたときだけヒントを出し、答えは言わない
-function Check({ id, c, value = '', onChange }) {
+// ペアで別々の情報を持つカード。相手のカードは開かず、言葉で伝え合う
+function PairCards({ cards, work, set }) {
+  const mine = work.card
+  const shown = mine === 'all' ? cards : cards.filter((_, i) => i === mine)
+  return (
+    <section className="pair">
+      <h2>自分のカードを選ぼう</h2>
+      <div className="row">
+        {[...cards.map((_, i) => [i, `カード${i + 1}`]), ['all', 'ひとりで解く']].map(([k, label]) => (
+          <button key={k} className="btn ghost" aria-pressed={mine === k} onClick={() => set({ card: k })}>{label}</button>
+        ))}
+      </div>
+      {shown.map((c) => <div className="card-text" key={c.en}><p lang="en">{c.en}</p><p>{c.ja_hint}</p></div>)}
+    </section>
+  )
+}
+
+// 数を入れる、または選んで答える小問。まちがえると、その考えと合わない証拠かヒントを出す。答えは言わない
+function Check({ id, c, value = '', onChange, onOpen }) {
   const [tried, setTried] = useState(false)
   const ok = c.options ? value === c.answer : value.trim() !== '' && Math.abs(toNumber(value) - c.answer) < 0.05
   const change = (e) => { onChange(e.target.value); setTried(false) }
@@ -195,9 +227,9 @@ function Check({ id, c, value = '', onChange }) {
         {c.options
           ? <select id={id} value={value} onChange={change}><option value="">選ぶ</option>{c.options.map((o) => <option key={o}>{o}</option>)}</select>
           : <><input id={id} inputMode="decimal" maxLength={8} value={value} onChange={change} /><span>{c.unit}</span></>}
-        <button className="btn ghost" disabled={!value.trim()} onClick={() => setTried(true)}>確かめる</button>
+        <button className="btn ghost" disabled={!value.trim()} onClick={() => { setTried(true); if (ok) onOpen() }}>確かめる</button>
       </span>
-      <p role="status">{tried && (ok ? `正解。${c.options ? 'そう言える証拠' : 'どんな式で求めたか'}を、メモに残そう。` : `もう一度。${c.hint}`)}</p>
+      <p role="status">{tried && (ok ? `正解。${c.options ? 'そう言える証拠' : 'どんな式で求めたか'}を、メモに残そう。` : c.routes?.[value.normalize('NFKC').trim()] || c.routes?.[value] || `もう一度。${c.hint}`)}</p>
     </li>
   )
 }

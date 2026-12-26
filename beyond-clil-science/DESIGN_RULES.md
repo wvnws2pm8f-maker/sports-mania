@@ -133,12 +133,15 @@
 | `story.unlock` | ナゾを解くと読める、物語の続き | 推理メモを書いたあと |
 | `step1_riddle.prediction` | 実験前の予想（`question`, `options`） | Riddle |
 | `step2_table` | 測定値の表（`caption`, `unit`, `rows`。列名は `columns`、棒グラフを出さないときは `bars: false`）と図（`figure`, `figure_alt`）。図は `単元/figures/` に置く | Field |
-| `step3_puzzle.checks` | 数で答える小問（`question`, `unit`, `answer`, `hint`）。選んで答えるときは `unit` の代わりに `options` | Logic |
+| `step3_puzzle.checks` | 数で答える小問（`question`, `unit`, `answer`, `hint`）。選んで答えるときは `unit` の代わりに `options`。`routes` に、まちがえた答えごとの反対の証拠を書ける | Logic |
+| `story.next_mystery` | 解いたあとに生まれる、次の回の謎 | 封印を開けたあと |
+| `step3_puzzle.pair_cards` | ペアで分け持つ2枚の英語カード（`en`, `ja_hint`）。2枚の情報を合わせないと解けないようにする | Logic |
+| `step3_puzzle.closing` | 最初の謎にもどって答える問い（`question`, `hint`）。`checks` が全部正解になると、封印を開けられる | Logic |
 | `step3_puzzle.pair_talk` | 日本語でのペア議論の問い | Logic |
 | `step4_clil.word_bank` | 単語カード（`en`, `ja`） | Output |
 | `step4_clil.task` | 英語でまとめるときの条件 | Output |
 
-`grade`・`story.journal`・`story.mislead`・`pair_talk`・`word_bank` は、新しい単元でも全話に書く。
+`grade`・`story.journal`・`story.mislead`・`word_bank`・`pair_talk`（または `pair_cards`）は、新しい単元でも全話に書く。
 
 ## 6. 各分野の進捗ステータス
 
@@ -187,8 +190,8 @@ beyond-clil-science/
 
 ### ナゾと物語
 
-5. **ナゾを最初に出し、ひねりを加える。** ナゾ → 実験・観察 → ヒント → 知識の順に進める。見方を変えると解ける形にし、Riddle や日誌に答えを書かない。
-6. **物語は Step 1 から最後まで、話と話の間もつなげる。** 架空の科学者（植物編はクロウ教授）の謎を追い、解くたびに話が進む。
+5. **ナゾを最初に出し、ひねりを加える。** ナゾ → 実験・観察 → ヒント → 知識の順に進める。見方を変えると解ける形にし、Riddle や日誌に答えを書かない。生徒が見たことのある身近な現象から始める。
+6. **物語は Step 1 から最後まで、話と話の間もつなげる。** 観察から次の謎が生まれるようにし、パズルの最後に、必ず最初の謎へもどる。架空の科学者（植物編はクロウ教授）の謎を追い、解くたびに話が進む。
 7. **生徒は探究者・実験者・研究者。** ミスリードや、自分で考えて分かれていくルートを入れる。
 
 ### 英語と足場かけ
