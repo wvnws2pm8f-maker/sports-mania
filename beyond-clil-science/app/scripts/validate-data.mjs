@@ -58,6 +58,8 @@ for (const dir of dirs) {
       if (!v) warns.push(`${at}: ${f} がありません`)
     }
     if (e.step3_puzzle?.pair_talk) need(list(e.step3_puzzle.pair_talk), 'step3_puzzle.pair_talk')
+    const bq = e.step1_riddle?.big_question
+    if (bq) need(text(bq.question) && text(bq.hint), 'step1_riddle.big_question')
     const pz = e.step3_puzzle
     if (pz?.pair_cards) need(pz.pair_cards.length === 2 && pz.pair_cards.every((c) => text(c.en) && text(c.ja_hint)), 'step3_puzzle.pair_cards（2枚）')
     if (pz?.closing) need(text(pz.closing.question) && text(pz.closing.hint) && Array.isArray(pz.checks), 'step3_puzzle.closing（checks も必要）')

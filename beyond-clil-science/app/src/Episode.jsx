@@ -61,8 +61,9 @@ export default function Episode({ unit, ep, stage, store }) {
   )
 }
 
-function Riddle({ ep, work, set }) {
-  const { en, ja, prediction } = ep.step1_riddle
+function Riddle({ unit, ep, work, set, store }) {
+  const { en, ja, prediction, big_question: big } = ep.step1_riddle
+  const past = unit.episodes.filter((e) => e.episode_id < ep.episode_id).map((e) => [e.episode_id, store.state.work[`${unit.id}/${e.episode_id}`]?.big]).filter(([, t]) => t?.trim())
   return (
     <>
       <blockquote className="riddle">
@@ -85,6 +86,13 @@ function Riddle({ ep, work, set }) {
       )}
       <Area id="guess" label={prediction ? 'そう予想した理由' : '今の直感で答えてみよう'} hint="まちがっていてもかまわない。あとで証拠と比べるために残しておく。"
         value={work.guess} onChange={(guess) => set({ guess })} />
+      {big && (
+        <section>
+          <h2>この単元の大きな謎</h2>
+          {past.map(([n, t]) => <p key={n}>Ep.{n} の自分の答え：{t}</p>)}
+          <Area id="big" rows={4} label={big.question} hint={big.hint} value={work.big} onChange={(v) => set({ big: v })} />
+        </section>
+      )}
     </>
   )
 }

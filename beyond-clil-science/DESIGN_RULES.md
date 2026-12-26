@@ -132,6 +132,7 @@
 | `story.mislead` | その回のわな（思い込み）の説明 | 推理メモを書いたあと |
 | `story.unlock` | ナゾを解くと読める、物語の続き | 推理メモを書いたあと |
 | `step1_riddle.prediction` | 実験前の予想（`question`, `options`） | Riddle |
+| `step1_riddle.big_question` | 単元をつらぬく大きな謎（`question`, `hint`）。前の回で書いた答えも表示される | Riddle |
 | `step2_table` | 測定値の表（`caption`, `unit`, `rows`。列名は `columns`、棒グラフを出さないときは `bars: false`）と図（`figure`, `figure_alt`）。図は `単元/figures/` に置く | Field |
 | `step3_puzzle.checks` | 数で答える小問（`question`, `unit`, `answer`, `hint`）。選んで答えるときは `unit` の代わりに `options`。`routes` に、まちがえた答えごとの反対の証拠を書ける | Logic |
 | `story.next_mystery` | 解いたあとに生まれる、次の回の謎 | 封印を開けたあと |
@@ -148,8 +149,8 @@
 ### ① 植物編（`plant/episodes.json`）— 設計・JSON作成完了
 
 - **テーマ**: Project: Botanical Archive（中1・2生物「植物の観察・分類・つくりと働き」）
-- **構成**: 全15話（第1ブロック Ep.1〜5 ／ 第2ブロック Ep.6〜10 ／ 第3ブロック Ep.11〜15）
-- **ステータス**: 全15話のデータとアプリの実装が完了。Ep.3 と Ep.7 は指導案とワークシートも作成済み（`plant/lessons/`）。授業での試行待ち。
+- **構成**: 全15話（どこから来た？ Ep.1〜4 ／ 君はだれだ？ Ep.5〜8 ／ どうやって生きている？ Ep.9〜13 ／ 総合 Ep.14〜15）。物語は `plant/story_design.md`
+- **ステータス**: 全15話のデータとアプリの実装が完了。Ep.3 と Ep.11 は指導案とワークシートも作成済み（`plant/lessons/`）。授業での試行待ち。
 
 ### ② 中1地学『大地の変化』（`geology/episodes.json`）— ロードマップ確定・詳細作成前
 

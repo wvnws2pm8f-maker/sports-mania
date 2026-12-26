@@ -21,7 +21,7 @@
 
 ## 授業用のプリント
 
-`plant/lessons/` の `ep03/` と `ep07/` に、指導案（`teacher.pdf`）とワークシート（`worksheet.pdf`）、切り分けて使うペアカード（`cards.pdf`）がある。植物編全体の物語の設計は `plant/story_design.md`。元の文章は同じ場所の `.html`。
+`plant/lessons/` の `ep03/` と `ep11/` に、指導案（`teacher.pdf`）とワークシート（`worksheet.pdf`）、切り分けて使うペアカード（`cards.pdf`）がある。植物編全体の物語の設計は `plant/story_design.md`。先生が内容を確認するためのチェック表は `plant/review/`。元の文章は同じ場所の `.html`。
 指導案には解答がのっているので、生徒には配らない。
 
 ## 動かし方
