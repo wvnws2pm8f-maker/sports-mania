@@ -27,3 +27,7 @@ export const units = [...registry, ...extra].map((u) => ({
 export const lenses = lensFile.lenses
 export const bridgeFrames = lensFile.real_world_bridge_frames ?? []
 export const lensById = (id) => lenses.find((l) => l.id === id)
+
+// 図は `<単元フォルダ>/figures/` に置き、episodes.json ではファイル名だけを書く
+const figures = import.meta.glob('../../*/figures/*.{svg,png,jpg}', { eager: true, import: 'default', query: '?url' })
+export const figureUrl = (unit, name) => figures[`../../${unit}/figures/${name}`]

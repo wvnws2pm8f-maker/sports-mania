@@ -1,4 +1,5 @@
-import { lenses, lensById, bridgeFrames } from './data.js'
+import { useState } from 'react'
+import { lenses, lensById, bridgeFrames, figureUrl } from './data.js'
 import { newId } from './store.js'
 import { Area, FrameBuilder, ImagePicker, Reveal } from './parts.jsx'
 import Gallery from './Gallery.jsx'
@@ -33,7 +34,7 @@ export default function Episode({ unit, ep, stage, store }) {
         <div className="wrap">
           <a href={`#${unit.id}`}>{unit.tab}の一覧へ</a>
           <h1>Ep.{ep.episode_id}　{ep.title}</h1>
-          <p>{ep.unit}</p>
+          <p>{ep.unit}{ep.grade && `　｜　${ep.grade}`}</p>
           <nav className="steps" aria-label="ステップ">
             {STAGES.map((s) => (
               <a key={s.id} href={link(s.id)} aria-current={s.id === stage ? 'step' : undefined} className={work.done?.[s.id] ? 'done' : ''}>
@@ -61,23 +62,41 @@ export default function Episode({ unit, ep, stage, store }) {
 }
 
 function Riddle({ ep, work, set }) {
+  const { en, ja, prediction } = ep.step1_riddle
   return (
     <>
       <blockquote className="riddle">
-        <p lang="en">{ep.step1_riddle.en}</p>
-        <p>{ep.step1_riddle.ja}</p>
+        <p lang="en">{en}</p>
+        <p>{ja}</p>
       </blockquote>
-      <Area id="guess" label="今の直感で答えてみよう" hint="まちがっていてもかまわない。あとで証拠と比べるために残しておく。"
+      {ep.story?.journal && (
+        <section className="journal">
+          <h2>クロウ教授の日誌</h2>
+          <p>{ep.story.journal}</p>
+        </section>
+      )}
+      {prediction && (
+        <fieldset className="predict">
+          <legend>{prediction.question}</legend>
+          {prediction.options.map((o) => (
+            <label key={o}><input type="radio" name="predict" checked={work.predict === o} onChange={() => set({ predict: o })} /> {o}</label>
+          ))}
+        </fieldset>
+      )}
+      <Area id="guess" label={prediction ? 'そう予想した理由' : '今の直感で答えてみよう'} hint="まちがっていてもかまわない。あとで証拠と比べるために残しておく。"
         value={work.guess} onChange={(guess) => set({ guess })} />
     </>
   )
 }
 
-function Field({ ep, work, set }) {
+function Field({ unit, ep, work, set }) {
   const checks = work.checks || {}
+  const table = ep.step2_table
+  const figure = table?.figure && figureUrl(unit.id, table.figure)
   return (
     <>
       <h2>証拠を集めよう</h2>
+      {figure && <img className="figure" src={figure} alt={table.figure_alt} />}
       <ul className="checks">
         {ep.step2_verification.map((t, i) => (
           <li key={i}><label>
@@ -86,34 +105,100 @@ function Field({ ep, work, set }) {
           </label></li>
         ))}
       </ul>
+      {table && <DataTable table={table} work={work} set={set} />}
       <Area id="evidence" rows={6} label="見つけた証拠・データ" hint="見たこと、はかったことだけを書く。「たぶん」や「きっと」は次のステップで。"
         value={work.evidence} onChange={(evidence) => set({ evidence })} />
     </>
   )
 }
 
+// 測定値の記録。自分の班の値は棒グラフでも見せる
+function DataTable({ table, work, set }) {
+  const data = work.data || {}
+  const own = table.rows.map((_, i) => toNumber(data[`own${i}`]))
+  const max = Math.max(...own.filter((n) => n > 0), 0)
+  const put = (k, v) => set((w) => ({ data: { ...w.data, [k]: v } }))
+  const cell = (k, label) => (
+    <input inputMode="decimal" maxLength={8} aria-label={label} value={data[k] || ''} onChange={(e) => put(k, e.target.value)} />
+  )
+  return (
+    <table className="data">
+      <caption>{table.caption}（{table.unit}）</caption>
+      <thead><tr><th scope="col">条件</th><th scope="col">自分の班</th><th scope="col">クラスの平均</th></tr></thead>
+      <tbody>
+        {table.rows.map((r, i) => (
+          <tr key={r}>
+            <th scope="row">{r}{own[i] > 0 && <i className="barline" style={{ width: `${(own[i] / max) * 100}%` }} />}</th>
+            <td>{cell(`own${i}`, `${r} 自分の班`)}</td>
+            <td>{cell(`avg${i}`, `${r} クラスの平均`)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  )
+}
+
 function Logic({ ep, work, set }) {
   const p = ep.step3_puzzle
+  const guess = [work.predict, work.guess].filter(Boolean).join('\n')
+  const data = ep.step2_table?.rows.map((r, i) => work.data?.[`own${i}`] && `${r}：${work.data[`own${i}`]}${ep.step2_table.unit}`).filter(Boolean) || []
+  const evidence = [...data, work.evidence].filter(Boolean).join('\n')
   return (
     <>
       <h2>{p.title}</h2>
       <p className="prompt">{p.prompt}</p>
-      {(work.guess || work.evidence) && (
+      {(guess || evidence) && (
         <div className="recall">
-          {work.guess && <div><h3>最初の直感</h3><p>{work.guess}</p></div>}
-          {work.evidence && <div><h3>集めた証拠</h3><p>{work.evidence}</p></div>}
+          {guess && <div><h3>最初の予想</h3><p>{guess}</p></div>}
+          {evidence && <div><h3>集めた証拠</h3><p>{evidence}</p></div>}
         </div>
+      )}
+      {p.checks && (
+        <ol className="calc">
+          {p.checks.map((c, i) => (
+            <Check key={c.question} id={`check${i}`} c={c} value={work.calc?.[i]} onChange={(v) => set((w) => ({ calc: { ...w.calc, [i]: v } }))} />
+          ))}
+        </ol>
+      )}
+      {p.pair_talk && (
+        <section className="talk">
+          <h2>ペアで話そう（日本語でよい）</h2>
+          <ul>{p.pair_talk.map((t) => <li key={t}>{t}</li>)}</ul>
+        </section>
       )}
       <Area id="reason" rows={6} label="推理メモ" hint="日本語でも英語でも、得意な言葉で書いてよい。図や表は紙に描いて、あとで写真を投稿できる。"
         value={work.reason} onChange={(reason) => set({ reason })} />
       <Reveal label="必須知識と照らし合わせる" locked={!work.reason?.trim()} lockedText="先に推理メモを書くと開ける。"
         open={work.knowOpen} onOpen={() => set({ knowOpen: true })}>
+        {ep.story?.mislead && <><h3>この回のわな</h3><p>{ep.story.mislead}</p></>}
+        <h3>必須知識</h3>
         <ul className="know">{p.key_knowledge.map((k) => <li key={k}>{k}</li>)}</ul>
         <p>推理に使えていなかったものがあれば、メモに書き足そう。</p>
+        {ep.story?.unlock && <p className="unlock">{ep.story.unlock}</p>}
       </Reveal>
     </>
   )
 }
+
+// 数で答える小問。まちがえたときだけヒントを出し、答えは言わない
+function Check({ id, c, value = '', onChange }) {
+  const [tried, setTried] = useState(false)
+  const ok = value.trim() !== '' && Math.abs(toNumber(value) - c.answer) < 0.05
+  return (
+    <li>
+      <label htmlFor={id}>{c.question}</label>
+      <span className="row">
+        <input id={id} inputMode="decimal" maxLength={8} value={value} onChange={(e) => { onChange(e.target.value); setTried(false) }} />
+        <span>{c.unit}</span>
+        <button className="btn ghost" disabled={!value.trim()} onClick={() => setTried(true)}>確かめる</button>
+      </span>
+      <p role="status">{tried && (ok ? '正解。どんな式で求めたか、メモに残そう。' : `もう一度。${c.hint}`)}</p>
+    </li>
+  )
+}
+
+// 全角で入力した数字も読む
+const toNumber = (v) => parseFloat((v || '').normalize('NFKC'))
 
 function Output({ unit, ep, work, set, store }) {
   const s4 = ep.step4_clil
@@ -155,6 +240,13 @@ function Output({ unit, ep, work, set, store }) {
       {lens && <p className="lens-q">{lens.prompt_ja}</p>}
 
       <h2>英語フレームで結論をまとめよう</h2>
+      {s4.task && <p className="prompt">{s4.task}</p>}
+      {s4.word_bank && (
+        <details className="words" open>
+          <summary>単語カード</summary>
+          <ul>{s4.word_bank.map((w) => <li key={w.en}><b lang="en">{w.en}</b><span>{w.ja}</span></li>)}</ul>
+        </details>
+      )}
       <FrameBuilder key={lens?.id || 0} groups={frames} onUse={useSentence} />
       <Area id="en" lang="en" label="結論（英語）" hint="フレームから入れた文は、自由に書き直してよい。"
         value={work.en} onChange={(en) => set({ en })} />
@@ -186,7 +278,7 @@ function Exercise({ lv, name, ex, work, set }) {
   return (
     <section className="exercise">
       <h3>Lv.{lv.slice(2)}　{name}</h3>
-      <p>{ex.q}</p>
+      <p className="pre">{ex.q}</p>
       <Area id={lv} label="自分の答え" rows={lv === 'lv3' ? 4 : 2} value={a.text} onChange={(text) => put({ text })} />
       <Reveal label="解答を見る" locked={!a.text?.trim()} lockedText="自分の答えを書くと開ける。" open={a.open} onOpen={() => put({ open: true })}>
         <p>{ex.a}</p>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 390" font-family="'Hiragino Sans','Yu Gothic UI',Meiryo,'Noto Sans CJK JP','IPAGothic',sans-serif"><rect width="760" height="390" fill="#fff"/>
+<path d="M70 246 H130 V322 Q130 332 120 332 H80 Q70 332 70 322Z" fill="#cfe6f5"/><rect x="70" y="239" width="60" height="8" fill="#f2d36b"/>
+<path d="M100 312 V48" stroke="#2f6b2a" stroke-width="7" stroke-linecap="round"/>
+<path d="M100 80 Q130 56 162 74 Q132 90 100 80Z" fill="#4f9440" stroke="#2f6b2a" stroke-width="1.5"/>
+<path d="M100 108 Q70 84 38 102 Q68 118 100 108Z" fill="#4f9440" stroke="#2f6b2a" stroke-width="1.5"/>
+<path d="M100 140 Q130 116 162 134 Q132 150 100 140Z" fill="#4f9440" stroke="#2f6b2a" stroke-width="1.5"/>
+<path d="M100 168 Q70 144 38 162 Q68 178 100 168Z" fill="#4f9440" stroke="#2f6b2a" stroke-width="1.5"/>
+<path d="M68 196 V322 Q68 334 80 334 H120 Q132 334 132 322 V196" fill="none" stroke="#44525c" stroke-width="3"/>
+<text x="100" y="372" text-anchor="middle" font-size="19" fill="#16211a"><tspan font-weight="700" font-size="23">A</tspan>　そのまま</text>
+<path d="M257 246 H317 V322 Q317 332 307 332 H267 Q257 332 257 322Z" fill="#cfe6f5"/><rect x="257" y="239" width="60" height="8" fill="#f2d36b"/>
+<path d="M287 312 V48" stroke="#2f6b2a" stroke-width="7" stroke-linecap="round"/>
+<path d="M287 80 Q317 56 349 74 Q319 90 287 80Z" fill="#4f9440" stroke="#2f6b2a" stroke-width="1.5"/><path d="M291 75 Q317 53 349 71" fill="none" stroke="#e0a21b" stroke-width="7" stroke-linecap="round"/>
+<path d="M287 108 Q257 84 225 102 Q255 118 287 108Z" fill="#4f9440" stroke="#2f6b2a" stroke-width="1.5"/><path d="M283 103 Q257 81 225 99" fill="none" stroke="#e0a21b" stroke-width="7" stroke-linecap="round"/>
+<path d="M287 140 Q317 116 349 134 Q319 150 287 140Z" fill="#4f9440" stroke="#2f6b2a" stroke-width="1.5"/><path d="M291 135 Q317 113 349 131" fill="none" stroke="#e0a21b" stroke-width="7" stroke-linecap="round"/>
+<path d="M287 168 Q257 144 225 162 Q255 178 287 168Z" fill="#4f9440" stroke="#2f6b2a" stroke-width="1.5"/><path d="M283 163 Q257 141 225 159" fill="none" stroke="#e0a21b" stroke-width="7" stroke-linecap="round"/>
+<path d="M255 196 V322 Q255 334 267 334 H307 Q319 334 319 322 V196" fill="none" stroke="#44525c" stroke-width="3"/>
+<text x="287" y="372" text-anchor="middle" font-size="19" fill="#16211a"><tspan font-weight="700" font-size="23">B</tspan>　表にワセリン</text>
+<path d="M444 246 H504 V322 Q504 332 494 332 H454 Q444 332 444 322Z" fill="#cfe6f5"/><rect x="444" y="239" width="60" height="8" fill="#f2d36b"/>
+<path d="M474 312 V48" stroke="#2f6b2a" stroke-width="7" stroke-linecap="round"/>
+<path d="M474 80 Q504 56 536 74 Q506 90 474 80Z" fill="#4f9440" stroke="#2f6b2a" stroke-width="1.5"/><path d="M478 84 Q506 95 536 78" fill="none" stroke="#e0a21b" stroke-width="7" stroke-linecap="round"/>
+<path d="M474 108 Q444 84 412 102 Q442 118 474 108Z" fill="#4f9440" stroke="#2f6b2a" stroke-width="1.5"/><path d="M470 112 Q442 123 412 106" fill="none" stroke="#e0a21b" stroke-width="7" stroke-linecap="round"/>
+<path d="M474 140 Q504 116 536 134 Q506 150 474 140Z" fill="#4f9440" stroke="#2f6b2a" stroke-width="1.5"/><path d="M478 144 Q506 155 536 138" fill="none" stroke="#e0a21b" stroke-width="7" stroke-linecap="round"/>
+<path d="M474 168 Q444 144 412 162 Q442 178 474 168Z" fill="#4f9440" stroke="#2f6b2a" stroke-width="1.5"/><path d="M470 172 Q442 183 412 166" fill="none" stroke="#e0a21b" stroke-width="7" stroke-linecap="round"/>
+<path d="M442 196 V322 Q442 334 454 334 H494 Q506 334 506 322 V196" fill="none" stroke="#44525c" stroke-width="3"/>
+<text x="474" y="372" text-anchor="middle" font-size="19" fill="#16211a"><tspan font-weight="700" font-size="23">C</tspan>　裏にワセリン</text>
+<path d="M631 246 H691 V322 Q691 332 681 332 H641 Q631 332 631 322Z" fill="#cfe6f5"/><rect x="631" y="239" width="60" height="8" fill="#f2d36b"/>
+<path d="M661 312 V48" stroke="#2f6b2a" stroke-width="7" stroke-linecap="round"/>
+<circle cx="665" cy="80" r="5" fill="#e0a21b"/>
+<circle cx="657" cy="108" r="5" fill="#e0a21b"/>
+<circle cx="665" cy="140" r="5" fill="#e0a21b"/>
+<circle cx="657" cy="168" r="5" fill="#e0a21b"/>
+<path d="M629 196 V322 Q629 334 641 334 H681 Q693 334 693 322 V196" fill="none" stroke="#44525c" stroke-width="3"/>
+<text x="661" y="372" text-anchor="middle" font-size="19" fill="#16211a"><tspan font-weight="700" font-size="23">D</tspan>　葉なし</text>
+<g font-size="15" fill="#16211a"><rect x="18" y="12" width="22" height="8" rx="4" fill="#e0a21b"/><text x="47" y="21">ワセリン</text><rect x="128" y="12" width="22" height="8" fill="#f2d36b"/><text x="157" y="21">油</text><rect x="196" y="9" width="22" height="13" fill="#cfe6f5"/><text x="225" y="21">水</text></g></svg>

@@ -53,6 +53,20 @@ for (const dir of dirs) {
     need(list(e.step4_clil?.recommended_frames), 'step4_clil.recommended_frames')
     need(text(e.step4_clil?.example_output), 'step4_clil.example_output')
     for (const lv of ['lv1', 'lv2', 'lv3']) need(text(e.exercises?.[lv]?.q) && text(e.exercises?.[lv]?.a), `exercises.${lv}`)
+    // 教材を深くするための項目（第5章）。無くても動くが、あるときは形式を確かめる
+    for (const [v, f] of [[e.grade, 'grade（学年）'], [e.story?.journal, 'story.journal（日誌）'], [e.story?.mislead, 'story.mislead（わな）'], [e.step3_puzzle?.pair_talk, 'step3_puzzle.pair_talk（ペアの問い）'], [e.step4_clil?.word_bank, 'step4_clil.word_bank（単語カード）']]) {
+      if (!v) warns.push(`${at}: ${f} がありません`)
+    }
+    if (e.step3_puzzle?.pair_talk) need(list(e.step3_puzzle.pair_talk), 'step3_puzzle.pair_talk')
+    if (e.step4_clil?.word_bank) need(Array.isArray(e.step4_clil.word_bank) && e.step4_clil.word_bank.every((w) => text(w.en) && text(w.ja)), 'step4_clil.word_bank')
+    const pr = e.step1_riddle?.prediction
+    if (pr) need(text(pr.question) && list(pr.options), 'step1_riddle.prediction')
+    if (e.step3_puzzle?.checks) need(Array.isArray(e.step3_puzzle.checks) && e.step3_puzzle.checks.every((q) => text(q.question) && text(q.unit) && Number.isFinite(q.answer) && text(q.hint)), 'step3_puzzle.checks')
+    const tb = e.step2_table
+    if (tb) {
+      need(text(tb.caption) && text(tb.unit) && list(tb.rows), 'step2_table')
+      if (tb.figure) need(text(tb.figure_alt) && fs.existsSync(path.join(root, dir, 'figures', tb.figure)), `step2_table.figure（${dir}/figures/${tb.figure}）と figure_alt`)
+    }
     need(text(e.communication_gallery?.prompt), 'communication_gallery.prompt')
 
     const c = e.culture_bonus_riddle ?? {}
