@@ -78,6 +78,14 @@ jobs:
         run: node scripts/fetch-mlb-playoffs.mjs
         continue-on-error: true
 
+      # NFLプレーオフのトーナメント表(2026-12-27の要望)。MLBと同じ考え方で、
+      # シーズン開幕年から翌1〜3月分のポストシーズンをまるごと取得してラウンド別に
+      # 再構成する。レギュラーシーズン中は(直前まで)空、または一部ラウンドのプレースホルダー
+      # だけが返るので、スクリプト側でワイルドカードが無ければ「未開幕」として扱っている。
+      - name: Fetch NFL playoff bracket
+        run: node scripts/fetch-nfl-playoffs.mjs
+        continue-on-error: true
+
       # 試合詳細(得点者・出場選手・打撃/投手成績)。「Fetch ESPN data」が書き出した
       # 直近の試合一覧を読んで、終了済みの試合だけ追加でsummaryを取得する。
       # フィールド名を実データで検証できていない部分があるため、失敗してもコミット自体は

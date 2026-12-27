@@ -7,18 +7,21 @@ import ArticleList from './ArticleList.jsx'
 import TeamDetail from './TeamDetail.jsx'
 import GameDetail from './GameDetail.jsx'
 import MlbPlayoffView from './MlbPlayoffView.jsx'
+import NflPlayoffView from './NflPlayoffView.jsx'
 
 const BASE_SUB_TABS = ['順位表', '試合', '読み物']
-// MLBだけ「プレーオフ」タブを追加(2026-09-28の要望: トーナメント表・シリーズ何勝何敗・
-// 日本人選手を目立たせたい)。他競技はレギュラーシーズンの日付範囲取得だけでは
-// プレーオフ全体のブラケットが分からないため、まずMLB専用の対応にしている。
-const MLB_SUB_TABS = ['順位表', '試合', 'プレーオフ', '読み物']
+// MLB/NFLだけ「プレーオフ」タブを追加(2026-09-28にMLB、2026-12-27にNFLで対応)。
+// 他競技はレギュラーシーズンの日付範囲取得だけではプレーオフ全体のブラケットが
+// 分からないため、専用のタブ+データ取得が必要な競技だけ順次対応している。
+const PLAYOFF_SUB_TABS = ['順位表', '試合', 'プレーオフ', '読み物']
+const PLAYOFF_VIEW = { mlb: MlbPlayoffView, nfl: NflPlayoffView }
 
 // サッカー/NBA/MLB/NFL共通の画面。順位表・試合・読み物のサブタブを持つ。
 // renderGamesTab: 「試合」タブの中身を差し替えたい場合に渡す(例: NFLの週別表示)。
 // 省略時は従来どおり素のGameListを表示する。
 export default function SportPanel({ sportPath, leaguePath, articles, renderGamesTab }) {
-  const SUB_TABS = leaguePath === 'mlb' ? MLB_SUB_TABS : BASE_SUB_TABS
+  const PlayoffView = PLAYOFF_VIEW[leaguePath]
+  const SUB_TABS = PlayoffView ? PLAYOFF_SUB_TABS : BASE_SUB_TABS
   const [subTab, setSubTab] = useState('順位表')
   const [standings, setStandings] = useState(null)
   const [games, setGames] = useState(null)
@@ -172,7 +175,7 @@ export default function SportPanel({ sportPath, leaguePath, articles, renderGame
         ) : (
           <GameList games={games} sportPath={sportPath} leaguePath={leaguePath} onSelectGame={setSelectedGame} />
         ))}
-      {subTab === 'プレーオフ' && !error && <MlbPlayoffView onSelectGame={setSelectedGame} />}
+      {subTab === 'プレーオフ' && !error && PlayoffView && <PlayoffView onSelectGame={setSelectedGame} />}
       {subTab === '読み物' && <ArticleList articles={articles} />}
     </div>
   )

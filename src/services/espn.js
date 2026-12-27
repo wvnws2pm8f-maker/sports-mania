@@ -118,6 +118,12 @@ export function getMlbPlayoffs() {
   return getSingleFile('mlb-playoffs.json')
 }
 
+// NFLプレーオフの組み合わせ(ブラケット)。public/data/nfl-playoffs.json を読む
+// (scripts/fetch-nfl-playoffs.mjsが取得。2026-12-27の要望で追加)。
+export function getNflPlayoffs() {
+  return getSingleFile('nfl-playoffs.json')
+}
+
 // チーム詳細(ロスター等)。public/data/team/<sportPath>-<teamId>.json を読む。
 // ロスターは1日1回更新(scripts/fetch-team-details.mjs)なので、標準のfetchキャッシュのままでよい。
 const teamCache = new Map()
