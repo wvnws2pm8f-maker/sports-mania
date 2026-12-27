@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20",
+  "updatedAt": "2026-12-27",
   "note": "ボクシングは安定した無料APIが無いため、試合結果はGitHub Actions(scripts/update-boxing-data.mjs)が毎日、選手本人のWikipedia記事の戦績表からAI(Gemma)に読み取らせて反映しています(相手の名前・日付・試合方法の数字が記事に書かれているか、勝敗が両選手の記事で一致するかを確かめたものだけ)。今後の試合の追加と、引き分け・無効試合・中止は自動では反映しないので手動で直すこと。",
   "results": [
     {
@@ -150,6 +150,15 @@
     {
       "date": "2026-11-26",
       "venue": "EBARA WAVEアリーナおおた（大田区総合体育館）",
+      "cardName": "石井武志 vs ザイバージョン・メデシロ（WBA世界ミニマム級タイトルマッチ、石井の初防衛戦）",
+      "fighters": ["石井武志", "ザイバージョン・メデシロ"],
+      "winner": "石井武志",
+      "method": "判定(3-0: 118-109, 118-109, 116-111, 12回)",
+      "note": "王座獲得からわずか85日での初防衛。10回にボディーでダウンを奪い、5回には目の上をカットされる苦しい場面もあったが判定で防衛に成功"
+    },
+    {
+      "date": "2026-11-26",
+      "venue": "EBARA WAVEアリーナおおた（大田区総合体育館）",
       "cardName": "矢吹正道 vs ミエル・ファハルド（IBF世界フライ級タイトルマッチ、矢吹の3度目の防衛戦・指名試合）",
       "fighters": ["矢吹正道", "ミエル・ファハルド"],
       "winner": "矢吹正道",
@@ -170,22 +179,38 @@
       "fighters": ["Anthony Cacace", "Nick Ball"],
       "winner": "Anthony Cacace",
       "method": "判定(Unanimous Decision, 12回)"
-    }
-  ],
-  "fights": [
-    {
-      "date": "2026-10-17",
-      "venue": "The Chelsea at The Cosmopolitan of Las Vegas",
-      "cardName": "ブランドン・フィゲロア vs 亀田和毅（WBA世界フェザー級タイトルマッチ、フィゲロアの初防衛戦・亀田は世界3階級制覇に挑戦）",
-      "fighters": ["ブランドン・フィゲロア", "亀田和毅"],
-      "broadcast": "DAZN・TNT"
     },
     {
       "date": "2026-12-11",
       "venue": "Principality Stadium, Cardiff",
-      "cardName": "Tyson Fury vs Anthony Joshua（ヘビー級、英国の元世界王者同士の初対決）",
+      "cardName": "Tyson Fury vs Anthony Joshua（ヘビー級、英国の元世界王者同士の初対決・WBAスーパー世界ヘビー級王座）",
       "fighters": ["Tyson Fury", "Anthony Joshua"],
-      "broadcast": "Netflix"
+      "winner": "Anthony Joshua",
+      "method": "判定(Majority Decision 114-114, 116-112, 116-112, 12回)",
+      "note": "地味な展開と評されたが10回にボディーでフューリーを苦しめ、ジョシュアが王座獲得で3度目の世界王者に。フューリーは36勝3敗1分に後退"
+    }
+  ],
+  "fights": [
+    {
+      "date": "2026-12-31",
+      "venue": "EBARA WAVEアリーナおおた（大田区総合体育館）",
+      "cardName": "吉良大弥 vs ジャンカルロス・バルガス（WBA世界フライ級王座決定戦、吉良は国内最速6戦目での2階級制覇に挑戦）",
+      "fighters": ["吉良大弥", "ジャンカルロス・バルガス"],
+      "broadcast": "U-NEXT（U-NEXT BOXING 大晦日編、独占ライブ配信）"
+    },
+    {
+      "date": "2027-01-11",
+      "venue": "TOYOTA ARENA TOKYO",
+      "cardName": "那須川天心 vs アントニオ・バルガス（バンタム級10回戦、ノンタイトル。那須川は井上拓真戦敗戦からの再起戦）",
+      "fighters": ["那須川天心", "アントニオ・バルガス"],
+      "broadcast": "Prime Video（Prime Video Boxing 17）"
+    },
+    {
+      "date": "2027-03-09",
+      "venue": "東京ドーム",
+      "cardName": "井上尚弥 vs ブルース・キャリントン（WBC世界フェザー級タイトルマッチ、井上はスーパーバンタム級4団体統一王座を返上してフェザー級転向・勝てば日本男子初の5階級制覇）",
+      "fighters": ["井上尚弥", "ブルース・キャリントン"],
+      "broadcast": "Netflix（独占ライブ配信）"
     }
   ]
 }
