@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27",
+  "updatedAt": "2026-12-28",
   "note": "ボクシングは安定した無料APIが無いため、試合結果はGitHub Actions(scripts/update-boxing-data.mjs)が毎日、選手本人のWikipedia記事の戦績表からAI(Gemma)に読み取らせて反映しています(相手の名前・日付・試合方法の数字が記事に書かれているか、勝敗が両選手の記事で一致するかを確かめたものだけ)。今後の試合の追加と、引き分け・無効試合・中止は自動では反映しないので手動で直すこと。",
   "results": [
     {
@@ -204,6 +204,34 @@
       "cardName": "那須川天心 vs アントニオ・バルガス（バンタム級10回戦、ノンタイトル。那須川は井上拓真戦敗戦からの再起戦）",
       "fighters": ["那須川天心", "アントニオ・バルガス"],
       "broadcast": "Prime Video（Prime Video Boxing 17）"
+    },
+    {
+      "date": "2027-01-30",
+      "venue": "Co-op Live Arena, Manchester",
+      "cardName": "Daniel Dubois vs Joseph Parker（WBO世界ヘビー級タイトルマッチ、デュボアの2度目の防衛戦）",
+      "fighters": ["Daniel Dubois", "Joseph Parker"],
+      "broadcast": "DAZN"
+    },
+    {
+      "date": "2027-02-06",
+      "venue": "MGM Grand Garden Arena, Las Vegas",
+      "cardName": "Ryan Garcia vs Teofimo Lopez（WBC・WBA世界ウェルター級王座統一戦）",
+      "fighters": ["Ryan Garcia", "Teofimo Lopez"],
+      "broadcast": "DAZN"
+    },
+    {
+      "date": "2027-02-14",
+      "venue": "両国国技館",
+      "cardName": "中谷潤人 vs ラモン・カルデナス（WBC世界スーパーバンタム級暫定王座決定戦、中谷はDAZN BOXING国内初興行で9ヶ月ぶりの再起戦）",
+      "fighters": ["中谷潤人", "ラモン・カルデナス"],
+      "broadcast": "DAZN"
+    },
+    {
+      "date": "2027-02-27",
+      "venue": "State Farm Arena, Atlanta",
+      "cardName": "Jaron Ennis vs Josh Kelly（IBF・WBO・WBA世界スーパーウェルター級3団体統一戦）",
+      "fighters": ["Jaron Ennis", "Josh Kelly"],
+      "broadcast": "TNT Sports / DAZN"
     },
     {
       "date": "2027-03-09",
