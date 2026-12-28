@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
-import { Say } from './Crow.jsx'
-import { Picture, Sticker, hasPicture, MOVES } from './Pictures.jsx'
+import { Crow, Say } from './Crow.jsx'
+import { Glass } from './Glass.jsx'
+import { Picture, hasPicture, MOVES } from './Pictures.jsx'
 import { chime } from './sound.js'
 
 export const toNumber = (v) => parseFloat((v || '').normalize('NFKC')) // 全角の数字も読む
@@ -78,16 +79,16 @@ export function Explain({ x }) {
   )
 }
 
-// シールを手に入れたときの演出
+// 謎が解けたときの演出。ステンドグラスにガラスが1枚はまる
 export function Celebrate({ ep, total, got, next, onClose }) {
   const ref = useRef(null)
   useEffect(() => { ref.current.showModal() }, [])
   return (
-    <dialog ref={ref} className="party" onClose={onClose} aria-label="シールを手に入れた">
+    <dialog ref={ref} className="party" onClose={onClose} aria-label="ガラスが1枚はまった">
       <div className="fall" aria-hidden="true">{Array.from({ length: 22 }, (_, i) => <i key={i} style={{ left: `${(i * 37) % 100}%`, animationDelay: `${(i % 7) * 0.13}s`, background: ['#f3cb2e', '#e2527a', '#8cc152', '#4a9fc4'][i % 4] }} />)}</div>
-      <div className="stamp"><Sticker n={ep.episode_id} /></div>
+      <Glass got={got} fresh={ep.episode_id} />
       <h2>Ep.{ep.episode_id} の謎が解けた！</h2>
-      <Say mood="happy"><p>みごとだ。学校の庭に、シールが1枚ふえた。これで {got}／{total} 枚だ。</p></Say>
+      <div className="cheer"><Crow mood="happy" whole /><p>{got.length === total ? '15枚、全部そろった！　これは、君が自分の手で完成させた窓だ。' : `みごとだ。ガラスが1枚はまった。これで ${got.length}／${total} 枚だ。`}</p></div>
       {next && <p className="nexts"><b>次にこまること</b>{next}</p>}
       <button className="btn" onClick={() => ref.current.close()}>とじて、まとめを見る</button>
     </dialog>

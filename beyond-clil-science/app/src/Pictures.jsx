@@ -1,4 +1,4 @@
-// 選択肢・導入・シールの絵。色は紙の上の絵として固定する
+// 選択肢・導入・見出しの絵。色は紙の上の絵として固定する
 const G = '#3f8f3a', D = '#27632a', L = '#8cc152'
 const ink = { fill: 'none', stroke: '#22302a', strokeWidth: 2, strokeLinejoin: 'round', strokeLinecap: 'round' }
 
@@ -65,7 +65,7 @@ const SCENES = {
 }
 export const Scene = ({ n, alt }) => SCENES[n] ? <svg className="scene" viewBox="0 0 640 250" role="img" aria-label={alt}>{SCENES[n]}</svg> : null
 
-// ---- シール。100×100 の中に、根もとを (50,96) にしてかく
+// ---- 掲示用ページの見出しの絵。100×100 の中に、根もとを (50,96) にしてかく
 const petals = (n, c, r = 12, w = 7, h = 11) => Array.from({ length: n }, (_, i) => <ellipse key={i} cy={-r} rx={w} ry={h} fill={c} transform={`rotate(${i * 360 / n})`} />)
 const STICKERS = {
   1: <g transform="translate(50 96)"><g transform="rotate(-50) scale(.5)"><path d={LEAF} fill={D} /></g><g transform="rotate(50) scale(.5)"><path d={LEAF} fill={G} /></g><g transform="scale(.58)"><path d={LEAF} fill={L} /><Veins stroke={D} w={2.5} /></g></g>,
@@ -85,22 +85,6 @@ const STICKERS = {
   15: <><path d="M10 30q20-10 40 0 20-10 40 0v56q-20-10-40 0-20-10-40 0z" fill="#fffdf4" stroke="#7d5636" strokeWidth="4" /><path d="M50 30v56" stroke="#7d5636" strokeWidth="3" /><g transform="translate(30 74) scale(.3)"><path d={LEAF} fill={G} /></g><g transform="translate(70 54)">{petals(8, '#e2527a', 9, 4, 7)}<circle r="5" fill="#f3cb2e" /></g><path d="M58 72h24" stroke="#b7ae94" strokeWidth="3" /></>
 }
 export const Sticker = ({ n }) => <svg viewBox="0 0 100 100" aria-hidden="true">{STICKERS[n]}</svg>
-
-// 学校の庭。シールを手に入れた回の植物が、色つきで現れる
-const SPOTS = [[1, 118, 356, 84], [2, 206, 372, 92], [3, 296, 330, 130], [4, 36, 262, 190], [5, 392, 380, 78], [6, 478, 338, 96], [7, 566, 392, 82], [8, 470, 232, 104], [9, 640, 306, 130], [10, 742, 372, 112], [11, 836, 236, 180], [12, 660, 414, 74], [13, 336, 424, 66], [14, 566, 280, 100], [15, 868, 396, 96]]
-export function Garden({ got }) {
-  return (
-    <svg className="garden" viewBox="0 0 1000 500" role="img" aria-label={`学校の庭の絵。15の植物や道具のうち、${got.length}こが色づいている`}>
-      <rect width="1000" height="500" fill="#a9d7e6" /><circle cx="880" cy="76" r="40" fill="#fff0b8" />
-      <path d="M80 90q10-26 40-20 14-26 46-10 30-4 30 30zM600 60q10-20 34-16 14-20 40-6 24 0 24 22z" fill="#fff" opacity=".85" />
-      <path d="M0 250q180-90 380-30t620-40v320H0z" fill="#8fc3a0" />
-      <path d="M250 110h460v170H250z" fill="#f4ead5" /><path d="M710 110h36v170h-36z" fill="#d6c5a4" /><path d="M430 66h100v214H430z" fill="#fbf4e4" /><path d="M250 100h496v14H250z" fill="#b0563c" /><circle cx="480" cy="100" r="19" fill="#fff" stroke="#6d675b" strokeWidth="4" /><path d="M480 88v12l8 6" stroke="#6d675b" strokeWidth="3" fill="none" />
-      {[274, 326, 378, 552, 604, 656].flatMap((x) => [136, 196].map((y) => <rect key={`${x}${y}`} x={x} y={y} width="36" height="34" fill="#8fc0d3" />))}
-      <path d="M0 292q260-46 520-14t480-22v244H0z" fill="#9ccb6b" /><path d="M0 384q300-40 560-8t440-22v146H0z" fill="#7fb34f" /><path d="M430 280h100l60 220H330z" fill="#e6d3a8" opacity=".9" />
-      {SPOTS.map(([n, x, y, s]) => <svg key={n} x={x} y={y - (s - 84)} width={s} height={s} viewBox="0 0 100 100" className={got.includes(n) ? '' : 'yet'}><ellipse cx="50" cy="96" rx="34" ry="4" fill="#00000024" />{STICKERS[n]}</svg>)}
-    </svg>
-  )
-}
 
 // ---- うごく図解。s は今の場面の番号
 const Tag = ({ x, y, children, show = true }) => show ? <g><rect x={x - 46} y={y - 17} width="92" height="24" rx="12" fill="#fffdf4" stroke="#22302a" /><T x={x} y={y} a="middle">{children}</T></g> : null

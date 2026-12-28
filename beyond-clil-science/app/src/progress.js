@@ -11,7 +11,7 @@ export function marksOf(ep, w) {
     ['つたえた', !!w.en?.trim() || !!w.posted]
   ]
 }
-export const gotStickers = (unit, store) => unit.episodes.filter((e) => workOf(store, unit, e).knowOpen).map((e) => e.episode_id)
+export const gotPieces = (unit, store) => unit.episodes.filter((e) => workOf(store, unit, e).knowOpen).map((e) => e.episode_id)
 
 // 1回で正解した数。まちがえても、解けていれば「直してわかった」に数える
 export function understanding(ep, w) {

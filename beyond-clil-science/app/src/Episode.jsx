@@ -6,7 +6,7 @@ import { Crow, Say } from './Crow.jsx'
 import { Scene } from './Pictures.jsx'
 import { Celebrate, Explain, Quiz, toNumber } from './Quiz.jsx'
 import LensWriter from './LensWriter.jsx'
-import { gotStickers } from './progress.js'
+import { gotPieces } from './progress.js'
 import Gallery from './Gallery.jsx'
 import Culture from './Culture.jsx'
 
@@ -222,7 +222,7 @@ function Logic({ unit, ep, work, set, store }) {
       )}
       <Area id="reason" rows={6} label={p.closing?.question || '推理メモ'} hint={p.closing?.hint || '日本語でも英語でも、得意な言葉で書いてよい。図や表は紙に描いて、あとで写真を投稿できる。'}
         value={work.reason} onChange={(reason) => set({ reason })} />
-      <Reveal label={story ? '答えをとどけて、シールをもらう' : p.closing ? '教授の封印を開ける' : '必須知識と照らし合わせる'} locked={locked || !work.reason?.trim()} lockedText={locked ? (story ? '確認を全部終えると開ける。' : '錠を全部開けると、封印が開く。') : story ? '最初の疑問に答えると開ける。' : p.closing ? '最初の謎に答えると開ける。' : '先に推理メモを書くと開ける。'}
+      <Reveal label={story ? '答えをとどけて、ガラスを1枚はめる' : p.closing ? '教授の封印を開ける' : '必須知識と照らし合わせる'} locked={locked || !work.reason?.trim()} lockedText={locked ? (story ? '確認を全部終えると開ける。' : '錠を全部開けると、封印が開く。') : story ? '最初の疑問に答えると開ける。' : p.closing ? '最初の謎に答えると開ける。' : '先に推理メモを書くと開ける。'}
         open={work.knowOpen} onOpen={() => { set({ knowOpen: true }); setParty(true) }}>
         {ep.explainer && !ep.explainer.in_field && <Explain x={ep.explainer} />}
         {ep.story?.mislead && <><h3>この回のわな</h3><p>{ep.story.mislead}</p></>}
@@ -232,7 +232,7 @@ function Logic({ unit, ep, work, set, store }) {
         {ep.story?.unlock && <p className="unlock">{ep.story.unlock}</p>}
         {ep.story?.next_mystery && <><h3>{story ? '次にこまること' : '新しい謎'}</h3><p>{ep.story.next_mystery}</p></>}
       </Reveal>
-      {party && <Celebrate ep={ep} total={unit.episodes.length} got={gotStickers(unit, store).length} next={ep.story?.next_mystery} onClose={() => setParty(false)} />}
+      {party && <Celebrate ep={ep} total={unit.episodes.length} got={gotPieces(unit, store)} next={ep.story?.next_mystery} onClose={() => setParty(false)} />}
       {ep.scientist && <Scientist s={ep.scientist} work={work} set={set} />}
     </>
   )

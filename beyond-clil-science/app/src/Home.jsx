@@ -2,13 +2,13 @@ import { useState } from 'react'
 import { units } from './data.js'
 import { STAGES } from './Episode.jsx'
 import Art from './Art.jsx'
-import { Garden, Sticker } from './Pictures.jsx'
-import { gotStickers, marksOf, understanding, workOf } from './progress.js'
+import { Glass, Piece } from './Glass.jsx'
+import { gotPieces, marksOf, understanding, workOf } from './progress.js'
 
 export default function Home({ unit, store }) {
   const [asking, setAsking] = useState(false)
-  const got = gotStickers(unit, store)
-  const garden = unit.id === 'plant'
+  const got = gotPieces(unit, store)
+  const glass = unit.id === 'plant'
   const sums = unit.episodes.map((e) => understanding(e, workOf(store, unit, e))).reduce((a, b) => ({ total: a.total + b.total, first: a.first + b.first, fixed: a.fixed + b.fixed }), { total: 0, first: 0, fixed: 0 })
   const blocks = [...new Set(unit.episodes.map((e) => e.block))]
   const doneCount = (ep) => Object.values(store.state.work[`${unit.id}/${ep.episode_id}`]?.done || {}).filter(Boolean).length
@@ -35,15 +35,15 @@ export default function Home({ unit, store }) {
                 Ep.{next.episode_id}「{next.title}」{doneCount(next) ? 'の続きへ' : 'を始める'}
               </a>
             </div>
-            {garden ? <Garden got={got} /> : <Art kind={unit.art} />}
+            {glass ? <Glass got={got} /> : <Art kind={unit.art} />}
           </div>
         </div>
       </header>
 
       <main className="wrap">
-        {garden && (
+        {glass && (
           <section className="status">
-            <div><b>{got.length}<small>／{unit.episodes.length}枚</small></b><p>集めたシール。全部そろうと、学校の庭が完成する。</p></div>
+            <div><b>{got.length}<small>／{unit.episodes.length}枚</small></b><p>はめたガラス。1話を解くと1枚はまり、15枚で窓が完成する。</p></div>
             <div><b>{sums.first + sums.fixed}<small>／{sums.total}問</small></b><p>解けた確認問題。1回で正解 {sums.first}問、考え直して正解 {sums.fixed}問。</p></div>
             <a className="btn ghost" href={`#${unit.id}-guide`}>わたしたちの植物ガイドを見る</a>
           </section>
@@ -55,9 +55,9 @@ export default function Home({ unit, store }) {
               {unit.episodes.filter((e) => e.block === b).map((e) => (
                 <li key={e.episode_id}>
                   <a href={`#${unit.id}-${e.episode_id}-${STAGES[0].id}`}>
-                    {garden ? <span className={`seal ${got.includes(e.episode_id) ? '' : 'yet'}`}><Sticker n={e.episode_id} /></span> : <span className="num">{e.episode_id}</span>}
+                    {glass ? <Piece n={e.episode_id} on={got.includes(e.episode_id)} /> : <span className="num">{e.episode_id}</span>}
                     <span>
-                      <strong>{garden && `Ep.${e.episode_id}　`}{e.title}</strong>
+                      <strong>{glass && `Ep.${e.episode_id}　`}{e.title}</strong>
                       <small>{e.unit}</small>
                       <span className="marks4">{marksOf(e, workOf(store, unit, e)).map(([t, on]) => <i key={t} className={on ? 'on' : ''}>{on ? '✓ ' : ''}{t}</i>)}</span>
                       {e.culture_bonus_riddle.is_english_challenge && <span className="tag">英語チャレンジ</span>}
