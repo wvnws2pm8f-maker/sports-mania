@@ -2,6 +2,11 @@ import { useState } from 'react'
 import { lenses, lensById, bridgeFrames, figureUrl } from './data.js'
 import { newId } from './store.js'
 import { Area, FrameBuilder, ImagePicker, Reveal } from './parts.jsx'
+import { Crow, Say } from './Crow.jsx'
+import { Scene } from './Pictures.jsx'
+import { Celebrate, Explain, Quiz, toNumber } from './Quiz.jsx'
+import LensWriter from './LensWriter.jsx'
+import { gotStickers } from './progress.js'
 import Gallery from './Gallery.jsx'
 import Culture from './Culture.jsx'
 
@@ -32,7 +37,8 @@ export default function Episode({ unit, ep, stage, store }) {
     <>
       <header className="bar">
         <div className="wrap">
-          <a href={`#${unit.id}`}>{unit.tab}の一覧へ</a>
+          <div className="tools"><a href={`#${unit.id}`}>{unit.tab}の一覧へ</a>
+            <button aria-pressed={!!store.state.sound} onClick={() => store.setState((st) => ({ ...st, sound: !st.sound }))}>正解の音：{store.state.sound ? '出す' : '出さない'}</button></div>
           <h1>Ep.{ep.episode_id}　{ep.title}</h1>
           <p>{ep.unit}{ep.grade && `　｜　${ep.grade}`}</p>
           <nav className="steps" aria-label="ステップ">
@@ -67,13 +73,14 @@ function Riddle({ unit, ep, work, set, store }) {
   return (
     <>
       {ep.story?.mission && <p className="mission"><b>みんなの仕事</b>{ep.story.mission}</p>}
+      <Scene n={ep.story?.mission && ep.episode_id} alt={`${ep.title}の場面の絵`} />
       <blockquote className="riddle">
         {en ? <><p lang="en">{en}</p><p>{ja}</p></> : <p className="ask">{ja}</p>}
       </blockquote>
       {ep.story?.journal && (
         <section className="journal">
-          <h2>クロウ教授の日誌</h2>
-          <p>{ep.story.journal}</p>
+          <Crow mood="hello" />
+          <div><h2>クロウ教授の日誌</h2><p>{ep.story.journal}</p></div>
         </section>
       )}
       {prediction && (
@@ -114,16 +121,17 @@ function Field({ unit, ep, work, set }) {
         </>
       )}
       {!open ? (
-        <Reveal label="先輩の失敗メモと、安全な進め方を見る" locked={!work.plan?.trim()} lockedText="先に自分たちの計画を書こう。" onOpen={() => set({ planOpen: true })} />
+        <Reveal label="教授の失敗メモと、安全な進め方を見る" locked={!work.plan?.trim()} lockedText="先に自分たちの計画を書こう。" onOpen={() => set({ planOpen: true })} />
       ) : <>
       {ep.story?.failure_note && (
         <section className="journal">
-          <h2>先輩の失敗メモ</h2>
-          <p>{ep.story.failure_note}</p>
+          <Crow mood="sad" />
+          <div><h2>クロウ教授の失敗メモ</h2><p>{ep.story.failure_note}</p></div>
         </section>
       )}
       <h2>{plan ? 'やってみる' : '証拠を集めよう'}</h2>
       {figure && <img className="figure" src={figure} alt={table.figure_alt} />}
+      {ep.explainer?.in_field && <Explain x={ep.explainer} />}
       <ul className="checks">
         {ep.step2_verification.map((t, i) => (
           <li key={i}><label>
@@ -169,7 +177,8 @@ function DataTable({ table, work, set }) {
   )
 }
 
-function Logic({ unit, ep, work, set }) {
+function Logic({ unit, ep, work, set, store }) {
+  const [party, setParty] = useState(false)
   const p = ep.step3_puzzle
   const table = ep.step2_table
   const guess = [work.predict, work.guess].filter(Boolean).join('\n')
@@ -178,30 +187,27 @@ function Logic({ unit, ep, work, set }) {
   const locked = !!p.closing && opened < (p.checks?.length || 0)
   const story = !!ep.story?.mission
   const evidence = [...data, work.evidence, work.trouble].filter(Boolean).join('\n')
-  return (
-    <>
-      <h2>{p.title}</h2>
-      <p className="prompt">{p.prompt}</p>
-      {table?.figure && <img className="figure" src={figureUrl(unit.id, table.figure)} alt={table.figure_alt} />}
-      {(guess || evidence) && (
+  const recall = (guess || evidence) && (
         <div className="recall">
           {guess && <div><h3>最初の予想</h3><p>{guess}</p></div>}
           {evidence && <div><h3>集めた証拠</h3><p>{evidence}</p></div>}
         </div>
-      )}
+      )
+  return (
+    <>
+      <h2>{p.title}</h2>
+      {!story && <p className="prompt">{p.prompt}</p>}
+      {table?.figure && <img className="figure" src={figureUrl(unit.id, table.figure)} alt={table.figure_alt} />}
+      {!story && recall}
       {p.pair_cards && <PairCards cards={p.pair_cards} work={work} set={set} />}
-      {p.checks && (
-        <>
-          {p.closing && <h2 className="locks">{story ? '理解の確認' : '錠'} {opened}／{p.checks.length}</h2>}
-          <ol className="calc">
-            {p.checks.map((c, i) => (
-              <Check key={c.question} id={`check${i}`} c={c} value={work.calc?.[i]} onOpen={() => set((w) => ({ locks: { ...w.locks, [i]: true } }))}
-                onChange={(v) => set((w) => ({ calc: { ...w.calc, [i]: v } }))} />
-            ))}
-          </ol>
-        </>
+      {p.checks && <Quiz checks={p.checks} work={work} set={set} store={store} name={story ? '理解の確認' : p.closing ? '錠' : '計算の確認'} />}
+      {story && (recall || p.pair_talk) && (
+        <details className="more"><summary>自分の記録を見ながら、ペアで話す</summary>
+          <p className="prompt">{p.prompt}</p>{recall}
+          <ul className="talk">{p.pair_talk?.map((t) => <li key={t}>{t}</li>)}</ul>
+        </details>
       )}
-      {p.pair_talk && (
+      {!story && p.pair_talk && (
         <section className="talk">
           <h2>ペアで話そう（日本語でよい）</h2>
           <ul>{p.pair_talk.map((t) => <li key={t}>{t}</li>)}</ul>
@@ -210,14 +216,15 @@ function Logic({ unit, ep, work, set }) {
       {p.closing && (
         <section className="closing">
           <h2>{story ? '最初の疑問にもどる' : '最初の謎にもどる'}</h2>
-          <blockquote className="riddle">{ep.step1_riddle.en ? <p lang="en">{ep.step1_riddle.en}</p> : <p>{ep.step1_riddle.ja}</p>}</blockquote>
+          <blockquote className="riddle small">{ep.step1_riddle.en ? <p lang="en">{ep.step1_riddle.en}</p> : <p>{ep.step1_riddle.ja}</p>}</blockquote>
           {work.predict && <p>最初の予想：{work.predict}</p>}
         </section>
       )}
       <Area id="reason" rows={6} label={p.closing?.question || '推理メモ'} hint={p.closing?.hint || '日本語でも英語でも、得意な言葉で書いてよい。図や表は紙に描いて、あとで写真を投稿できる。'}
         value={work.reason} onChange={(reason) => set({ reason })} />
-      <Reveal label={story ? '学んだことをまとめて見る' : p.closing ? '教授の封印を開ける' : '必須知識と照らし合わせる'} locked={locked || !work.reason?.trim()} lockedText={locked ? (story ? '確認を全部終えると開ける。' : '錠を全部開けると、封印が開く。') : story ? '最初の疑問に答えると開ける。' : p.closing ? '最初の謎に答えると開ける。' : '先に推理メモを書くと開ける。'}
-        open={work.knowOpen} onOpen={() => set({ knowOpen: true })}>
+      <Reveal label={story ? '答えをとどけて、シールをもらう' : p.closing ? '教授の封印を開ける' : '必須知識と照らし合わせる'} locked={locked || !work.reason?.trim()} lockedText={locked ? (story ? '確認を全部終えると開ける。' : '錠を全部開けると、封印が開く。') : story ? '最初の疑問に答えると開ける。' : p.closing ? '最初の謎に答えると開ける。' : '先に推理メモを書くと開ける。'}
+        open={work.knowOpen} onOpen={() => { set({ knowOpen: true }); setParty(true) }}>
+        {ep.explainer && !ep.explainer.in_field && <Explain x={ep.explainer} />}
         {ep.story?.mislead && <><h3>この回のわな</h3><p>{ep.story.mislead}</p></>}
         <h3>必須知識</h3>
         <ul className="know">{p.key_knowledge.map((k) => <li key={k}>{k}</li>)}</ul>
@@ -225,6 +232,7 @@ function Logic({ unit, ep, work, set }) {
         {ep.story?.unlock && <p className="unlock">{ep.story.unlock}</p>}
         {ep.story?.next_mystery && <><h3>{story ? '次にこまること' : '新しい謎'}</h3><p>{ep.story.next_mystery}</p></>}
       </Reveal>
+      {party && <Celebrate ep={ep} total={unit.episodes.length} got={gotStickers(unit, store).length} next={ep.story?.next_mystery} onClose={() => setParty(false)} />}
       {ep.scientist && <Scientist s={ep.scientist} work={work} set={set} />}
     </>
   )
@@ -246,28 +254,6 @@ function PairCards({ cards, work, set }) {
     </section>
   )
 }
-
-// 数を入れる、または選んで答える小問。まちがえると、その考えと合わない証拠かヒントを出す。答えは言わない
-function Check({ id, c, value = '', onChange, onOpen, done }) {
-  const [tried, setTried] = useState(false)
-  const ok = c.options ? value === c.answer : value.trim() !== '' && Math.abs(toNumber(value) - c.answer) < 0.05
-  const change = (e) => { onChange(e.target.value); setTried(false) }
-  return (
-    <li>
-      <label htmlFor={id}>{c.question}</label>
-      <span className="row">
-        {c.options
-          ? <select id={id} value={value} onChange={change}><option value="">選ぶ</option>{c.options.map((o) => <option key={o}>{o}</option>)}</select>
-          : <><input id={id} inputMode="decimal" maxLength={8} value={value} onChange={change} /><span>{c.unit}</span></>}
-        <button className="btn ghost" disabled={!value.trim()} onClick={() => { setTried(true); if (ok) onOpen() }}>確かめる</button>
-      </span>
-      <p role="status">{tried && (ok ? done || `正解。${c.options ? 'そう言える証拠' : 'どんな式で求めたか'}を、メモに残そう。` : c.routes?.[value.normalize('NFKC').trim()] || c.routes?.[value] || `もう一度。${c.hint}`)}</p>
-    </li>
-  )
-}
-
-// 全角で入力した数字も読む
-const toNumber = (v) => parseFloat((v || '').normalize('NFKC'))
 
 // 科学者の追体験。自分ならどうするかを書いてから、実際の方法を見る
 function Scientist({ s, work, set }) {
@@ -303,9 +289,6 @@ function Product({ unit, ep, work, set, store }) {
         <Area key={f.label} id={`page${i}`} label={f.label} hint={f.hint} value={mine[i]} onChange={(v) => set((w) => ({ page: { ...w.page, [i]: v } }))} />
       ))}
       <ImagePicker value={work.image} onChange={(image) => set({ image })} />
-      <h2>使ってもらって、直す</h2>
-      <p className="prompt">{p.test}</p>
-      <Area id="fix" label="まよった所と、直したこと" value={work.fix} onChange={(fix) => set({ fix })} />
     </section>
   )
 }
@@ -323,16 +306,17 @@ function Output({ unit, ep, work, set, store }) {
   const page = ep.product ? ep.product.fields.map((f, i) => work.page?.[i]?.trim() && `${f.label}：${work.page[i].trim()}`).filter(Boolean).join('\n') : ''
   const useSentence = (s) => set((w) => ({ en: [w.en?.trim(), s].filter(Boolean).join(' ') }))
   const post = () => {
+    const id = newId()
     store.setState((st) => ({
       ...st,
       posts: [...st.posts, {
-        id: newId(), unit: unit.id, ep: ep.episode_id, lens: work.lens,
+        id, unit: unit.id, ep: ep.episode_id, lens: work.lens,
         name: st.name.trim(), en: (work.en || '').trim(), note: [page, (work.note || '').trim()].filter(Boolean).join('\n').slice(0, 1200), image: work.image || '', at: Date.now(), comments: []
       }]
     }))
     // 図は投稿側に移し、同じ画像を2重に保存しない
-    set((w) => ({ posted: true, image: '', done: { ...w.done, output: true } }))
-    location.hash = `#${unit.id}-${ep.episode_id}-gallery`
+    set((w) => ({ posted: true, postId: work.image ? id : w.postId || id, image: '', done: { ...w.done, output: true } }))
+    if (!ep.product) location.hash = `#${unit.id}-${ep.episode_id}-gallery`
   }
   const ready = page || (lens && work.en?.trim())
 
@@ -362,7 +346,7 @@ function Output({ unit, ep, work, set, store }) {
       <Area id="en" lang="en" label="結論（英語）" hint="フレームから入れた文は、自由に書き直してよい。"
         value={work.en} onChange={(en) => set({ en })} />
       <Area id="note" label="補足（日本語・ほかの言葉）" value={work.note} onChange={(note) => set({ note })} />
-      {!ep.product && <ImagePicker value={work.image} onChange={(image) => set({ image })} />}
+      <ImagePicker value={work.image} onChange={(image) => set({ image })} />
       <Reveal label="模範アウトプットと比べる" locked={!work.en?.trim()} lockedText="自分の英文を書くと開ける。"
         open={work.exOpen} onOpen={() => set({ exOpen: true })}>
         <p lang="en" className="big">{s4.example_output}</p>
@@ -370,18 +354,7 @@ function Output({ unit, ep, work, set, store }) {
     </>
   )
 
-  return (
-    <>
-      {ep.product && <Product unit={unit} ep={ep} work={work} set={set} store={store} />}
-      {s4.core && (
-        <>
-          <h2>英語で1文だけ</h2>
-          <ol className="calc one">
-            <Check id="core" c={s4.core} value={work.core} onChange={(core) => set({ core })} onOpen={() => {}} done="正解。声に出して読んでみよう。" />
-          </ol>
-        </>
-      )}
-      {ep.product ? <details className="more"><summary>もっと英語で書いてみたい人へ</summary>{english}</details> : english}
+  const postRow = (
       <div className="post-row">
         <label htmlFor="name">ニックネーム</label>
         <input id="name" maxLength={20} value={store.state.name} placeholder="本名は書かない"
@@ -389,11 +362,35 @@ function Output({ unit, ep, work, set, store }) {
         <button className="btn" disabled={!ready} onClick={post}>{work.posted ? 'もう1つ投稿する' : '開放ページに投稿する'}</button>
         {!ready && <small>{ep.product ? 'ページを書くと投稿できる。' : 'メガネを選び、英文を書くと投稿できる。'}</small>}
       </div>
-
+  )
+  const drill = (
+    <>
       <h2>3段階演習</h2>
       {['lv1', 'lv2', 'lv3'].map((lv, i) => (
         <Exercise key={lv} lv={lv} name={['基礎', '公立高校入試レベル', '難関私立・思考力記述'][i]} ex={ep.exercises[lv]} work={work} set={set} />
       ))}
+    </>
+  )
+  if (!ep.product) return <>{english}{postRow}{drill}</>
+
+  const part = work.part || 0
+  const parts = ['ページを作る', '使って直す', '英語で伝える', '練習問題']
+  const go = (n) => { set({ part: n }); window.scrollTo(0, 0) }
+  return (
+    <>
+      <nav className="parts" aria-label="この画面でやること">{parts.map((t, i) => <button key={t} aria-current={i === part ? 'step' : undefined} onClick={() => go(i)}><b>{i + 1}</b>{t}</button>)}</nav>
+      {part === 0 && <Product unit={unit} ep={ep} work={work} set={set} store={store} />}
+      {part === 1 && (
+        <>
+          <h2>使ってもらって、直す</h2>
+          <Say mood="hello"><p>{ep.product.test}</p></Say>
+          <Area id="fix" rows={5} label="まよった所と、直したこと" value={work.fix} onChange={(fix) => set({ fix })} />
+          <p><a className="btn ghost" href={`#${unit.id}-guide`}>掲示用のページを見る</a></p>
+        </>
+      )}
+      {part === 2 && <><LensWriter list={s4.lens_choices} work={work} set={set} />{postRow}{work.posted && <Say mood="happy" tone="good" title="投稿した！"><p><a href={`#${unit.id}-${ep.episode_id}-gallery`}>開放ページ</a>で、友達のページと見くらべよう。</p></Say>}</>}
+      {part === 3 && drill}
+      {part < 3 && <p><button className="btn ghost" onClick={() => go(part + 1)}>次の「{parts[part + 1]}」へ</button></p>}
     </>
   )
 }
@@ -413,6 +410,7 @@ function Exercise({ lv, name, ex, work, set }) {
             <button key={m} aria-pressed={a.mark === m} onClick={() => put({ mark: m })}>{m}</button>
           ))}
         </div>
+        {a.mark && <Say key={a.mark} mood={a.mark === 'できた' ? 'happy' : 'think'} tone={a.mark === 'できた' ? 'good' : 'retry'}><p>{{ できた: 'よし。なぜそうなるかも、友達に説明できるかな？', おしい: 'あと少し。模範の答えとくらべて、足りない言葉に線を引こう。', もう一度: 'だいじょうぶ。「うごく図解」か自分の記録にもどって、もう一度考えよう。' }[a.mark]}</p></Say>}
       </Reveal>
     </section>
   )

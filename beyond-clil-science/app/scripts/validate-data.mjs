@@ -63,8 +63,11 @@ for (const dir of dirs) {
     if (e.step2_plan) need(text(e.step2_plan.question) && text(e.step2_plan.hint), 'step2_plan')
     if (e.scientist) need(['situation', 'question', 'what_they_did'].every((k) => text(e.scientist[k])), 'scientist')
     if (e.product) need(text(e.product.title) && text(e.product.test) && Array.isArray(e.product.fields) && e.product.fields.every((f) => text(f.label) && text(f.hint)), 'product')
-    const co = e.step4_clil?.core
-    if (co) need(text(co.question) && list(co.options) && co.options.includes(co.answer) && text(co.hint), 'step4_clil.core')
+    const lc = e.step4_clil?.lens_choices
+    if (e.product || lc) need(Array.isArray(lc) && lc.length === 3 && lc.every((l) => lensIds.has(l.lens_id) && text(l.question) && text(l.example) && [...l.starters, ...l.words].every((w) => text(w.en) && text(w.ja))), 'step4_clil.lens_choices（3つ。product を書いたら必要）')
+    if (e.product) need(text(e.product.poster_title), 'product.poster_title')
+    if (e.explainer) need(text(e.explainer.id) && text(e.explainer.title) && list(e.explainer.steps), 'explainer')
+    for (const q of e.step3_puzzle?.checks || []) if (q.pictures) need(q.pictures.length === q.options?.length, 'checks.pictures（options と同じ数）')
     const pz = e.step3_puzzle
     if (pz?.pair_cards) need(pz.pair_cards.length === 2 && pz.pair_cards.every((c) => text(c.en) && text(c.ja_hint)), 'step3_puzzle.pair_cards（2枚）')
     if (pz?.closing) need(text(pz.closing.question) && text(pz.closing.hint) && Array.isArray(pz.checks), 'step3_puzzle.closing（checks も必要）')

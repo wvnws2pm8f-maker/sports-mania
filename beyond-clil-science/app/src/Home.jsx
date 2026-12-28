@@ -2,9 +2,14 @@ import { useState } from 'react'
 import { units } from './data.js'
 import { STAGES } from './Episode.jsx'
 import Art from './Art.jsx'
+import { Garden, Sticker } from './Pictures.jsx'
+import { gotStickers, marksOf, understanding, workOf } from './progress.js'
 
 export default function Home({ unit, store }) {
   const [asking, setAsking] = useState(false)
+  const got = gotStickers(unit, store)
+  const garden = unit.id === 'plant'
+  const sums = unit.episodes.map((e) => understanding(e, workOf(store, unit, e))).reduce((a, b) => ({ total: a.total + b.total, first: a.first + b.first, fixed: a.fixed + b.fixed }), { total: 0, first: 0, fixed: 0 })
   const blocks = [...new Set(unit.episodes.map((e) => e.block))]
   const doneCount = (ep) => Object.values(store.state.work[`${unit.id}/${ep.episode_id}`]?.done || {}).filter(Boolean).length
   const next = unit.episodes.find((e) => doneCount(e) < STAGES.length) || unit.episodes[0]
@@ -30,12 +35,19 @@ export default function Home({ unit, store }) {
                 Ep.{next.episode_id}「{next.title}」{doneCount(next) ? 'の続きへ' : 'を始める'}
               </a>
             </div>
-            <Art kind={unit.art} />
+            {garden ? <Garden got={got} /> : <Art kind={unit.art} />}
           </div>
         </div>
       </header>
 
       <main className="wrap">
+        {garden && (
+          <section className="status">
+            <div><b>{got.length}<small>／{unit.episodes.length}枚</small></b><p>集めたシール。全部そろうと、学校の庭が完成する。</p></div>
+            <div><b>{sums.first + sums.fixed}<small>／{sums.total}問</small></b><p>解けた確認問題。1回で正解 {sums.first}問、考え直して正解 {sums.fixed}問。</p></div>
+            <a className="btn ghost" href={`#${unit.id}-guide`}>わたしたちの植物ガイドを見る</a>
+          </section>
+        )}
         {blocks.map((b) => (
           <section key={b} className="block">
             <h2>第{b}ブロック{unit.blocks[b] ? `：${unit.blocks[b]}` : ''}</h2>
@@ -43,13 +55,11 @@ export default function Home({ unit, store }) {
               {unit.episodes.filter((e) => e.block === b).map((e) => (
                 <li key={e.episode_id}>
                   <a href={`#${unit.id}-${e.episode_id}-${STAGES[0].id}`}>
-                    <span className="num">{e.episode_id}</span>
+                    {garden ? <span className={`seal ${got.includes(e.episode_id) ? '' : 'yet'}`}><Sticker n={e.episode_id} /></span> : <span className="num">{e.episode_id}</span>}
                     <span>
-                      <strong>{e.title}</strong>
+                      <strong>{garden && `Ep.${e.episode_id}　`}{e.title}</strong>
                       <small>{e.unit}</small>
-                      <span className="meter" role="img" aria-label={`${STAGES.length}段階のうち${doneCount(e)}段階が完了`}>
-                        {STAGES.map((s) => <i key={s.id} className={store.state.work[`${unit.id}/${e.episode_id}`]?.done?.[s.id] ? 'on' : ''} />)}
-                      </span>
+                      <span className="marks4">{marksOf(e, workOf(store, unit, e)).map(([t, on]) => <i key={t} className={on ? 'on' : ''}>{on ? '✓ ' : ''}{t}</i>)}</span>
                       {e.culture_bonus_riddle.is_english_challenge && <span className="tag">英語チャレンジ</span>}
                     </span>
                   </a>
