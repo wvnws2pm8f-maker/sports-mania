@@ -161,3 +161,11 @@ textarea{resize:vertical;line-height:1.6;display:block}
 .card-text [lang=en]{font-size:19px;font-weight:700;margin-bottom:8px}
 .locks{margin-top:28px}
 .closing{margin-top:32px}
+.mission{display:flex;flex-wrap:wrap;gap:2px 14px;margin:0 0 16px;font-size:18px}
+.mission b{color:var(--accent)}
+.riddle .ask{font-size:clamp(21px,3vw,27px);font-weight:700;line-height:1.7;margin:0}
+.scientist,.product{margin-top:36px}
+.product dl{margin:0 0 12px;padding:12px 16px;background:var(--panel);border-radius:8px}
+.product dt{font-weight:700}
+.product dd{margin:0 0 8px;white-space:pre-line;overflow-wrap:anywhere}
+.product summary,.more summary{min-height:44px;padding:8px 0;font-weight:700;cursor:pointer}

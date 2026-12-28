@@ -68,7 +68,7 @@ function PostBody({ post }) {
   return (
     <article>
       <p className="by"><b>{post.name || 'ななしの調査員'}</b>{l && <span>{l.icon} {l.name}</span>}</p>
-      <p lang="en" className="big">{post.en}</p>
+      {post.en && <p lang="en" className="big">{post.en}</p>}
       {post.note && <p className="pre">{post.note}</p>}
       {post.image && <img className="pic" src={post.image} alt="投稿された図" />}
     </article>

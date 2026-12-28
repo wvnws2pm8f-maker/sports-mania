@@ -51,14 +51,14 @@ export function importPosts(text) {
       lens: Number(p?.lens),
       name: str(p?.name, 20),
       en: str(p?.en, 600),
-      note: str(p?.note, 600),
+      note: str(p?.note, 1200),
       image: /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(p?.image || '') ? p.image : '',
       at: Number(p?.at) || 0,
       comments: (Array.isArray(p?.comments) ? p.comments : []).slice(0, 100)
         .map((c) => ({ id: str(c?.id, 60), name: str(c?.name, 20), text: str(c?.text, 300) }))
         .filter((c) => c.id && c.text)
     }))
-    .filter((p) => p.id && p.unit && Number.isFinite(p.ep) && p.en)
+    .filter((p) => p.id && p.unit && Number.isFinite(p.ep) && (p.en || p.note))
 }
 
 // 同じ投稿は1つにまとめ、コメントだけを合流させる

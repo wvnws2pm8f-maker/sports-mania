@@ -42,7 +42,7 @@ for (const dir of dirs) {
     need(Number.isInteger(e.block), 'block')
     need(text(e.title), 'title')
     need(text(e.unit), 'unit')
-    need(text(e.step1_riddle?.en), 'step1_riddle.en')
+    need(text(e.step1_riddle?.en) || text(e.story?.mission), 'step1_riddle.en（中1で日本語だけにするときは story.mission を書く）')
     need(text(e.step1_riddle?.ja), 'step1_riddle.ja')
     need(list(e.step2_verification), 'step2_verification')
     need(text(e.step3_puzzle?.title), 'step3_puzzle.title')
@@ -54,12 +54,17 @@ for (const dir of dirs) {
     need(text(e.step4_clil?.example_output), 'step4_clil.example_output')
     for (const lv of ['lv1', 'lv2', 'lv3']) need(text(e.exercises?.[lv]?.q) && text(e.exercises?.[lv]?.a), `exercises.${lv}`)
     // 教材を深くするための項目（第5章）。無くても動くが、あるときは形式を確かめる
-    for (const [v, f] of [[e.grade, 'grade（学年）'], [e.story?.journal, 'story.journal（日誌）'], [e.story?.mislead, 'story.mislead（わな）'], [e.step3_puzzle?.pair_talk || e.step3_puzzle?.pair_cards, 'step3_puzzle.pair_talk か pair_cards（ペアの活動）'], [e.step4_clil?.word_bank, 'step4_clil.word_bank（単語カード）']]) {
+    for (const [v, f] of [[e.grade, 'grade（学年）'], [e.story?.journal || e.story?.failure_note, 'story.journal か failure_note'], [e.story?.mislead, 'story.mislead（わな）'], [e.step3_puzzle?.pair_talk || e.step3_puzzle?.pair_cards, 'step3_puzzle.pair_talk か pair_cards（ペアの活動）'], [e.step4_clil?.word_bank, 'step4_clil.word_bank（単語カード）']]) {
       if (!v) warns.push(`${at}: ${f} がありません`)
     }
     if (e.step3_puzzle?.pair_talk) need(list(e.step3_puzzle.pair_talk), 'step3_puzzle.pair_talk')
     const bq = e.step1_riddle?.big_question
     if (bq) need(text(bq.question) && text(bq.hint), 'step1_riddle.big_question')
+    if (e.step2_plan) need(text(e.step2_plan.question) && text(e.step2_plan.hint), 'step2_plan')
+    if (e.scientist) need(['situation', 'question', 'what_they_did'].every((k) => text(e.scientist[k])), 'scientist')
+    if (e.product) need(text(e.product.title) && text(e.product.test) && Array.isArray(e.product.fields) && e.product.fields.every((f) => text(f.label) && text(f.hint)), 'product')
+    const co = e.step4_clil?.core
+    if (co) need(text(co.question) && list(co.options) && co.options.includes(co.answer) && text(co.hint), 'step4_clil.core')
     const pz = e.step3_puzzle
     if (pz?.pair_cards) need(pz.pair_cards.length === 2 && pz.pair_cards.every((c) => text(c.en) && text(c.ja_hint)), 'step3_puzzle.pair_cards（2枚）')
     if (pz?.closing) need(text(pz.closing.question) && text(pz.closing.hint) && Array.isArray(pz.checks), 'step3_puzzle.closing（checks も必要）')
@@ -93,7 +98,7 @@ for (const dir of dirs) {
     }
     if (c.scaffold_type === 'comparison_card' && sc.filter((s) => s.type === 'card').length < 2) errors.push(`${at}: comparison_card にはカードが2枚必要です`)
     if (c.is_english_challenge) sinceEnglish = 0
-    else if (++sinceEnglish === 5) warns.push(`${at}: 英語チャレンジが5話以上ありません（目安は3〜4話に1回）`)
+    else if (e.grade !== '中1' && ++sinceEnglish === 5) warns.push(`${at}: 英語チャレンジが5話以上ありません（目安は3〜4話に1回）`)
   }
   console.log(`${rel}: ${eps.length}話`)
 }

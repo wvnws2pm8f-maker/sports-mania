@@ -66,9 +66,9 @@ function Riddle({ unit, ep, work, set, store }) {
   const past = unit.episodes.filter((e) => e.episode_id < ep.episode_id).map((e) => [e.episode_id, store.state.work[`${unit.id}/${e.episode_id}`]?.big]).filter(([, t]) => t?.trim())
   return (
     <>
+      {ep.story?.mission && <p className="mission"><b>みんなの仕事</b>{ep.story.mission}</p>}
       <blockquote className="riddle">
-        <p lang="en">{en}</p>
-        <p>{ja}</p>
+        {en ? <><p lang="en">{en}</p><p>{ja}</p></> : <p className="ask">{ja}</p>}
       </blockquote>
       {ep.story?.journal && (
         <section className="journal">
@@ -86,6 +86,8 @@ function Riddle({ unit, ep, work, set, store }) {
       )}
       <Area id="guess" label={prediction ? 'そう予想した理由' : '今の直感で答えてみよう'} hint="まちがっていてもかまわない。あとで証拠と比べるために残しておく。"
         value={work.guess} onChange={(guess) => set({ guess })} />
+      {ep.story?.mission && <Area id="wonder" label="自分の疑問" hint="ほかに「あれ？」と思ったこと、外や家で見て気になっていたことがあれば書こう。"
+        value={work.wonder} onChange={(wonder) => set({ wonder })} />}
       {big && (
         <section>
           <h2>この単元の大きな謎</h2>
@@ -101,9 +103,26 @@ function Field({ unit, ep, work, set }) {
   const checks = work.checks || {}
   const table = ep.step2_table
   const figure = table?.figure && figureUrl(unit.id, table.figure)
+  const plan = ep.step2_plan
+  const open = !plan || work.planOpen
   return (
     <>
-      <h2>証拠を集めよう</h2>
+      {plan && (
+        <>
+          <h2>計画する</h2>
+          <Area id="plan" rows={4} label={plan.question} hint={plan.hint} value={work.plan} onChange={(v) => set({ plan: v })} />
+        </>
+      )}
+      {!open ? (
+        <Reveal label="先輩の失敗メモと、安全な進め方を見る" locked={!work.plan?.trim()} lockedText="先に自分たちの計画を書こう。" onOpen={() => set({ planOpen: true })} />
+      ) : <>
+      {ep.story?.failure_note && (
+        <section className="journal">
+          <h2>先輩の失敗メモ</h2>
+          <p>{ep.story.failure_note}</p>
+        </section>
+      )}
+      <h2>{plan ? 'やってみる' : '証拠を集めよう'}</h2>
       {figure && <img className="figure" src={figure} alt={table.figure_alt} />}
       <ul className="checks">
         {ep.step2_verification.map((t, i) => (
@@ -116,6 +135,9 @@ function Field({ unit, ep, work, set }) {
       {table && <DataTable table={table} work={work} set={set} />}
       <Area id="evidence" rows={6} label="見つけた証拠・データ" hint="見たこと、はかったことだけを書く。「たぶん」や「きっと」は次のステップで。"
         value={work.evidence} onChange={(evidence) => set({ evidence })} />
+      {plan && <Area id="trouble" rows={4} label="うまくいかなかったことと、変えたこと" hint="失敗は、次に作り直すための大切な証拠になる。"
+        value={work.trouble} onChange={(trouble) => set({ trouble })} />}
+      </>}
     </>
   )
 }
@@ -154,7 +176,8 @@ function Logic({ unit, ep, work, set }) {
   const data = ep.step2_table?.rows.map((r, i) => work.data?.[`own${i}`] && `${r}：${work.data[`own${i}`]}${ep.step2_table.unit}`).filter(Boolean) || []
   const opened = p.checks ? p.checks.filter((_, i) => work.locks?.[i]).length : 0
   const locked = !!p.closing && opened < (p.checks?.length || 0)
-  const evidence = [...data, work.evidence].filter(Boolean).join('\n')
+  const story = !!ep.story?.mission
+  const evidence = [...data, work.evidence, work.trouble].filter(Boolean).join('\n')
   return (
     <>
       <h2>{p.title}</h2>
@@ -169,7 +192,7 @@ function Logic({ unit, ep, work, set }) {
       {p.pair_cards && <PairCards cards={p.pair_cards} work={work} set={set} />}
       {p.checks && (
         <>
-          {p.closing && <h2 className="locks">錠 {opened}／{p.checks.length}</h2>}
+          {p.closing && <h2 className="locks">{story ? '理解の確認' : '錠'} {opened}／{p.checks.length}</h2>}
           <ol className="calc">
             {p.checks.map((c, i) => (
               <Check key={c.question} id={`check${i}`} c={c} value={work.calc?.[i]} onOpen={() => set((w) => ({ locks: { ...w.locks, [i]: true } }))}
@@ -186,22 +209,23 @@ function Logic({ unit, ep, work, set }) {
       )}
       {p.closing && (
         <section className="closing">
-          <h2>最初の謎にもどる</h2>
-          <blockquote className="riddle"><p lang="en">{ep.step1_riddle.en}</p></blockquote>
+          <h2>{story ? '最初の疑問にもどる' : '最初の謎にもどる'}</h2>
+          <blockquote className="riddle">{ep.step1_riddle.en ? <p lang="en">{ep.step1_riddle.en}</p> : <p>{ep.step1_riddle.ja}</p>}</blockquote>
           {work.predict && <p>最初の予想：{work.predict}</p>}
         </section>
       )}
       <Area id="reason" rows={6} label={p.closing?.question || '推理メモ'} hint={p.closing?.hint || '日本語でも英語でも、得意な言葉で書いてよい。図や表は紙に描いて、あとで写真を投稿できる。'}
         value={work.reason} onChange={(reason) => set({ reason })} />
-      <Reveal label={p.closing ? '教授の封印を開ける' : '必須知識と照らし合わせる'} locked={locked || !work.reason?.trim()} lockedText={locked ? '錠を全部開けると、封印が開く。' : p.closing ? '最初の謎に答えると開ける。' : '先に推理メモを書くと開ける。'}
+      <Reveal label={story ? '学んだことをまとめて見る' : p.closing ? '教授の封印を開ける' : '必須知識と照らし合わせる'} locked={locked || !work.reason?.trim()} lockedText={locked ? (story ? '確認を全部終えると開ける。' : '錠を全部開けると、封印が開く。') : story ? '最初の疑問に答えると開ける。' : p.closing ? '最初の謎に答えると開ける。' : '先に推理メモを書くと開ける。'}
         open={work.knowOpen} onOpen={() => set({ knowOpen: true })}>
         {ep.story?.mislead && <><h3>この回のわな</h3><p>{ep.story.mislead}</p></>}
         <h3>必須知識</h3>
         <ul className="know">{p.key_knowledge.map((k) => <li key={k}>{k}</li>)}</ul>
         <p>推理に使えていなかったものがあれば、メモに書き足そう。</p>
         {ep.story?.unlock && <p className="unlock">{ep.story.unlock}</p>}
-        {ep.story?.next_mystery && <><h3>新しい謎</h3><p>{ep.story.next_mystery}</p></>}
+        {ep.story?.next_mystery && <><h3>{story ? '次にこまること' : '新しい謎'}</h3><p>{ep.story.next_mystery}</p></>}
       </Reveal>
+      {ep.scientist && <Scientist s={ep.scientist} work={work} set={set} />}
     </>
   )
 }
@@ -224,7 +248,7 @@ function PairCards({ cards, work, set }) {
 }
 
 // 数を入れる、または選んで答える小問。まちがえると、その考えと合わない証拠かヒントを出す。答えは言わない
-function Check({ id, c, value = '', onChange, onOpen }) {
+function Check({ id, c, value = '', onChange, onOpen, done }) {
   const [tried, setTried] = useState(false)
   const ok = c.options ? value === c.answer : value.trim() !== '' && Math.abs(toNumber(value) - c.answer) < 0.05
   const change = (e) => { onChange(e.target.value); setTried(false) }
@@ -237,13 +261,54 @@ function Check({ id, c, value = '', onChange, onOpen }) {
           : <><input id={id} inputMode="decimal" maxLength={8} value={value} onChange={change} /><span>{c.unit}</span></>}
         <button className="btn ghost" disabled={!value.trim()} onClick={() => { setTried(true); if (ok) onOpen() }}>確かめる</button>
       </span>
-      <p role="status">{tried && (ok ? `正解。${c.options ? 'そう言える証拠' : 'どんな式で求めたか'}を、メモに残そう。` : c.routes?.[value.normalize('NFKC').trim()] || c.routes?.[value] || `もう一度。${c.hint}`)}</p>
+      <p role="status">{tried && (ok ? done || `正解。${c.options ? 'そう言える証拠' : 'どんな式で求めたか'}を、メモに残そう。` : c.routes?.[value.normalize('NFKC').trim()] || c.routes?.[value] || `もう一度。${c.hint}`)}</p>
     </li>
   )
 }
 
 // 全角で入力した数字も読む
 const toNumber = (v) => parseFloat((v || '').normalize('NFKC'))
+
+// 科学者の追体験。自分ならどうするかを書いてから、実際の方法を見る
+function Scientist({ s, work, set }) {
+  return (
+    <section className="scientist">
+      <h2>科学者なら、君はどうする？</h2>
+      <p className="prompt">{s.situation}</p>
+      <Area id="asSci" rows={4} label={s.question} value={work.asSci} onChange={(asSci) => set({ asSci })} />
+      <Reveal label="その人がしたことを見る" locked={!work.asSci?.trim()} lockedText="自分の方法を書くと開ける。" open={work.sciOpen} onOpen={() => set({ sciOpen: true })}>
+        <p>{s.what_they_did}</p>
+        <p>自分の方法と、似ている所、ちがう所はどこ？</p>
+      </Reveal>
+    </section>
+  )
+}
+
+// 学んだことを使って作るもの。作る → 使ってもらう → 直す
+function Product({ unit, ep, work, set, store }) {
+  const p = ep.product
+  const mine = work.page || {}
+  const past = unit.episodes.filter((e) => e.product && e.episode_id < ep.episode_id)
+    .map((e) => [e, store.state.work[`${unit.id}/${e.episode_id}`]?.page]).filter(([, v]) => v && Object.values(v).some((t) => t.trim()))
+  return (
+    <section className="product">
+      <h2>{p.title}</h2>
+      {past.length > 0 && (
+        <details>
+          <summary>これまでに作ったページを見る</summary>
+          {past.map(([e, v]) => <dl key={e.episode_id}>{e.product.fields.map((f, i) => v[i] && <div key={f.label}><dt>{f.label}</dt><dd>{v[i]}</dd></div>)}</dl>)}
+        </details>
+      )}
+      {p.fields.map((f, i) => (
+        <Area key={f.label} id={`page${i}`} label={f.label} hint={f.hint} value={mine[i]} onChange={(v) => set((w) => ({ page: { ...w.page, [i]: v } }))} />
+      ))}
+      <ImagePicker value={work.image} onChange={(image) => set({ image })} />
+      <h2>使ってもらって、直す</h2>
+      <p className="prompt">{p.test}</p>
+      <Area id="fix" label="まよった所と、直したこと" value={work.fix} onChange={(fix) => set({ fix })} />
+    </section>
+  )
+}
 
 function Output({ unit, ep, work, set, store }) {
   const s4 = ep.step4_clil
@@ -255,22 +320,23 @@ function Output({ unit, ep, work, set, store }) {
     ...(lens ? [{ title: `${lens.icon} ${lens.name}`, list: lens.frames, bareLetters: true }] : []),
     { title: '社会とつなげる', list: bridgeFrames.map((template) => ({ template })) }
   ]
+  const page = ep.product ? ep.product.fields.map((f, i) => work.page?.[i]?.trim() && `${f.label}：${work.page[i].trim()}`).filter(Boolean).join('\n') : ''
   const useSentence = (s) => set((w) => ({ en: [w.en?.trim(), s].filter(Boolean).join(' ') }))
   const post = () => {
     store.setState((st) => ({
       ...st,
       posts: [...st.posts, {
         id: newId(), unit: unit.id, ep: ep.episode_id, lens: work.lens,
-        name: st.name.trim(), en: work.en.trim(), note: (work.note || '').trim(), image: work.image || '', at: Date.now(), comments: []
+        name: st.name.trim(), en: (work.en || '').trim(), note: [page, (work.note || '').trim()].filter(Boolean).join('\n').slice(0, 1200), image: work.image || '', at: Date.now(), comments: []
       }]
     }))
     // 図は投稿側に移し、同じ画像を2重に保存しない
     set((w) => ({ posted: true, image: '', done: { ...w.done, output: true } }))
     location.hash = `#${unit.id}-${ep.episode_id}-gallery`
   }
-  const ready = lens && work.en?.trim()
+  const ready = page || (lens && work.en?.trim())
 
-  return (
+  const english = (
     <>
       <h2>科学のメガネを選ぼう</h2>
       <div className="lenses" role="radiogroup" aria-label="7つの科学のメガネ">
@@ -296,17 +362,32 @@ function Output({ unit, ep, work, set, store }) {
       <Area id="en" lang="en" label="結論（英語）" hint="フレームから入れた文は、自由に書き直してよい。"
         value={work.en} onChange={(en) => set({ en })} />
       <Area id="note" label="補足（日本語・ほかの言葉）" value={work.note} onChange={(note) => set({ note })} />
-      <ImagePicker value={work.image} onChange={(image) => set({ image })} />
+      {!ep.product && <ImagePicker value={work.image} onChange={(image) => set({ image })} />}
       <Reveal label="模範アウトプットと比べる" locked={!work.en?.trim()} lockedText="自分の英文を書くと開ける。"
         open={work.exOpen} onOpen={() => set({ exOpen: true })}>
         <p lang="en" className="big">{s4.example_output}</p>
       </Reveal>
+    </>
+  )
+
+  return (
+    <>
+      {ep.product && <Product unit={unit} ep={ep} work={work} set={set} store={store} />}
+      {s4.core && (
+        <>
+          <h2>英語で1文だけ</h2>
+          <ol className="calc one">
+            <Check id="core" c={s4.core} value={work.core} onChange={(core) => set({ core })} onOpen={() => {}} done="正解。声に出して読んでみよう。" />
+          </ol>
+        </>
+      )}
+      {ep.product ? <details className="more"><summary>もっと英語で書いてみたい人へ</summary>{english}</details> : english}
       <div className="post-row">
         <label htmlFor="name">ニックネーム</label>
         <input id="name" maxLength={20} value={store.state.name} placeholder="本名は書かない"
           onChange={(e) => store.setState((st) => ({ ...st, name: e.target.value }))} />
         <button className="btn" disabled={!ready} onClick={post}>{work.posted ? 'もう1つ投稿する' : '開放ページに投稿する'}</button>
-        {!ready && <small>メガネを選び、英文を書くと投稿できる。</small>}
+        {!ready && <small>{ep.product ? 'ページを書くと投稿できる。' : 'メガネを選び、英文を書くと投稿できる。'}</small>}
       </div>
 
       <h2>3段階演習</h2>
