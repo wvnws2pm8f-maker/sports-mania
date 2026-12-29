@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { units } from './data.js'
 import { useStore } from './store.js'
 import Home from './Home.jsx'
+import { Paints } from './Plants.jsx'
 import Guide from './Guide.jsx'
 import Episode, { STAGES } from './Episode.jsx'
 
@@ -29,6 +30,7 @@ export default function App() {
   const { field, soft, accent } = unit.colors
   return (
     <div className="app" style={{ '--field': field, '--soft': soft, '--accent': accent }}>
+      <Paints />
       {store.saveError && (
         <p className="alert" role="alert">この端末に保存できませんでした。空き容量が足りないか、保存が禁止されています。図を外すか、文章をコピーして残してください。</p>
       )}

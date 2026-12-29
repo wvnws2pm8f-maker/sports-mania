@@ -3,13 +3,14 @@ import { units } from './data.js'
 import { STAGES } from './Episode.jsx'
 import Art from './Art.jsx'
 import { Glass, Piece } from './Glass.jsx'
-import { gotPieces, marksOf, understanding, workOf } from './progress.js'
+import { Medal } from './Drill.jsx'
+import { gotPieces, marksOf, scoreOf, workOf } from './progress.js'
 
 export default function Home({ unit, store }) {
   const [asking, setAsking] = useState(false)
   const got = gotPieces(unit, store)
   const glass = unit.id === 'plant'
-  const sums = unit.episodes.map((e) => understanding(e, workOf(store, unit, e))).reduce((a, b) => ({ total: a.total + b.total, first: a.first + b.first, fixed: a.fixed + b.fixed }), { total: 0, first: 0, fixed: 0 })
+  const all = unit.episodes.map((e) => scoreOf(e, workOf(store, unit, e)))
   const blocks = [...new Set(unit.episodes.map((e) => e.block))]
   const doneCount = (ep) => Object.values(store.state.work[`${unit.id}/${ep.episode_id}`]?.done || {}).filter(Boolean).length
   const next = unit.episodes.find((e) => doneCount(e) < STAGES.length) || unit.episodes[0]
@@ -44,7 +45,7 @@ export default function Home({ unit, store }) {
         {glass && (
           <section className="status">
             <div><b>{got.length}<small>／{unit.episodes.length}枚</small></b><p>はめたガラス。1話を解くと1枚はまり、15枚で窓が完成する。</p></div>
-            <div><b>{sums.first + sums.fixed}<small>／{sums.total}問</small></b><p>解けた確認問題。1回で正解 {sums.first}問、考え直して正解 {sums.fixed}問。</p></div>
+            <div><b>{all.reduce((a, s) => a + s.points, 0)}<small>／{all.reduce((a, s) => a + s.max, 0)}点</small></b><p className="medals">{[3, 2, 1].map((p) => <span key={p}><Medal p={p} /> {all.flatMap((s) => s.each).filter((x) => x === p).length}</span>)}</p><p>練習問題の得点とメダル。</p></div>
             <a className="btn ghost" href={`#${unit.id}-guide`}>わたしたちの植物ガイドを見る</a>
           </section>
         )}
@@ -60,6 +61,7 @@ export default function Home({ unit, store }) {
                       <strong>{glass && `Ep.${e.episode_id}　`}{e.title}</strong>
                       <small>{e.unit}</small>
                       <span className="marks4">{marksOf(e, workOf(store, unit, e)).map(([t, on]) => <i key={t} className={on ? 'on' : ''}>{on ? '✓ ' : ''}{t}</i>)}</span>
+                      {scoreOf(e, workOf(store, unit, e)).solved > 0 && <span className="tag">{scoreOf(e, workOf(store, unit, e)).points}／{scoreOf(e, workOf(store, unit, e)).max}点</span>}
                       {e.culture_bonus_riddle.is_english_challenge && <span className="tag">英語チャレンジ</span>}
                     </span>
                   </a>

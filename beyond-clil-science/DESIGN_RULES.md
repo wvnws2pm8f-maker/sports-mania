@@ -103,9 +103,9 @@
     "example_output": "模範アウトプット英語文"
   },
   "exercises": {
-    "lv1": { "q": "基礎問題", "a": "解答" },
-    "lv2": { "q": "公立入試レベル問題", "a": "解答" },
-    "lv3": { "q": "難関私立・思考力記述", "a": "解答" }
+    "lv1": { "items": [{ "question": "言葉で答える基礎問題", "accept": ["答え", "こたえ"], "hint": "考え直すヒント", "good": "正解の理由" }] },
+    "lv2": { "items": [{ "question": "公立入試レベルの選択問題", "options": ["ア", "イ"], "answer": "イ", "hint": "…", "good": "…" }] },
+    "lv3": { "items": [], "write": { "q": "難関私立・思考力記述", "a": "答えの例" } }
   },
   "communication_gallery": {
     "prompt": "クラス開放ページでの共有指示"
@@ -145,17 +145,28 @@
 | `story.mission` | 単元の「仕事」（だれに何を作って届けるか）。書くと、錠や封印ではなく「理解の確認」と表示される | Riddle |
 | `story.failure_note` | 失敗の記録を残した先輩（クロウ教授）のメモ。計画を書いたあとに読める | Field |
 | `step2_plan` | 手順を見る前に、自分たちで計画する問い（`question`, `hint`） | Field |
-| `pair_relay` | 2人組の伝え合い（`cards` 2枚：`plant`, `lineup`, `key`）。手順は `step2_verification` に3つ書く。言葉だけ → スケッチの順で、答え合わせは最後に1回。絵は `app/src/Plants.jsx` | Field |
+| `pair_relay` | 2人組の伝え合い（`cards` 2枚：`plant`, `lineup`, `key`）。手順は `step2_verification` に5つ書く（カード、言葉、スケッチ、細かく調べる、発見のメモ）。言葉だけ → スケッチの順で、答え合わせは最後に1回。絵は `app/src/Plants.jsx` | Field |
 | `step3_puzzle.before` | 確認問題の前に、自分たちの結果をふり返る問い（`question`, `hint`） | Logic |
 | `step3_puzzle.closing.options` | 立場を選んで理由を書く問いにするときの選択肢。`summary` と `sides` に、答えたあとのまとめを書く | Logic |
-| `product.how` | 作り方と安全の注意 | Output |
 | `scientist` | 科学者の追体験（`situation`, `question`, `what_they_did`）。自分ならどうするかを書いたあとに、実際の方法を見る。史実は出典を確かめる | Logic |
-| `product` | 作るもの（`title`, `fields[label, hint]`, `test`）。使ってもらって直す所まで | Output |
-| `product.poster_title` | 掲示用ページの見出し | 植物ガイド |
-| `step4_clil.lens_choices` | その回で使えるメガネ3つ（`lens_id`, `question`, `starters`, `words`, `example`）。`product` を書いた回では必要 | Output |
+| `product` | 植物ガイドにのせる回の目印。`poster_title` は掲示用ページの見出し。ページは、発見メモ（または証拠のらん）と英文から自動でできる | 植物ガイド |
+| `closeup` | 目では見えない細かい情報の調べ方（`question`, `hint`, `rules`）。自分の考えを書いたあとに、`explainer` と `rules` が出る | Field |
+| `step4_clil.lens_choices` | その回で使えるメガネ3つ（`lens_id`, `question`, `frames`, `words`）。`frames` は文の形（`use` 使い方, `en`, `ja`, `slots`, `example` 例文）で、空らんは `{1}` `{2}` と書き、`slots` に入れる言葉の組の名前を順に書く。`words` は組ごとの言葉（`title`, `list[en, ja]`）。どの言葉を入れても正しい文になる組にする。`product` を書いた回では必要 | Output |
 | `step3_puzzle.checks[].pictures` | 選択肢の絵の名前（`options` と同じ数。絵は `app/src/Pictures.jsx`） | Logic |
+| `step3_puzzle.checks[].level` | 「確認」か「応用」。活動の確認のあとに、別の場面で使う応用問題を置く | Logic |
 | `step3_puzzle.checks[].good` | 正解したときのコメント。なぜ正しいかを短く書く | Logic |
 | `explainer` | うごく図解（`id`, `title`, `steps`。実験の前に見せるときは `in_field: true`） | 答えたあと、または Field |
+
+### 練習問題と得点
+
+- 問題は自動で正誤を判定できる形にする。`answer`（1つ選ぶ）、`answers`（全部選ぶ）、`accept`（言葉。ひらがなの答えも入れる）、`unit`（数）の4つ。1話5問をめやすにする。
+- 1回目で正解は3点（金）、2回目は2点（銀）、3回目は1点（銅）。全15話の合計が一覧に出る。
+- まちがえたときは、答えではなくヒントを出す。3回まちがえたら答えを見せ、理由を考えて進めるようにする。
+- 記述問題は自動では正しく採点できないので、`lv3.write` に置き、得点に入れない。
+
+### 英文の作り方
+
+日本語で言いたいことを書く → 日本語の名前のメガネを選ぶ → 文の形と例文を見て選ぶ → 言葉をはめる → 開放ページに投稿する。日本語の文にある言葉（`lenses.json` の `keywords`）から、合いそうなメガネを「おすすめ」と示すが、選ぶのは生徒。
 
 `step1_riddle.en` は、中1で日本語だけにするときは省ける（`story.mission` があるとき）。
 

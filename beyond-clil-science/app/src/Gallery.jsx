@@ -32,7 +32,7 @@ export default function Gallery({ unit, ep, store }) {
             <button aria-pressed={!lens} onClick={() => setLens(0)}>すべて {here.length}</button>
             {lenses.filter((l) => here.some((p) => p.lens === l.id)).map((l) => (
               <button key={l.id} aria-pressed={lens === l.id} onClick={() => setLens(l.id)}>
-                {l.icon} {l.name} {here.filter((p) => p.lens === l.id).length}
+                {l.icon} {l.name_ja} {here.filter((p) => p.lens === l.id).length}
               </button>
             ))}
           </div>
@@ -67,7 +67,7 @@ function PostBody({ post }) {
   const l = lensById(post.lens)
   return (
     <article>
-      <p className="by"><b>{post.name || 'ななしの調査員'}</b>{l && <span>{l.icon} {l.name}</span>}</p>
+      <p className="by"><b>{post.name || 'ななしの調査員'}</b>{l && <span>{l.icon} {l.name_ja}</span>}</p>
       {post.en && <p lang="en" className="big">{post.en}</p>}
       {post.note && <p className="pre">{post.note}</p>}
       {post.image && <img className="pic" src={post.image} alt="投稿された図" />}

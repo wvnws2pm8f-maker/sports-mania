@@ -25,12 +25,24 @@
     "step2_verification": [
       "2人組になり、AとBに分かれる。カードには、それぞれちがう植物がかいてある。相手には見せない。",
       "1人ずつ、言葉だけで自分の植物を伝える。聞く人は、4つの中から選ぶ。",
-      "カードを見て、3分で紙にスケッチする。言葉はそえずに、絵だけを相手に見せる。聞く人は、もう一度4つの中から選ぶ。"
+      "カードを見て、3分で紙にスケッチする。言葉はそえずに、絵だけを相手に見せる。聞く人は、もう一度4つの中から選ぶ。",
+      "スケッチで、形は伝わった。でも、葉の毛や細いすじは、目だけではよく見えない。もっと細かい情報は、どうやって調べる？",
+      "外で本物の植物を1つ選び、ルーペで観察する。ルーペで太陽を見ない。さわるとかぶれる植物もあるので、知らない植物にはさわらず、ちぎらない。"
     ],
     "pair_relay": {
       "cards": [
         { "plant": "hebiichigo", "lineup": ["katabami", "shirotsume", "hebiichigo", "kometsubu"], "key": "葉のふちの形" },
         { "plant": "butana", "lineup": ["tanpopo", "nigana", "nogeshi", "butana"], "key": "茎の分かれ方と、葉のつく場所" }
+      ]
+    },
+    "closeup": {
+      "question": "君なら、どうやって調べる？",
+      "hint": "使ったことのある道具や、近づいて見た経験を思い出そう。",
+      "rules": [
+        "ルーペは、いつも目に近づけて持つ",
+        "動かせないものは、顔ごと前後に動かす",
+        "手に持てるものは、見るもののほうを前後に動かす",
+        "ルーペで太陽を見ない"
       ]
     },
     "step3_puzzle": {
@@ -41,14 +53,18 @@
         "スケッチになくて、こまったことは何？"
       ],
       "checks": [
-        { "question": "同じ葉をかいた3まいの絵。「ふちのぎざぎざ」と「虫が食べた穴」が、友達にいちばん伝わるのは？", "options": ["Aの絵", "Bの絵", "Cの絵"], "pictures": ["leaf-shade", "leaf-line", "leaf-scene"], "answer": "Bの絵", "hint": "ぎざぎざと穴を、指でさしてみよう。させる絵はどれ？", "routes": { "Aの絵": "立体的に見える。でも、影の下にあった穴はどこ？　影が、証拠をかくしてしまった。", "Cの絵": "まわりの様子はわかる。でも、葉が小さくて、ぎざぎざも穴もわからない。" }, "good": "細い線だけでかくと、ふちの形も穴も、そのまま残る。影も背景もいらない。" },
-        { "question": "来月、別の人が同じ植物を見に行って、どれだけ育ったかをくらべたい。どの記録を持って行けばよい？", "options": ["Aの記録", "Bの記録", "Cの記録"], "pictures": ["record-feel", "record-full", "record-place"], "answer": "Bの記録", "hint": "「どこへ行く？」「いつの大きさ？」。2つともわかるのはどれ？", "routes": { "Aの記録": "いつかはわかる。でも、どこへ行けば会える？", "Cの記録": "場所と高さはわかる。でも、いつの高さ？　日付がないと、何日で育ったかがわからない。" }, "good": "場所、日付、大きさ。この3つがあると、ほかの人が続きを調べられる。" },
-        { "question": "地面にはえた植物を、ルーペで見る。正しいのは？", "options": ["ルーペだけを動かす", "顔とルーペをいっしょに動かす", "ちぎって、目に近づける"], "pictures": ["loupe-only", "loupe-face", "loupe-pick"], "answer": "顔とルーペをいっしょに動かす", "hint": "ルーペは、いつも目の近く。植物は動かせない。では、動けるのは？", "routes": { "ルーペだけを動かす": "ルーペが目からはなれると、見える広さがせまくなる。", "ちぎって、目に近づける": "ちぎった植物は、来月もう調べられない。その場所で生きたまま観察しよう。" }, "good": "ルーペは目の近くに持ったまま、顔ごと前後に動かす。はっきり見えた所で止まろう。" }
+        { "question": "同じ葉をかいた3まいの絵。「ふちのぎざぎざ」と「虫が食べた穴」が、友達にいちばん伝わるのは？", "options": ["Aの絵", "Bの絵", "Cの絵"], "pictures": ["leaf-shade", "leaf-line", "leaf-scene"], "answer": "Bの絵", "hint": "ぎざぎざと穴を、指でさしてみよう。させる絵はどれ？", "routes": { "Aの絵": "立体的に見える。でも、影の下にあった穴はどこ？　影が、証拠をかくしてしまった。", "Cの絵": "まわりの様子はわかる。でも、葉が小さくて、ぎざぎざも穴もわからない。" }, "good": "細い線だけでかくと、ふちの形も穴も、そのまま残る。影も背景もいらない。", "level": "確認" },
+        { "question": "来月、別の人が同じ植物を見に行って、どれだけ育ったかをくらべたい。どの記録を持って行けばよい？", "options": ["Aの記録", "Bの記録", "Cの記録"], "pictures": ["record-feel", "record-full", "record-place"], "answer": "Bの記録", "hint": "「どこへ行く？」「いつの大きさ？」。2つともわかるのはどれ？", "routes": { "Aの記録": "いつかはわかる。でも、どこへ行けば会える？", "Cの記録": "場所と高さはわかる。でも、いつの高さ？　日付がないと、何日で育ったかがわからない。" }, "good": "場所、日付、大きさ。この3つがあると、ほかの人が続きを調べられる。", "level": "確認" },
+        { "question": "地面にはえた植物を、ルーペで見る。正しいのは？", "options": ["ルーペだけを動かす", "顔とルーペをいっしょに動かす", "ちぎって、目に近づける"], "pictures": ["loupe-only", "loupe-face", "loupe-pick"], "answer": "顔とルーペをいっしょに動かす", "hint": "ルーペは、いつも目の近く。植物は動かせない。では、動けるのは？", "routes": { "ルーペだけを動かす": "ルーペが目からはなれると、見える広さがせまくなる。", "ちぎって、目に近づける": "ちぎった植物は、来月もう調べられない。その場所で生きたまま観察しよう。" }, "good": "ルーペは目の近くに持ったまま、顔ごと前後に動かす。はっきり見えた所で止まろう。", "level": "確認" },
+        { "level": "確認", "question": "落ちていた葉を、手に持ってルーペで見る。ピントの合わせ方は？", "options": ["ルーペを葉に近づけたまま、顔を前後に動かす", "ルーペを目に近づけたまま、葉を前後に動かす", "葉を動かさず、ルーペだけを前後に動かす"], "answer": "ルーペを目に近づけたまま、葉を前後に動かす", "hint": "ルーペの場所は、いつも目の近く。今度は、見るものを動かせる。", "good": "ルーペは目の近くのまま。手に持てるときは、見るもののほうを動かす。" },
+        { "level": "応用", "question": "友達のメモ：\n「葉は地面の近くに集まっている。茎は枝分かれしない。茎の先に、黄色い花が1つ」\nこの植物は、どれ？", "options": ["ア", "イ", "ウ", "エ"], "pictures": ["plant-nogeshi", "plant-butana", "plant-tanpopo", "plant-nigana"], "answer": "ウ", "hint": "メモの3つの文を、1つずつ絵とくらべよう。1つでも合わなければ外す。", "routes": { "ア": "茎の途中に葉がついている。1つ目の文と合う？", "イ": "葉は地面の近くに集まっている。では、茎は枝分かれしていない？", "エ": "花はいくつある？　茎は枝分かれしていない？" }, "good": "3つの文が全部合うのは、ウのタンポポだけ。言葉と絵の両方で、1つに決まった。" },
+        { "level": "応用", "question": "ルーペで見て「毛があった」とメモした。別の人が同じ所を見つけて確かめるには、どのメモがいちばんよい？", "options": ["きれいな毛が、たくさんあった", "葉の裏のすじにそって、長さ1mmくらいの白い毛があった", "毛があったので、おもしろいと思った"], "answer": "葉の裏のすじにそって、長さ1mmくらいの白い毛があった", "hint": "どこに？　どのくらいの大きさ？　読んだ人が探せるのは？", "routes": { "きれいな毛が、たくさんあった": "「きれい」「たくさん」は、人によってちがう。どこを見ればよい？" }, "good": "場所、大きさ、色がある。これなら、別の人も同じ所をルーペで確かめられる。" },
+        { "level": "応用", "question": "木の幹に、小さなコケがついている。生きたまま、細かい所まで見たい。どうする？", "options": ["コケをはがして、太陽のほうへ向けて見る", "ルーペを目に近づけて持ち、顔ごと幹に近づく", "ルーペを幹につけ、はなれた所から見る"], "answer": "ルーペを目に近づけて持ち、顔ごと幹に近づく", "hint": "コケは動かせる？　動けるのは、だれ？", "routes": { "コケをはがして、太陽のほうへ向けて見る": "はがすと、もう生きた姿を調べられない。それに、ルーペで太陽を見ると目をいためる。" }, "good": "葉でもコケでも、考え方は同じ。動かせないときは、自分が近づく。" }
       ],
       "closing": {
         "question": "クラス全体や、ガイドを読む人に伝えるには、言葉と絵のどちらがよい？",
         "options": ["言葉", "絵", "両方"],
-        "hint": "2人組でためした結果を、理由に入れよう。",
+        "hint": "2人組でためした結果や、ルーペで発見したことを、理由に入れよう。",
         "summary": "形は、絵のほうが早く正確に伝わる。でも、絵だけでは伝わらないこともある。だから科学のスケッチは、細い線の絵に、短い言葉をそえる。",
         "sides": [
           { "title": "絵が得意なこと", "items": ["葉や花の形", "ふちのぎざぎざ", "つき方、分かれ方"] },
@@ -63,29 +79,17 @@
     },
     "explainer": {
       "id": "loupe",
-      "in_field": false,
-      "title": "ルーペのピントの合わせ方",
+      "title": "ルーペの使い方",
       "steps": [
         "ルーペを、目に近づけて持つ。まだ、ぼやけている。",
-        "ルーペを目に近づけたまま、顔ごと植物に近づく。",
-        "はっきり見えた所で止まる。葉の穴も、葉のすじも見えた。"
-      ],
-      "in_product": true
+        "動かせないものは、ルーペを目に近づけたまま、顔ごと近づく。",
+        "はっきり見えた所で止まる。葉のすじも、ふちの毛も見えた。",
+        "手に持てるものは、顔を動かさない。ルーペは目に近づけたまま。",
+        "見るもののほうを前後に動かし、はっきり見えた所で止める。"
+      ]
     },
     "product": {
-      "title": "自分の植物のページを作る",
-      "fields": [
-        { "label": "植物の名前", "hint": "わからなければ、特徴がわかる名前を自分でつけておく。あとで調べて直す。" },
-        { "label": "見つける場所と日付", "hint": "初めて学校に来た人にもわかるように書く。" },
-        { "label": "見分ける決め手を2つ", "hint": "「きれい」ではなく、数や形で書く。" }
-      ],
-      "test": "スケッチとページをわたして、別の友達に見つけてもらおう。まよった所を聞いて、直そう。",
-      "poster_title": "さがせ！　わたしの植物",
-      "how": [
-        "学校に生えている植物から「自分の植物」を1つ選ぶ。さわるとかぶれる植物もあるので、知らない植物は素手でちぎらない。",
-        "ルーペで本物を観察する。ルーペで太陽を見ない。",
-        "とがった鉛筆の1本の細い線でスケッチし、短い言葉をそえる。"
-      ]
+      "poster_title": "さがせ！　わたしの植物"
     },
     "step4_clil": {
       "recommended_lens_ids": [1, 4, 7],
@@ -110,62 +114,133 @@
       "lens_choices": [
         {
           "lens_id": 1,
-          "question": "ほかの植物と、どこがちがう？",
-          "starters": [
-            { "en": "My plant has", "ja": "わたしの植物には…がある" },
-            { "en": "The other plant has", "ja": "もう1つの植物には…がある" }
+          "question": "何と何を比べた？　どこがちがう？",
+          "frames": [
+            { "use": "比べたものを言う", "en": "I compared {1} and {2}.", "ja": "{1}と{2}を比べた。", "slots": ["things", "things"], "example": { "en": "I compared my words and my sketch.", "ja": "自分の言葉と自分のスケッチを比べた。" } },
+            { "use": "ちがいを言う", "en": "{1} has {2}, but {3} has {4}.", "ja": "{1}には{2}があるが、{3}には{4}がある。", "slots": ["plants", "parts", "plants", "parts"], "example": { "en": "Plant A has yellow flowers, but Plant B has white flowers.", "ja": "植物Aには黄色い花があるが、植物Bには白い花がある。" } },
+            { "use": "大切だと気づいたことを言う", "en": "It is important to compare {1}.", "ja": "{1}を比べることが大切だ。", "slots": ["both"], "example": { "en": "It is important to compare two plants.", "ja": "2つの植物を比べることが大切だ。" } }
           ],
-          "words": [
-            { "en": "small teeth", "ja": "小さなぎざぎざ" },
-            { "en": "round leaves", "ja": "丸い葉" },
-            { "en": "long leaves", "ja": "長い葉" },
-            { "en": "white hairs", "ja": "白い毛" },
-            { "en": "a red stem", "ja": "赤い茎" },
-            { "en": "five petals", "ja": "5まいの花弁" }
-          ],
-          "example": "My plant has small teeth. The other plant has round leaves."
+          "words": {
+            "things": {
+              "title": "比べたもの",
+              "list": [
+                { "en": "my words", "ja": "自分の言葉" },
+                { "en": "my sketch", "ja": "自分のスケッチ" },
+                { "en": "my partner's sketch", "ja": "相手のスケッチ" },
+                { "en": "Plant A", "ja": "植物A" },
+                { "en": "Plant B", "ja": "植物B" }
+              ]
+            },
+            "plants": {
+              "title": "植物",
+              "list": [
+                { "en": "my plant", "ja": "わたしの植物" },
+                { "en": "the other plant", "ja": "もう1つの植物" },
+                { "en": "Plant A", "ja": "植物A" },
+                { "en": "Plant B", "ja": "植物B" }
+              ]
+            },
+            "parts": {
+              "title": "特徴",
+              "list": [
+                { "en": "small teeth", "ja": "小さなぎざぎざ" },
+                { "en": "smooth edges", "ja": "なめらかなふち" },
+                { "en": "three small leaves", "ja": "3枚の小さな葉" },
+                { "en": "long leaves", "ja": "長い葉" },
+                { "en": "yellow flowers", "ja": "黄色い花" },
+                { "en": "white flowers", "ja": "白い花" },
+                { "en": "one stem", "ja": "1本の茎" },
+                { "en": "many stems", "ja": "たくさんの茎" }
+              ]
+            },
+            "both": {
+              "title": "比べる2つのもの",
+              "list": [
+                { "en": "words and sketches", "ja": "言葉とスケッチ" },
+                { "en": "two plants", "ja": "2つの植物" },
+                { "en": "leaves and flowers", "ja": "葉と花" },
+                { "en": "the edges of the leaves", "ja": "葉のふち" }
+              ]
+            }
+          }
         },
         {
           "lens_id": 3,
-          "question": "近づくと、何が見えた？",
-          "starters": [
-            { "en": "At first, I saw", "ja": "はじめに見えたのは…" },
-            { "en": "With a loupe, I saw", "ja": "ルーペで見えたのは…" }
+          "question": "近づくと、見え方はどう変わった？",
+          "frames": [
+            { "use": "見え方の変化を言う", "en": "At first, I saw {1}. With a loupe, I saw {2}.", "ja": "はじめに見えたのは{1}。ルーペで見えたのは{2}。", "slots": ["far", "near"], "example": { "en": "At first, I saw a green leaf. With a loupe, I saw thin lines.", "ja": "はじめに見えたのは緑の葉。ルーペで見えたのは細いすじ。" } },
+            { "use": "近づいて見つけたことを言う", "en": "I moved closer and found {1}.", "ja": "近づいて、{1}を見つけた。", "slots": ["near"], "example": { "en": "I moved closer and found small hairs.", "ja": "近づいて、小さな毛を見つけた。" } }
           ],
-          "words": [
-            { "en": "a green leaf", "ja": "緑の葉" },
-            { "en": "thin lines", "ja": "細いすじ" },
-            { "en": "small hairs", "ja": "小さな毛" },
-            { "en": "two holes", "ja": "2つの穴" },
-            { "en": "a small insect", "ja": "小さな虫" }
-          ],
-          "example": "At first, I saw a green leaf. With a loupe, I saw thin lines and small hairs."
+          "words": {
+            "far": {
+              "title": "はじめに見えたもの",
+              "list": [
+                { "en": "a green leaf", "ja": "緑の葉" },
+                { "en": "a yellow flower", "ja": "黄色い花" },
+                { "en": "a small plant", "ja": "小さな植物" },
+                { "en": "just grass", "ja": "ただの草" }
+              ]
+            },
+            "near": {
+              "title": "ルーペで見えたもの",
+              "list": [
+                { "en": "thin lines", "ja": "細いすじ" },
+                { "en": "small hairs", "ja": "小さな毛" },
+                { "en": "small teeth", "ja": "小さなぎざぎざ" },
+                { "en": "small holes", "ja": "小さな穴" },
+                { "en": "a small insect", "ja": "小さな虫" },
+                { "en": "yellow pollen", "ja": "黄色い花粉" }
+              ]
+            }
+          }
         },
         {
           "lens_id": 7,
           "question": "思いこみと、どうちがった？",
-          "starters": [
-            { "en": "I thought it was", "ja": "わたしは…だと思っていた" },
-            { "en": "But I found", "ja": "でも、見つけたのは…" }
+          "frames": [
+            { "use": "思いこみと事実を言う", "en": "I thought {1}, but {2}.", "ja": "{1}と思っていたが、{2}。", "slots": ["belief", "fact"], "example": { "en": "I thought words were enough, but my partner chose another plant.", "ja": "言葉だけで十分だと思っていたが、相手は別の植物を選んだ。" } },
+            { "use": "必要なものを言う", "en": "We need {1} to share our ideas.", "ja": "考えを伝え合うには、{1}が必要だ。", "slots": ["need"], "example": { "en": "We need words and sketches to share our ideas.", "ja": "考えを伝え合うには、言葉とスケッチが必要だ。" } }
           ],
-          "words": [
-            { "en": "just grass", "ja": "ただの草" },
-            { "en": "not important", "ja": "大事ではない" },
-            { "en": "small flowers", "ja": "小さな花" },
-            { "en": "small teeth", "ja": "小さなぎざぎざ" },
-            { "en": "many colors", "ja": "たくさんの色" }
-          ],
-          "example": "I thought it was just grass. But I found small flowers."
+          "words": {
+            "belief": {
+              "title": "思いこんでいたこと",
+              "list": [
+                { "en": "words were enough", "ja": "言葉だけで十分だ" },
+                { "en": "it was just grass", "ja": "それはただの草だ" },
+                { "en": "the leaves were the same", "ja": "葉はみんな同じだ" },
+                { "en": "shadows were important", "ja": "影は大切だ" }
+              ]
+            },
+            "fact": {
+              "title": "本当のこと",
+              "list": [
+                { "en": "my partner chose another plant", "ja": "相手は別の植物を選んだ" },
+                { "en": "a sketch was better", "ja": "スケッチのほうがよかった" },
+                { "en": "it had small flowers", "ja": "それには小さな花があった" },
+                { "en": "their edges were different", "ja": "葉のふちがちがっていた" },
+                { "en": "thin lines were better", "ja": "細い線のほうがよかった" }
+              ]
+            },
+            "need": {
+              "title": "必要なもの",
+              "list": [
+                { "en": "words and sketches", "ja": "言葉とスケッチ" },
+                { "en": "a loupe", "ja": "ルーペ" },
+                { "en": "thin lines", "ja": "細い線" },
+                { "en": "the size and the place", "ja": "大きさと場所" }
+              ]
+            }
+          }
         }
       ]
     },
     "exercises": {
-      "lv1": { "q": "① 大きな木の幹のように動かせないものをルーペで観察するとき、ピントはどう合わせるか。② 科学スケッチでしてはいけないことを2つ答えよ。", "a": "① ルーペを目に近づけたまま、顔ごと前後に動かす。 ② 影をつけること、塗りつぶすこと（線を二重にかく、も正解）。" },
-      "lv2": { "q": "観察スケッチとして最も適切なものを1つ選べ。\nア：立体感を出すため、鉛筆をねかせて全体にうすい影をつけた。\nイ：葉の細かい毛を、とがらせた鉛筆で1本ずつ細い線でかき、大きさも書きそえた。\nウ：まわりの土や雑草も、背景としてすべてかきこんだ。\nエ：色鉛筆で本物そっくりに塗りつぶした。", "a": "イ" },
-      "lv3": { "q": "同じタンポポを、Aさんは影をつけた絵で、Bさんは線とメモだけのスケッチで記録した。100年後の研究者が葉の形を比べるとき、Bさんの記録の方が役に立つのはなぜか。「情報」「誤解」という言葉を使って説明せよ。", "a": "影や塗りつぶしは、輪郭や模様の情報をかくし、光の当たり方による誤解も生む。線とメモだけの記録なら、つくりの情報がそのまま伝わるから。" }
+      "lv1": { "items": [{ "question": "手に持って使い、小さなものを大きく見る道具は？", "accept": ["ルーペ", "虫めがね", "虫メガネ", "虫眼鏡"], "hint": "この授業で、葉の毛やすじを見るために使った。", "good": "ルーペ。持ち運べるので、外の観察に向いている。" }, { "question": "科学のスケッチで、してはいけないことは？（あてはまるものを全部）", "options": ["影をつける", "細い1本の線でかく", "全体を塗りつぶす", "大きさを書きそえる"], "answers": ["影をつける", "全体を塗りつぶす"], "hint": "証拠をかくしてしまうものは、どれとどれ？", "good": "影や塗りつぶしは、形や模様をかくしてしまう。" }] },
+      "lv2": { "items": [{ "question": "木の幹のように、動かせないものをルーペで見る。ピントの合わせ方は？", "options": ["ルーペを目からはなし、前後に動かす", "ルーペを目に近づけたまま、顔ごと前後に動かす", "ルーペを幹につけ、顔だけを前後に動かす", "顔を動かさず、ルーペを左右に動かす"], "answer": "ルーペを目に近づけたまま、顔ごと前後に動かす", "hint": "ルーペの場所は、いつも目の近くだった。", "good": "ルーペは目に近づけたまま。見るものが動かせないときは、自分が動く。" }, { "question": "観察スケッチとして、いちばんよいものは？", "options": ["立体感を出すため、全体にうすい影をつけた", "まわりの土や雑草も、背景として全部かいた", "葉の細かい毛を細い線でかき、大きさも書きそえた", "色鉛筆で、本物そっくりに塗りつぶした"], "answer": "葉の細かい毛を細い線でかき、大きさも書きそえた", "hint": "あとで見た人が、形と大きさを正しく知ることができるのは？", "good": "見るものだけを細い線でかき、絵で伝わらない大きさは言葉でそえる。" }] },
+      "lv3": { "items": [{ "question": "同じタンポポを、Aさんは影をつけた絵で、Bさんは細い線とメモで記録した。100年後の研究者が葉の形をくらべるとき、Bさんの記録のほうが役に立つ理由は？", "options": ["Bさんの絵のほうが、早くかけるから", "影がないので、形の情報がかくれず、光の当たり方で誤解されることもないから", "Bさんの絵のほうが、本物の色に近いから", "メモがあれば、絵はなくてもよいから"], "answer": "影がないので、形の情報がかくれず、光の当たり方で誤解されることもないから", "hint": "影は、光の当たり方で変わる。葉の形と、影の形は区別できる？", "good": "影は、形をかくし、光の当たり方による誤解も生む。線とメモなら、形がそのまま伝わる。" }], "write": { "q": "同じタンポポを、Aさんは影をつけた絵で、Bさんは線とメモだけのスケッチで記録した。100年後の研究者が葉の形を比べるとき、Bさんの記録の方が役に立つのはなぜか。「情報」「誤解」という言葉を使って説明せよ。", "a": "影や塗りつぶしは、輪郭や模様の情報をかくし、光の当たり方による誤解も生む。線とメモだけの記録なら、つくりの情報がそのまま伝わるから。" } }
     },
     "communication_gallery": {
-      "prompt": "自分のページを見せ合おう。絵と言葉だけで、本物を見つけられるかな？　まよった所を、具体的にコメントしよう。"
+      "prompt": "友達の英文を読もう。自分と同じメガネを使った人と、ちがうメガネを使った人をくらべて、気づいたことをコメントしよう。"
     },
     "culture_bonus_riddle": {
       "is_english_challenge": false,
@@ -250,13 +325,6 @@
       "what_they_did": "1665年に出した本によると、フックは、小さなナイフでコルクをとてもうすく切り、光の当て方も工夫した。すると、小さな部屋のような穴が、たくさん並んで見えた。フックはそれを「セル（小部屋）」とよんだ。今の「細胞（cell）」という言葉の始まりだ。"
     },
     "product": {
-      "title": "「まちがえやすい植物」のらんを作る",
-      "fields": [
-        { "label": "そっくりな植物", "hint": "自分の植物と、まちがえやすいもの。" },
-        { "label": "区別する決め手", "hint": "「AはこうだけれどBはこう」と、2つをくらべて書く。" },
-        { "label": "決め手を見る道具", "hint": "目、ルーペ、顕微鏡のどれ？" }
-      ],
-      "test": "小学生は、顕微鏡を持っていない。道具がなくても使える決め手になっているかな？　友達に2つを見せて、区別してもらおう。",
       "poster_title": "まちがえやすい2つの植物"
     },
     "step4_clil": {
@@ -282,62 +350,103 @@
       "lens_choices": [
         {
           "lens_id": 1,
-          "question": "2つの植物は、どこがちがう？",
-          "starters": [
-            { "en": "Plant A has", "ja": "植物Aには…がある" },
-            { "en": "Plant B has", "ja": "植物Bには…がある" },
-            { "en": "They both have", "ja": "2つとも…がある" }
+          "question": "よく似た2つは、どこがちがう？",
+          "frames": [
+            { "use": "比べたものを言う", "en": "I compared {1} and {2}.", "ja": "{1}と{2}を比べた。", "slots": ["things", "things"], "example": { "en": "I compared Plant A and Plant B.", "ja": "植物Aと植物Bを比べた。" } },
+            { "use": "ちがいを言う", "en": "{1} has {2}, but {3} has {4}.", "ja": "{1}には{2}があるが、{3}には{4}がある。", "slots": ["plants", "parts", "plants", "parts"], "example": { "en": "Plant A has small hairs, but Plant B has a hard stem.", "ja": "植物Aには小さな毛があるが、植物Bにはかたい茎がある。" } },
+            { "use": "同じ所を言う", "en": "They both have {1}.", "ja": "2つとも{1}がある。", "slots": ["parts"], "example": { "en": "They both have white petals.", "ja": "2つとも白い花弁がある。" } }
           ],
-          "words": [
-            { "en": "white petals", "ja": "白い花弁" },
-            { "en": "small hairs", "ja": "小さな毛" },
-            { "en": "a soft stem", "ja": "やわらかい茎" },
-            { "en": "a hard stem", "ja": "かたい茎" },
-            { "en": "round leaves", "ja": "丸い葉" },
-            { "en": "yellow pollen", "ja": "黄色い花粉" }
-          ],
-          "example": "They both have white petals. Plant A has small hairs. Plant B has a hard stem."
+          "words": {
+            "things": {
+              "title": "比べたもの",
+              "list": [
+                { "en": "Plant A", "ja": "植物A" },
+                { "en": "Plant B", "ja": "植物B" },
+                { "en": "low power", "ja": "低倍率" },
+                { "en": "high power", "ja": "高倍率" }
+              ]
+            },
+            "plants": {
+              "title": "植物",
+              "list": [
+                { "en": "Plant A", "ja": "植物A" },
+                { "en": "Plant B", "ja": "植物B" }
+              ]
+            },
+            "parts": {
+              "title": "特徴",
+              "list": [
+                { "en": "white petals", "ja": "白い花弁" },
+                { "en": "small hairs", "ja": "小さな毛" },
+                { "en": "a soft stem", "ja": "やわらかい茎" },
+                { "en": "a hard stem", "ja": "かたい茎" },
+                { "en": "round leaves", "ja": "丸い葉" },
+                { "en": "yellow pollen", "ja": "黄色い花粉" }
+              ]
+            }
+          }
         },
         {
           "lens_id": 2,
-          "question": "倍率を変えると、どう変わった？",
-          "starters": [
-            { "en": "When I used low power, it was", "ja": "低倍率のとき、…だった" },
-            { "en": "When I used high power, it was", "ja": "高倍率のとき、…だった" }
+          "question": "倍率を変えると、どうなった？",
+          "frames": [
+            { "use": "条件と結果を言う", "en": "When I used {1}, it was {2}.", "ja": "{1}を使うと、{2}。", "slots": ["power", "look"], "example": { "en": "When I used high power, it was dark and narrow.", "ja": "高倍率を使うと、暗くてせまかった。" } },
+            { "use": "順番と理由を言う", "en": "I used {1} first because it was {2}.", "ja": "はじめに{1}を使った。なぜなら、{2}から。", "slots": ["power", "look"], "example": { "en": "I used low power first because it was bright and wide.", "ja": "はじめに低倍率を使った。なぜなら、明るくて広かったから。" } }
           ],
-          "words": [
-            { "en": "bright", "ja": "明るい" },
-            { "en": "dark", "ja": "暗い" },
-            { "en": "wide", "ja": "広い" },
-            { "en": "narrow", "ja": "せまい" },
-            { "en": "big", "ja": "大きい" },
-            { "en": "small", "ja": "小さい" },
-            { "en": "and", "ja": "そして" }
-          ],
-          "example": "When I used low power, it was bright and wide. When I used high power, it was dark and narrow."
+          "words": {
+            "power": {
+              "title": "倍率",
+              "list": [
+                { "en": "low power", "ja": "低倍率" },
+                { "en": "high power", "ja": "高倍率" }
+              ]
+            },
+            "look": {
+              "title": "見え方",
+              "list": [
+                { "en": "bright and wide", "ja": "明るくて広かった" },
+                { "en": "dark and narrow", "ja": "暗くてせまかった" },
+                { "en": "bright", "ja": "明るかった" },
+                { "en": "dark", "ja": "暗かった" },
+                { "en": "wide", "ja": "広かった" },
+                { "en": "narrow", "ja": "せまかった" }
+              ]
+            }
+          }
         },
         {
           "lens_id": 3,
-          "question": "道具を変えると、何が見えてきた？",
-          "starters": [
-            { "en": "With my eyes, I saw", "ja": "目で見えたのは…" },
-            { "en": "With a microscope, I saw", "ja": "顕微鏡で見えたのは…" }
+          "question": "拡大すると、何が見えてきた？",
+          "frames": [
+            { "use": "見え方の変化を言う", "en": "With my eyes, I saw {1}. With a microscope, I saw {2}.", "ja": "目で見えたのは{1}。顕微鏡で見えたのは{2}。", "slots": ["far", "near"], "example": { "en": "With my eyes, I saw yellow powder. With a microscope, I saw round grains.", "ja": "目で見えたのは黄色い粉。顕微鏡で見えたのは丸い粒。" } },
+            { "use": "正体を言う", "en": "It looked like {1}, but it was {2}.", "ja": "{1}のように見えたが、{2}だった。", "slots": ["far", "near"], "example": { "en": "It looked like yellow powder, but it was many grains.", "ja": "黄色い粉のように見えたが、たくさんの粒だった。" } }
           ],
-          "words": [
-            { "en": "yellow powder", "ja": "黄色い粉" },
-            { "en": "many grains", "ja": "たくさんの粒" },
-            { "en": "round grains", "ja": "丸い粒" },
-            { "en": "small hairs", "ja": "小さな毛" },
-            { "en": "green rooms", "ja": "緑の小さな部屋" }
-          ],
-          "example": "With my eyes, I saw yellow powder. With a microscope, I saw many round grains."
+          "words": {
+            "far": {
+              "title": "目で見えたもの",
+              "list": [
+                { "en": "yellow powder", "ja": "黄色い粉" },
+                { "en": "a white line", "ja": "白い線" },
+                { "en": "a green leaf", "ja": "緑の葉" }
+              ]
+            },
+            "near": {
+              "title": "顕微鏡で見えたもの",
+              "list": [
+                { "en": "many grains", "ja": "たくさんの粒" },
+                { "en": "round grains", "ja": "丸い粒" },
+                { "en": "small hairs", "ja": "小さな毛" },
+                { "en": "many small rooms", "ja": "たくさんの小さな部屋" }
+              ]
+            }
+          }
         }
       ]
     },
     "exercises": {
-      "lv1": { "q": "① 低倍率から高倍率に変えると、視野の明るさと広さはどうなるか。② ピントは、対物レンズとプレパラートを近づけながら、遠ざけながら、のどちらで合わせるか。理由も答えよ。", "a": "① 暗く、せまくなる。 ② 遠ざけながら。近づけながら合わせると、ぶつかって割れることがあるから。" },
-      "lv2": { "q": "接眼10倍・対物10倍で観察すると、視野の「左下」に目的の細胞が見えた。中央に移してから対物を40倍に変えたい。① プレパラートを動かす向きと、② 40倍に変えたあと、暗くなった視野を明るくするために操作する部分を答えよ。", "a": "① 左下 ② しぼり（または反射鏡）" },
-      "lv3": { "q": "接眼10倍・対物10倍で、視野の直径のちょうど1/5の長さに見える細胞があった。対物だけを40倍に変えると、この細胞は視野の直径のどれだけの長さに見えるか。考え方も書け。", "a": "4/5。倍率が100倍から400倍へ4倍になり、見かけの長さも4倍になるので、1/5×4＝4/5。" }
+      "lv1": { "items": [{ "question": "低倍率から高倍率に変えると、視野はどうなる？（あてはまるものを全部）", "options": ["明るくなる", "暗くなる", "広くなる", "せまくなる"], "answers": ["暗くなる", "せまくなる"], "hint": "せまい所だけを大きく見る。入ってくる光の量は？", "good": "高倍率では、視野は暗く、せまくなる。" }, { "question": "顕微鏡のピントは、どう合わせる？", "options": ["対物レンズとプレパラートを、遠ざけながら合わせる", "対物レンズとプレパラートを、近づけながら合わせる", "接眼レンズを回しながら合わせる"], "answer": "対物レンズとプレパラートを、遠ざけながら合わせる", "hint": "ぶつけて割らないためには？", "good": "先に横から見て近づけておき、のぞきながら遠ざける。これなら、ぶつからない。" }] },
+      "lv2": { "items": [{ "question": "上下左右が逆に見える顕微鏡で、視野の「左下」に細胞が見えた。中央に動かすには、プレパラートをどちらへ動かす？", "options": ["右上", "右下", "左上", "左下"], "answer": "左下", "hint": "視野では、プレパラートを動かした向きと逆に動いて見える。", "good": "左下のものは、左下へ動かすと、視野では右上に動いて中央に来る。", "routes": { "右上": "視野の中で動かしたい向きは右上。では、プレパラートを動かす向きは？" } }, { "question": "40倍の対物レンズに変えると、視野が暗くなった。明るくするには、どこを操作する？", "options": ["調節ねじ", "しぼり", "ステージのクリップ", "レボルバー"], "answer": "しぼり", "hint": "入ってくる光の量を変えられる部品は？", "good": "しぼりや反射鏡で、光の量を調節する。", "routes": { "調節ねじ": "調節ねじは、ピントを合わせる所。" } }] },
+      "lv3": { "items": [{ "question": "接眼10倍・対物10倍で、視野の直径の1/5の長さに見える細胞があった。対物だけを40倍に変えると、視野の直径のどれだけの長さに見える？", "options": ["1/20", "2/5", "4/5", "視野からはみ出す"], "answer": "4/5", "hint": "倍率は、100倍から何倍になった？　長さもその分だけ大きくなる。", "good": "倍率が4倍になるので、見える長さも4倍。1/5×4＝4/5。", "routes": { "1/20": "倍率を上げると、細胞は大きく見える？　小さく見える？" } }], "write": { "q": "接眼10倍・対物10倍で、視野の直径のちょうど1/5の長さに見える細胞があった。対物だけを40倍に変えると、この細胞は視野の直径のどれだけの長さに見えるか。考え方も書け。", "a": "4/5。倍率が100倍から400倍へ4倍になり、見かけの長さも4倍になるので、1/5×4＝4/5。" } }
     },
     "communication_gallery": {
       "prompt": "「まちがえやすい植物」のらんを見せ合おう。その決め手で、だれでも同じ答えになるかな？"
@@ -428,13 +537,6 @@
       "what_they_did": "カメラリウスは、トウゴマなどの花から、花粉を出す部分を取りのぞいた。すると、育つ種子ができなかった。1694年に発表され、種子をつくるには花粉が必要だと実験で示した、早い例とされている。"
     },
     "product": {
-      "title": "1年中使えるページにする",
-      "fields": [
-        { "label": "花の時期の決め手", "hint": "花弁の数、おしべの数など、数えられるもの。" },
-        { "label": "花のあとの決め手", "hint": "果実やさやの形、ついている場所。" },
-        { "label": "花から果実への変化", "hint": "消えるものと、大きくなるものを書く。絵は写真にとってのせられる。" }
-      ],
-      "test": "花のない株を見せて、ページだけで同じ植物だと言いあててもらおう。",
       "poster_title": "花が消えても見つかる植物"
     },
     "step4_clil": {
@@ -466,59 +568,110 @@
         {
           "lens_id": 3,
           "question": "時間がたつと、何が何に変わった？",
-          "starters": [
-            { "en": "The ovary becomes", "ja": "子房は…になる" },
-            { "en": "The ovules become", "ja": "胚珠は…になる" },
-            { "en": "The petals", "ja": "花弁は…" }
+          "frames": [
+            { "use": "変化を言う", "en": "{1} becomes {2}.", "ja": "{1}は{2}になる。", "slots": ["before", "after"], "example": { "en": "The ovary becomes the fruit.", "ja": "子房は果実になる。" } },
+            { "use": "順番を言う", "en": "After pollination, {1}.", "ja": "受粉のあと、{1}。", "slots": ["event"], "example": { "en": "After pollination, the petals fall.", "ja": "受粉のあと、花弁が落ちる。" } }
           ],
-          "words": [
-            { "en": "the fruit", "ja": "果実" },
-            { "en": "seeds", "ja": "種子" },
-            { "en": "fall", "ja": "落ちる" },
-            { "en": "bigger", "ja": "より大きい" },
-            { "en": "after pollination", "ja": "受粉のあとで" }
-          ],
-          "example": "The petals fall after pollination. The ovary becomes the fruit. The ovules become seeds."
+          "words": {
+            "before": {
+              "title": "もとの姿",
+              "list": [
+                { "en": "the ovary", "ja": "子房" },
+                { "en": "an ovule", "ja": "胚珠" },
+                { "en": "the flower", "ja": "花" }
+              ]
+            },
+            "after": {
+              "title": "変わったあとの姿",
+              "list": [
+                { "en": "the fruit", "ja": "果実" },
+                { "en": "a seed", "ja": "種子" },
+                { "en": "the pod", "ja": "さや" }
+              ]
+            },
+            "event": {
+              "title": "起きること",
+              "list": [
+                { "en": "the petals fall", "ja": "花弁が落ちる" },
+                { "en": "the ovary becomes bigger", "ja": "子房が大きくなる" },
+                { "en": "seeds grow in the pod", "ja": "さやの中で種子が育つ" }
+              ]
+            }
+          }
         },
         {
           "lens_id": 4,
           "question": "この部分は、何のためにある？",
-          "starters": [
-            { "en": "Petals", "ja": "花弁は…" },
-            { "en": "Pollen", "ja": "花粉は…" },
-            { "en": "The ovary", "ja": "子房は…" }
+          "frames": [
+            { "use": "役割を言う", "en": "{1} helps the plant to {2}.", "ja": "{1}は、植物が{2}のを助ける。", "slots": ["part", "do"], "example": { "en": "The ovary helps the plant to protect the ovules.", "ja": "子房は、植物が胚珠を守るのを助ける。" } },
+            { "use": "何のためかを言う", "en": "{1} is for {2}.", "ja": "{1}は、{2}ためにある。", "slots": ["part", "aim"], "example": { "en": "The petal is for calling insects.", "ja": "花弁は、虫を呼ぶためにある。" } }
           ],
-          "words": [
-            { "en": "call insects", "ja": "虫を呼ぶ" },
-            { "en": "help to make seeds", "ja": "種子をつくるのを助ける" },
-            { "en": "protects the ovules", "ja": "胚珠を守る" },
-            { "en": "becomes the fruit", "ja": "果実になる" }
-          ],
-          "example": "Petals call insects. The ovary protects the ovules."
+          "words": {
+            "part": {
+              "title": "花の部分",
+              "list": [
+                { "en": "the petal", "ja": "花弁" },
+                { "en": "the pollen", "ja": "花粉" },
+                { "en": "the ovary", "ja": "子房" }
+              ]
+            },
+            "do": {
+              "title": "すること",
+              "list": [
+                { "en": "call insects", "ja": "虫を呼ぶ" },
+                { "en": "make seeds", "ja": "種子をつくる" },
+                { "en": "protect the ovules", "ja": "胚珠を守る" }
+              ]
+            },
+            "aim": {
+              "title": "目的",
+              "list": [
+                { "en": "calling insects", "ja": "虫を呼ぶ" },
+                { "en": "making seeds", "ja": "種子をつくる" },
+                { "en": "protecting the ovules", "ja": "胚珠を守る" }
+              ]
+            }
+          }
         },
         {
           "lens_id": 7,
           "question": "「花が消えたら終わり」は本当？",
-          "starters": [
-            { "en": "People think the flower", "ja": "みんなは、花は…と思っている" },
-            { "en": "But the plant", "ja": "でも、植物は…" },
-            { "en": "I know this because I saw", "ja": "そうわかるのは、…を見たから" }
+          "frames": [
+            { "use": "思いこみと事実を言う", "en": "People think {1}, but {2}.", "ja": "みんなは{1}と思っているが、{2}。", "slots": ["belief", "fact"], "example": { "en": "People think the flower is gone, but the plant is making seeds.", "ja": "みんなは花がなくなったと思っているが、植物は種子をつくっている。" } },
+            { "use": "証拠を言う", "en": "I know this because I saw {1}.", "ja": "そうわかるのは、{1}を見たから。", "slots": ["proof"], "example": { "en": "I know this because I saw small seeds in the pod.", "ja": "そうわかるのは、さやの中の小さな種子を見たから。" } }
           ],
-          "words": [
-            { "en": "is gone", "ja": "なくなった" },
-            { "en": "is making seeds", "ja": "種子をつくっている" },
-            { "en": "small seeds", "ja": "小さな種子" },
-            { "en": "the ovary", "ja": "子房" },
-            { "en": "in the pod", "ja": "さやの中に" }
-          ],
-          "example": "People think the flower is gone. But the plant is making seeds. I know this because I saw small seeds in the pod."
+          "words": {
+            "belief": {
+              "title": "思いこみ",
+              "list": [
+                { "en": "the flower is gone", "ja": "花がなくなった" },
+                { "en": "petals make seeds", "ja": "花弁が種子をつくる" }
+              ]
+            },
+            "fact": {
+              "title": "本当のこと",
+              "list": [
+                { "en": "the plant is making seeds", "ja": "植物は種子をつくっている" },
+                { "en": "the ovary is still there", "ja": "子房はまだそこにある" },
+                { "en": "ovules become seeds", "ja": "胚珠が種子になる" }
+              ]
+            },
+            "proof": {
+              "title": "見た証拠",
+              "list": [
+                { "en": "small seeds in the pod", "ja": "さやの中の小さな種子" },
+                { "en": "the ovary under the petals", "ja": "花弁の下の子房" },
+                { "en": "many ovules", "ja": "たくさんの胚珠" }
+              ]
+            }
+          }
         }
       ]
     },
     "exercises": {
-      "lv1": { "q": "アブラナの花のつくりを外側から順に答えよ。また、受粉のあと「果実」になる部分と「種子」になる部分を答えよ。", "a": "がく → 花弁 → おしべ → めしべ ／ 果実：子房、種子：胚珠" },
-      "lv2": { "q": "ある植物のつぼみを4つ選び、次のようにして袋をかぶせた。\nA：そのまま　B：花弁を取る　C：おしべを取る　D：めしべを取る\n花が開いてから、すべてに同じ種類の別の花の花粉を筆でつけ、また袋をかぶせた。果実ができるものをすべて選び、理由も書け。", "a": "A、B、C。筆で花粉をつけたので、虫を呼ぶ花弁や花粉をつくるおしべがなくても、めしべがあれば受粉できるから。" },
-      "lv3": { "q": "子房を切ると、胚珠がたくさん入っている花（エンドウなど）と、1つだけ育つ花（サクラなど）があった。リンゴとスイカの花の胚珠の数について、種子の数をもとに推理して説明せよ。", "a": "どちらも胚珠は複数あったと考えられる。受粉のあと胚珠が種子になるので、種子が複数あれば、少なくともその数だけ胚珠があったはずだから。" }
+      "lv1": { "items": [{ "question": "アブラナの花のつくりを、外側から順にならべると？", "options": ["花弁 → がく → めしべ → おしべ", "がく → 花弁 → おしべ → めしべ", "がく → おしべ → 花弁 → めしべ", "めしべ → おしべ → 花弁 → がく"], "answer": "がく → 花弁 → おしべ → めしべ", "hint": "つぼみのとき、いちばん外で包んでいたのは？", "good": "外から、がく、花弁、おしべ、めしべ。まん中のめしべが守られている。" }, { "question": "受粉のあと、大きくなって「果実」になる部分は？", "accept": ["子房", "しぼう"], "hint": "めしべの根もとの、ふくらんだ部分。", "good": "子房が果実になる。" }] },
+      "lv2": { "items": [{ "question": "子房の中にあり、受粉のあと「種子」になる粒は？", "accept": ["胚珠", "はいしゅ", "はい珠", "胚しゅ"], "hint": "めしべの根もとを切ったとき、中に並んでいた。", "good": "胚珠が種子になる。" }, { "question": "つぼみを4つ選び、次のようにして袋をかぶせた。花が開いてから、全部に同じ種類の別の花の花粉を筆でつけ、また袋をかぶせた。果実ができるものは？（あてはまるものを全部）", "options": ["A：そのまま", "B：花弁を取る", "C：おしべを取る", "D：めしべを取る"], "answers": ["A：そのまま", "B：花弁を取る", "C：おしべを取る"], "hint": "花粉は筆でつけた。それでも、なくてはならない部分は？", "good": "花粉は人がつけたので、花弁とおしべがなくても受粉できる。めしべがなければ、果実になる部分がない。" }] },
+      "lv3": { "items": [{ "question": "リンゴとスイカの果実を切ると、種子がいくつも入っていた。花のときの胚珠の数について、言えることは？", "options": ["どちらも、胚珠は1つだった", "どちらも、少なくとも種子の数だけ胚珠があった", "胚珠の数は、花弁の数と同じだった", "種子の数と胚珠の数は、関係がない"], "answer": "どちらも、少なくとも種子の数だけ胚珠があった", "hint": "1つの種子は、何からできた？", "good": "1つの胚珠が1つの種子になる。だから、種子の数以上の胚珠があったはずだ。" }], "write": { "q": "子房を切ると、胚珠がたくさん入っている花（エンドウなど）と、1つだけ育つ花（サクラなど）があった。リンゴとスイカの花の胚珠の数について、種子の数をもとに推理して説明せよ。", "a": "どちらも胚珠は複数あったと考えられる。受粉のあと胚珠が種子になるので、種子が複数あれば、少なくともその数だけ胚珠があったはずだから。" } }
     },
     "communication_gallery": {
       "prompt": "「花のあとの決め手」を見せ合おう。花を見たことがない人にも、同じ植物だと伝わるかな？"
@@ -609,13 +762,6 @@
       "what_they_did": "エルトマンは、改造した電気掃除機を船に取りつけ、空気を吸いこんで花粉を集めた。陸から何百キロメートルもはなれた海の上でも、花粉が見つかった。"
     },
     "product": {
-      "title": "木のページを作る",
-      "fields": [
-        { "label": "花のある場所と時期", "hint": "目立たない花を、初めて見る人が見つけられるように。" },
-        { "label": "花のつくり", "hint": "花弁、蜜、子房は、ある？　ない？" },
-        { "label": "1年を通した決め手", "hint": "葉やまつかさなど、花がなくても使えるもの。" }
-      ],
-      "test": "「この木には花がない」と思っている人に、ページを見せて花を見つけてもらおう。",
       "poster_title": "花がかくれている木"
     },
     "step4_clil": {
@@ -642,59 +788,113 @@
         {
           "lens_id": 1,
           "question": "アブラナの花と、どこがちがう？",
-          "starters": [
-            { "en": "A pine flower has no", "ja": "マツの花には…がない" },
-            { "en": "A canola flower has", "ja": "アブラナの花には…がある" },
-            { "en": "They both make", "ja": "2つとも…をつくる" }
+          "frames": [
+            { "use": "ちがいを言う", "en": "A canola flower has {1}, but a pine flower does not.", "ja": "アブラナの花には{1}があるが、マツの花にはない。", "slots": ["only"], "example": { "en": "A canola flower has petals, but a pine flower does not.", "ja": "アブラナの花には花弁があるが、マツの花にはない。" } },
+            { "use": "同じ所を言う", "en": "They both make {1}.", "ja": "2つとも{1}をつくる。", "slots": ["same"], "example": { "en": "They both make seeds.", "ja": "2つとも種子をつくる。" } },
+            { "use": "比べたものを言う", "en": "I compared {1} and {2}.", "ja": "{1}と{2}を比べた。", "slots": ["things", "things"], "example": { "en": "I compared a pine flower and a canola flower.", "ja": "マツの花とアブラナの花を比べた。" } }
           ],
-          "words": [
-            { "en": "petals", "ja": "花弁" },
-            { "en": "an ovary", "ja": "子房" },
-            { "en": "ovary", "ja": "子房（no のあと）" },
-            { "en": "pollen", "ja": "花粉" },
-            { "en": "seeds", "ja": "種子" }
-          ],
-          "example": "A pine flower has no petals. A canola flower has petals. They both make seeds."
+          "words": {
+            "only": {
+              "title": "アブラナだけにあるもの",
+              "list": [
+                { "en": "petals", "ja": "花弁" },
+                { "en": "an ovary", "ja": "子房" },
+                { "en": "a sweet smell", "ja": "あまいにおい" }
+              ]
+            },
+            "same": {
+              "title": "両方がつくるもの",
+              "list": [
+                { "en": "pollen", "ja": "花粉" },
+                { "en": "seeds", "ja": "種子" },
+                { "en": "ovules", "ja": "胚珠" }
+              ]
+            },
+            "things": {
+              "title": "比べたもの",
+              "list": [
+                { "en": "a pine flower", "ja": "マツの花" },
+                { "en": "a canola flower", "ja": "アブラナの花" },
+                { "en": "pine pollen", "ja": "マツの花粉" },
+                { "en": "canola pollen", "ja": "アブラナの花粉" }
+              ]
+            }
+          }
         },
         {
           "lens_id": 4,
-          "question": "花粉のふくろは、何のためにある？",
-          "starters": [
-            { "en": "Pine pollen has", "ja": "マツの花粉には…がある" },
-            { "en": "The air bags help it", "ja": "空気のふくろは、花粉が…のを助ける" },
-            { "en": "The wind", "ja": "風は…" }
+          "question": "この形は、何の役に立つ？",
+          "frames": [
+            { "use": "形とはたらきを言う", "en": "Pine pollen has {1} to {2}.", "ja": "マツの花粉には、{2}ために{1}がある。", "slots": ["part", "do"], "example": { "en": "Pine pollen has two air bags to fly far.", "ja": "マツの花粉には、遠くへ飛ぶために2つの空気のふくろがある。" } },
+            { "use": "助けるはたらきを言う", "en": "{1} helps pine to {2}.", "ja": "{1}は、マツが{2}のを助ける。", "slots": ["helper", "make"], "example": { "en": "The wind helps pine to carry its pollen.", "ja": "風は、マツが花粉を運ぶのを助ける。" } }
           ],
-          "words": [
-            { "en": "two air bags", "ja": "2つの空気のふくろ" },
-            { "en": "fly far", "ja": "遠くへ飛ぶ" },
-            { "en": "carries the pollen", "ja": "花粉を運ぶ" },
-            { "en": "to other trees", "ja": "ほかの木へ" }
-          ],
-          "example": "Pine pollen has two air bags. The air bags help it fly far."
+          "words": {
+            "part": {
+              "title": "花粉の形",
+              "list": [
+                { "en": "two air bags", "ja": "2つの空気のふくろ" }
+              ]
+            },
+            "do": {
+              "title": "目的",
+              "list": [
+                { "en": "fly far", "ja": "遠くへ飛ぶ" },
+                { "en": "reach other trees", "ja": "ほかの木にとどく" },
+                { "en": "ride the wind", "ja": "風に乗る" }
+              ]
+            },
+            "helper": {
+              "title": "助けるもの",
+              "list": [
+                { "en": "the wind", "ja": "風" },
+                { "en": "the shape of the pollen", "ja": "花粉の形" }
+              ]
+            },
+            "make": {
+              "title": "すること",
+              "list": [
+                { "en": "carry its pollen", "ja": "花粉を運ぶ" },
+                { "en": "make seeds", "ja": "種子をつくる" }
+              ]
+            }
+          }
         },
         {
           "lens_id": 6,
           "question": "何をつくらず、何をたくさんつくった？",
-          "starters": [
-            { "en": "Pine does not make", "ja": "マツは…をつくらない" },
-            { "en": "But it makes a lot of", "ja": "でも、…をたくさんつくる" },
-            { "en": "This is because", "ja": "それは、…だから" }
+          "frames": [
+            { "use": "選び方を言う", "en": "Pine does not make {1}, but it makes a lot of {2}.", "ja": "マツは{1}をつくらないが、{2}をたくさんつくる。", "slots": ["no", "many"], "example": { "en": "Pine does not make petals, but it makes a lot of pollen.", "ja": "マツは花弁をつくらないが、花粉をたくさんつくる。" } },
+            { "use": "理由を言う", "en": "Pine makes a lot of pollen because {1}.", "ja": "マツが花粉をたくさんつくるのは、{1}から。", "slots": ["why"], "example": { "en": "Pine makes a lot of pollen because the wind carries it.", "ja": "マツが花粉をたくさんつくるのは、風がそれを運ぶから。" } }
           ],
-          "words": [
-            { "en": "petals", "ja": "花弁" },
-            { "en": "fruit", "ja": "果実" },
-            { "en": "pollen", "ja": "花粉" },
-            { "en": "the wind carries it", "ja": "風がそれを運ぶ" },
-            { "en": "only some pollen reaches the ovules", "ja": "一部の花粉だけが胚珠に届く" }
-          ],
-          "example": "Pine does not make petals. But it makes a lot of pollen. This is because only some pollen reaches the ovules."
+          "words": {
+            "no": {
+              "title": "つくらないもの",
+              "list": [
+                { "en": "petals", "ja": "花弁" },
+                { "en": "fruit", "ja": "果実" }
+              ]
+            },
+            "many": {
+              "title": "たくさんつくるもの",
+              "list": [
+                { "en": "pollen", "ja": "花粉" }
+              ]
+            },
+            "why": {
+              "title": "理由",
+              "list": [
+                { "en": "the wind carries it", "ja": "風がそれを運ぶ" },
+                { "en": "only some pollen reaches the ovules", "ja": "一部の花粉だけが胚珠にとどく" }
+              ]
+            }
+          }
         }
       ]
     },
     "exercises": {
-      "lv1": { "q": "① マツのように、子房がなく胚珠がむき出しの植物を何というか。② マツの花粉にある2つの空気袋は、何の役に立つか。", "a": "① 裸子植物 ② 風に乗って遠くまで飛びやすくなる。" },
-      "lv2": { "q": "マツの雌花には、サクラのめしべにある「柱頭」や「子房」がない。マツはどのようにして受粉するか、説明せよ。", "a": "風で運ばれた花粉が、りん片にあるむき出しの胚珠に直接つく。" },
-      "lv3": { "q": "マツのまつかさ（雌花）は、雨が降るとうろこを閉じ、晴れて乾くと開く。その理由は？", "a": "雨の日は、種子がぬれて遠くへ飛びにくい。かわいた日に開けば、種子が風に乗って遠くへ飛びやすいから。" }
+      "lv1": { "items": [{ "question": "マツのように、子房がなく、胚珠がむき出しの植物のなかまを何という？", "accept": ["裸子植物", "らし植物", "裸子しょくぶつ", "らししょくぶつ"], "hint": "「はだか」という漢字を使う。", "good": "裸子植物。胚珠が、はだかのまま外に出ている。" }, { "question": "マツの花粉にある2つの空気のふくろは、何の役に立つ？", "options": ["虫をよぶ", "風に乗って遠くへ飛びやすくなる", "水をたくわえる", "種子になる"], "answer": "風に乗って遠くへ飛びやすくなる", "hint": "マツの花粉を運ぶのは、何だった？", "good": "軽くなり、風に乗って運ばれやすくなる。" }] },
+      "lv2": { "items": [{ "question": "マツの雌花には、柱頭も子房もない。どうやって受粉する？", "options": ["虫が、花粉を子房の中へ運ぶ", "花粉が、りん片のむき出しの胚珠に直接つく", "花粉が、花弁について中へ入る", "受粉をしないで、種子をつくる"], "answer": "花粉が、りん片のむき出しの胚珠に直接つく", "hint": "胚珠は、どこにあった？", "good": "包むものがないので、風で飛んできた花粉が、胚珠に直接つく。" }, { "question": "裸子植物は？（あてはまるものを全部）", "options": ["マツ", "サクラ", "イチョウ", "アブラナ", "スギ"], "answers": ["マツ", "イチョウ", "スギ"], "hint": "花弁のある花がさく植物は、どちらのなかま？", "good": "マツ、イチョウ、スギは裸子植物。サクラとアブラナは、胚珠が子房に包まれている。" }] },
+      "lv3": { "items": [{ "question": "まつかさは、雨がふると閉じ、晴れてかわくと開く。種子をなかま同士で広げるうえで、どんなよい点がある？", "options": ["ぬれると、種子がよく育つ", "かわいた日に開けば、種子が風に乗って遠くへ飛びやすい", "閉じている間に、花粉をつくれる", "開くと、虫が集まってくる"], "answer": "かわいた日に開けば、種子が風に乗って遠くへ飛びやすい", "hint": "ぬれた羽と、かわいた羽。遠くへ飛ぶのは？", "good": "羽のついた種子は、かわいた日のほうが風に乗りやすい。" }], "write": { "q": "マツのまつかさ（雌花）は、雨が降るとうろこを閉じ、晴れて乾くと開く。その理由は？", "a": "雨の日は、種子がぬれて遠くへ飛びにくい。かわいた日に開けば、種子が風に乗って遠くへ飛びやすいから。" } }
     },
     "communication_gallery": {
       "prompt": "木のページを見せ合おう。「花がない」と思っていた人が、花を見つけられるページはどれ？"
@@ -758,9 +958,9 @@
       ]
     },
     "exercises": {
-      "lv1": { "q": "単子葉類の特徴：子葉は1枚か2枚か？葉脈は網状か平行か？根は主根側根かひげ根か？", "a": "1枚 ／ 平行脈 ／ ひげ根" },
-      "lv2": { "q": "葉脈が網目状の植物。茎の維管束の並び方と、根のつくりは？", "a": "維管束：輪状 ／ 根：主根と側根" },
-      "lv3": { "q": "4つの異なる観点で分類してすべて同じ2組に分かれたとき、科学的には何が言えるか？", "a": "偶然ではなく、体のつくり全体に共通する本質的な違い（進化・系統のつながり）があるといえる。" }
+      "lv1": { "items": [{ "question": "単子葉類の特徴は？（あてはまるものを全部）", "options": ["子葉が1枚", "子葉が2枚", "平行な葉脈", "網目のような葉脈", "ひげ根", "主根と側根"], "answers": ["子葉が1枚", "平行な葉脈", "ひげ根"], "hint": "イネやトウモロコシを思いうかべよう。", "good": "子葉1枚、平行脈、ひげ根がセットになっている。" }, { "question": "タンポポやアサガオの葉にある、網目のような葉脈を何という？", "accept": ["網状脈", "もうじょうみゃく", "網状みゃく"], "hint": "「網（あみ）」という漢字を使う。", "good": "網状脈。双子葉類の特徴だ。" }] },
+      "lv2": { "items": [{ "question": "葉脈が網目のような植物がある。茎の維管束と、根のつくりは？", "options": ["輪のように並ぶ／主根と側根", "輪のように並ぶ／ひげ根", "ばらばらに散らばる／主根と側根", "ばらばらに散らばる／ひげ根"], "answer": "輪のように並ぶ／主根と側根", "hint": "網目の葉脈は、どちらのなかま？　葉、茎、根の特徴はセットだった。", "good": "双子葉類なので、維管束は輪のように並び、根は主根と側根。" }, { "question": "双子葉類は？（あてはまるものを全部）", "options": ["アブラナ", "イネ", "タンポポ", "トウモロコシ", "ツユクサ"], "answers": ["アブラナ", "タンポポ"], "hint": "葉のすじが平行なものを、まず外そう。", "good": "アブラナとタンポポが双子葉類。ほかの3つは、葉脈が平行な単子葉類。" }] },
+      "lv3": { "items": [{ "question": "子葉、葉脈、茎、根の4つの観点で分けても、同じ2つの組に分かれた。ここから言えることは？", "options": ["たまたま同じになっただけだ", "観点は、1つだけ調べればいつも十分だ", "2つの組のちがいは、体のつくり全体にかかわる", "葉脈の形が、根の形を直接つくっている"], "answer": "2つの組のちがいは、体のつくり全体にかかわる", "hint": "偶然なら、4つともそろうだろうか？　そろうことと、原因であることは同じ？", "good": "いくつもの観点でそろうなら、体のつくり全体にかかわる、大きなちがいだと考えられる。" }], "write": { "q": "4つの異なる観点で分類してすべて同じ2組に分かれたとき、科学的には何が言えるか？", "a": "偶然ではなく、体のつくり全体に共通する本質的な違い（進化・系統のつながり）があるといえる。" } }
     },
     "communication_gallery": {
       "prompt": "「葉1枚から地下の根を予言する」推理を、選んだ英語フレームで投稿しよう。"
@@ -827,9 +1027,9 @@
       ]
     },
     "exercises": {
-      "lv1": { "q": "花や種子をつくらず、葉の裏の袋の中の小さな粒でふえる植物と、その粒を何というか？", "a": "シダ植物 ／ 胞子" },
-      "lv2": { "q": "シダ植物の根・茎・葉の区別と、維管束の有無は？", "a": "区別あり ／ 維管束あり" },
-      "lv3": { "q": "胞子のうが雨の日ではなく「晴れて乾燥した日」に弾ける利点は？", "a": "雨だと水滴で落ちるが、乾燥時は風に乗ってより遠くまで胞子を運べるから。" }
+      "lv1": { "items": [{ "question": "イヌワラビやゼンマイのように、花も種子もつくらず、根・茎・葉の区別がある植物のなかまは？", "accept": ["シダ植物", "しだ植物", "シダ"], "hint": "葉の裏に、茶色いふくろの集まりがある。", "good": "シダ植物。" }, { "question": "シダ植物の葉の裏のふくろに入っていて、なかまをふやす小さな粒は？", "accept": ["胞子", "ほうし"], "hint": "種子とはちがう。もっと小さい。", "good": "胞子。胞子のうの中でつくられる。" }] },
+      "lv2": { "items": [{ "question": "シダ植物にあるものは？（あてはまるものを全部）", "options": ["根・茎・葉の区別", "維管束", "花", "種子", "胞子"], "answers": ["根・茎・葉の区別", "維管束", "胞子"], "hint": "背の高いシダは、水をどうやって葉まで運ぶ？", "good": "根・茎・葉の区別と維管束があり、胞子でふえる。" }, { "question": "シダ植物と、アブラナのなかまを分ける決め手は？", "options": ["葉が緑色かどうか", "種子でふえるか、胞子でふえるか", "維管束があるかどうか", "光合成をするかどうか"], "answer": "種子でふえるか、胞子でふえるか", "hint": "両方にあてはまるものは、決め手にならない。", "good": "葉の緑も、維管束も、光合成も両方にある。ちがうのは、ふえ方だ。" }] },
+      "lv3": { "items": [{ "question": "胞子のうは、晴れてかわいた日にはじけることが多い。どんなよい点がある？", "options": ["胞子が水にとける", "胞子が風に乗って、遠くまで運ばれやすい", "胞子が虫に見つかりやすい", "胞子の中で種子ができる"], "answer": "胞子が風に乗って、遠くまで運ばれやすい", "hint": "雨の日だと、小さな粒はどこへ落ちる？", "good": "雨の日は水で落ちてしまう。かわいた日なら、風に乗って広がる。" }], "write": { "q": "胞子のうが雨の日ではなく「晴れて乾燥した日」に弾ける利点は？", "a": "雨だと水滴で落ちるが、乾燥時は風に乗ってより遠くまで胞子を運べるから。" } }
     },
     "communication_gallery": {
       "prompt": "シダ植物の戦略を、種子植物と比較して英語フレームで投稿しよう。"
@@ -894,9 +1094,9 @@
       ]
     },
     "exercises": {
-      "lv1": { "q": "根・茎・葉の区別や維管束がなく、仮根をもつ植物と、水を吸う場所は？", "a": "コケ植物 ／ 体全体（表面）" },
-      "lv2": { "q": "コケ植物の「仮根」と被子植物の「根」の役割の違いは？", "a": "被子植物の根は水も吸うが、仮根は体を固定するだけ。" },
-      "lv3": { "q": "コケ植物が乾燥した場所や背の高い位置で育ちにくい理由を「維管束」を使って説明せよ。", "a": "水を運び上げる維管束がなく、湿った環境で体全体から直接水を吸える低い高さでしか生きられないから。" }
+      "lv1": { "items": [{ "question": "ゼニゴケやスギゴケのように、維管束がなく、胞子でふえる植物のなかまは？", "accept": ["コケ植物", "こけ植物", "コケ"], "hint": "名前に答えがかくれている。", "good": "コケ植物。" }, { "question": "コケ植物は、水をおもにどこから吸う？", "options": ["仮根だけ", "体の表面全体", "葉の気孔だけ", "維管束"], "answer": "体の表面全体", "hint": "水を運ぶ管がない。では、必要な所へどうやって水をとどける？", "good": "体の表面全体から、直接とり入れる。" }] },
+      "lv2": { "items": [{ "question": "コケ植物の「仮根」の、おもなはたらきは？", "options": ["水や肥料分を吸い上げる", "体を地面などに固定する", "胞子をつくる", "栄養分をたくわえる"], "answer": "体を地面などに固定する", "hint": "「仮」の根。ふつうの根と、何がちがう？", "good": "仮根は、体を固定するのがおもなはたらき。" }, { "question": "コケ植物とシダ植物の、両方にあてはまるものは？（あてはまるものを全部）", "options": ["胞子でふえる", "光合成をする", "維管束がある", "花がさく"], "answers": ["胞子でふえる", "光合成をする"], "hint": "片方だけにあてはまるものを外そう。", "good": "どちらも胞子でふえ、光合成をする。維管束があるのはシダ植物だけ。" }] },
+      "lv3": { "items": [{ "question": "コケ植物が、かわいた場所や、背の高い姿で生きにくいのはなぜ？", "options": ["光合成ができないから", "水を運び上げる維管束がなく、体の表面から水をとるから", "胞子が重いから", "仮根が長すぎるから"], "answer": "水を運び上げる維管束がなく、体の表面から水をとるから", "hint": "高い所まで、水をどうやってとどける？", "good": "維管束がないので、しめった所で低く生きるほうが合っている。" }], "write": { "q": "コケ植物が乾燥した場所や背の高い位置で育ちにくい理由を「維管束」を使って説明せよ。", "a": "水を運び上げる維管束がなく、湿った環境で体全体から直接水を吸える低い高さでしか生きられないから。" } }
     },
     "communication_gallery": {
       "prompt": "仮根についての思い込み（ミスリード）を修正する英語一文を投稿しよう。"
@@ -958,9 +1158,9 @@
       ]
     },
     "exercises": {
-      "lv1": { "q": "種子をつくる植物のうち、胚珠が子房に包まれているものを何というか？", "a": "被子植物" },
-      "lv2": { "q": "イチョウ・ワラビ・ツユクサ・ゼニゴケ・タンポポを分類せよ。", "a": "双子葉：タンポポ／単子葉：ツユクサ／裸子：イチョウ／シダ：ワラビ／コケ：ゼニゴケ" },
-      "lv3": { "q": "「生息場所」と「体のつくり」では、どちらが科学的な分類として本質的か？", "a": "体のつくり。複数の観点でも一致し、進化や系統のつながりを反映するから。" }
+      "lv1": { "items": [{ "question": "種子でふえる植物のうち、胚珠が子房に包まれているなかまは？", "accept": ["被子植物", "ひし植物", "ひししょくぶつ"], "hint": "「かぶせる」という意味の漢字を使う。", "good": "被子植物。" }, { "question": "種子植物を、まず2つに分ける観点は？", "options": ["花の色", "胚珠が子房に包まれているか", "葉の大きさ", "生えている場所"], "answer": "胚珠が子房に包まれているか", "hint": "アブラナとマツのちがいを思い出そう。", "good": "包まれていれば被子植物、むき出しなら裸子植物。" }] },
+      "lv2": { "items": [{ "question": "胞子でふえる植物は？（あてはまるものを全部）", "options": ["イチョウ", "ワラビ", "ツユクサ", "ゼニゴケ", "タンポポ"], "answers": ["ワラビ", "ゼニゴケ"], "hint": "種子をつくらないのは？", "good": "ワラビはシダ植物、ゼニゴケはコケ植物。" }, { "question": "ツユクサの葉は、すじが平行だ。どのなかま？", "options": ["裸子植物", "双子葉類", "単子葉類", "シダ植物"], "answer": "単子葉類", "hint": "花がさき、葉脈が平行。", "good": "平行な葉脈は、単子葉類の特徴。" }] },
+      "lv3": { "items": [{ "question": "植物を「水辺・森・街」で分ける人と、「体のつくり」で分ける人がいる。植物どうしのつながりを調べる分類に合うのは？", "options": ["生えている場所。見つけやすいから", "体のつくり。場所が変わっても変わりにくく、いくつもの観点で一致するから", "どちらも合わない。色で分けるべきだから"], "answer": "体のつくり。場所が変わっても変わりにくく、いくつもの観点で一致するから", "hint": "同じ植物を、森から街へ植えかえたら、何が変わる？", "good": "植えかえても、体のつくりのちがいは残る。だから、なかま分けの決め手になる。" }], "write": { "q": "「生息場所」と「体のつくり」では、どちらが科学的な分類として本質的か？", "a": "体のつくり。複数の観点でも一致し、進化や系統のつながりを反映するから。" } }
     },
     "communication_gallery": {
       "prompt": "自分が設計した分類ルール（If文）をクラスページに投稿し、抜け漏れがないか確認し合おう。"
@@ -1030,9 +1230,9 @@
       ]
     },
     "exercises": {
-      "lv1": { "q": "光合成が行われる細胞内の緑色の粒と、つくられる養分（ヨウ素液に反応する物質）を答えよ。", "a": "葉緑体 ／ デンプン" },
-      "lv2": { "q": "ふ入りのアサガオの葉を一晩暗い所に置き、一部をアルミはくでおおって日光に当てた。その後、あたためたエタノールにつけてから、ヨウ素液につけた。① 一晩暗い所に置いた理由と、② エタノールにつけた理由を答えよ。", "a": "① もともと葉にあったデンプンをなくすため。 ② 葉の緑色をぬき、色の変化を見やすくするため。" },
-      "lv3": { "q": "Lv.2の葉を4か所に分けた。\nA：緑・日光あり　B：緑・アルミはく　C：白・日光あり　D：白・アルミはく\n① 青紫色に染まるのはどこか。② 「光合成には葉緑体が必要」だと言うには、どの2か所を比べればよいか。理由も書け。", "a": "① Aだけ。 ② AとC。光の条件が同じで、葉緑体があるかないかだけがちがうから。" }
+      "lv1": { "items": [{ "question": "光合成が行われる、細胞の中の緑色の粒は？", "accept": ["葉緑体", "ようりょくたい"], "hint": "「葉」と「緑」の漢字を使う。", "good": "葉緑体。" }, { "question": "光合成でつくられ、ヨウ素液で青紫色になる物質は？", "accept": ["デンプン", "でんぷん", "澱粉"], "hint": "ジャガイモやごはんにも多い。", "good": "デンプン。" }] },
+      "lv2": { "items": [{ "question": "葉にデンプンがあるか調べる前に、アサガオを一晩暗い所に置いた。なぜ？", "options": ["葉の緑色をぬくため", "もともと葉にあったデンプンをなくすため", "葉の水分をへらすため", "葉緑体をふやすため"], "answer": "もともと葉にあったデンプンをなくすため", "hint": "前の日につくったものが残っていると、何がこまる？", "good": "前からあったデンプンをなくせば、今日の光でできたものだけを調べられる。" }, { "question": "ヨウ素液につける前に、葉をあたためたエタノールにつけた。なぜ？", "options": ["デンプンをふやすため", "葉の緑色をぬき、色の変化を見やすくするため", "光合成を続けさせるため", "葉をやわらかくして食べるため"], "answer": "葉の緑色をぬき、色の変化を見やすくするため", "hint": "緑色の葉に青紫色がつくと、見やすい？", "good": "緑色がぬけて白っぽくなるので、青紫色がはっきり見える。", "routes": { "デンプンをふやすため": "エタノールにつけている間に、葉は光合成をしている？" } }] },
+      "lv3": { "items": [{ "question": "ふ入りの葉を4つに分けた。\nA：緑・日光あり\nB：緑・日光なし\nC：白・日光あり\nD：白・日光なし\n「光合成には葉緑体が必要だ」と言うには、どの2つをくらべる？", "options": ["AとB", "AとC", "BとC", "AとD"], "answer": "AとC", "hint": "調べたい条件だけがちがい、ほかは同じ組は？", "good": "光は同じで、葉緑体があるかないかだけがちがうのは、AとC。", "routes": { "AとB": "AとBでちがうのは、日光。それで言えるのは「光が必要」だ。", "AとD": "AとDは、2つの条件がちがう。どちらが原因かわからない。" } }], "write": { "q": "Lv.2の葉を4か所に分けた。\nA：緑・日光あり　B：緑・アルミはく　C：白・日光あり　D：白・アルミはく\n① 青紫色に染まるのはどこか。② 「光合成には葉緑体が必要」だと言うには、どの2か所を比べればよいか。理由も書け。", "a": "① Aだけ。 ② AとC。光の条件が同じで、葉緑体があるかないかだけがちがうから。" } }
     },
     "communication_gallery": {
       "prompt": "4本の試験管A〜Dを特定した根拠と英語フレームをクラスページに投稿し、納得できる説明を探そう。"
@@ -1097,9 +1297,9 @@
       ]
     },
     "exercises": {
-      "lv1": { "q": "① 緑色のBTB溶液に息をふきこむと何色になるか。② 植物が呼吸でとり入れる気体と、出す気体を答えよ。", "a": "① 黄色 ② とり入れる：酸素、出す：二酸化炭素" },
-      "lv2": { "q": "息をふきこんで黄色にしたBTB溶液とオオカナダモを、試験管AとBに入れた。Aは光を当て、Bは暗い所に置いた。数時間後のAとBの色を答え、Aの色が変わった理由を「二酸化炭素」を使って説明せよ。", "a": "A：青色（緑色のこともある）、B：黄色。Aでは、光合成で水中の二酸化炭素が使われて減ったから。" },
-      "lv3": { "q": "非常に弱い光を当て続けて二酸化炭素濃度が変化しなかったとき、光合成と呼吸はどんな関係か？", "a": "光合成で吸収するCO₂量と、呼吸で放出するCO₂量が等しくつり合っている。" }
+      "lv1": { "items": [{ "question": "緑色のBTB溶液に、息をふきこむと何色になる？", "options": ["青色", "黄色", "無色", "赤色"], "answer": "黄色", "hint": "息には二酸化炭素が多い。水にとけると、酸性になる。", "good": "二酸化炭素がとけて酸性になり、黄色になる。" }, { "question": "植物の呼吸で、とり入れる気体と、出す気体は？", "options": ["とり入れる：二酸化炭素／出す：酸素", "とり入れる：酸素／出す：二酸化炭素", "とり入れる：酸素／出す：酸素", "とり入れる：ちっ素／出す：二酸化炭素"], "answer": "とり入れる：酸素／出す：二酸化炭素", "hint": "人の呼吸と同じ？　ちがう？", "good": "呼吸は、人も植物も同じ。酸素をとり入れ、二酸化炭素を出す。", "routes": { "とり入れる：二酸化炭素／出す：酸素": "それは光合成での出入りだ。" } }] },
+      "lv2": { "items": [{ "question": "息をふきこんで黄色にしたBTB溶液に、オオカナダモを入れた。Aは光を当て、Bは暗い所に置いた。数時間後の色は？", "options": ["A：青色　B：黄色", "A：黄色　B：青色", "A：青色　B：青色", "A：黄色　B：黄色"], "answer": "A：青色　B：黄色", "hint": "二酸化炭素がへるのは、どちら？", "good": "Aは光合成で二酸化炭素がへり、青色へ変わる。Bは黄色のまま。" }, { "question": "光を当てたほうだけ、BTB溶液の色が変わった。そのわけは？", "options": ["光合成で、水の中の二酸化炭素が使われてへったから", "呼吸で、水の中の酸素がふえたから", "光で、BTB溶液があたたまったから", "オオカナダモの緑色がとけ出したから"], "answer": "光合成で、水の中の二酸化炭素が使われてへったから", "hint": "BTB溶液の色を変えていた気体は？", "good": "二酸化炭素がへったので、酸性ではなくなった。" }] },
+      "lv3": { "items": [{ "question": "弱い光を当て続けたら、二酸化炭素の量が変わらなかった。植物の中で、何が起きている？", "options": ["光合成も呼吸も止まっている", "光合成だけをしている", "光合成で使う量と、呼吸で出す量がつり合っている", "呼吸だけをしている"], "answer": "光合成で使う量と、呼吸で出す量がつり合っている", "hint": "変わらないのは「何もしていない」から？　入る量と出る量が同じときは？", "good": "どちらも続いている。使う量と出す量が同じなので、変わらないように見える。", "routes": { "光合成も呼吸も止まっている": "生きている植物は、呼吸を止めない。" } }], "write": { "q": "非常に弱い光を当て続けて二酸化炭素濃度が変化しなかったとき、光合成と呼吸はどんな関係か？", "a": "光合成で吸収するCO₂量と、呼吸で放出するCO₂量が等しくつり合っている。" } }
     },
     "communication_gallery": {
       "prompt": "「植物の24時間の気体収支」について選んだフレームで投稿し、クラスで共有しよう。"
@@ -1193,9 +1393,9 @@
       ]
     },
     "exercises": {
-      "lv1": { "q": "① 葉の表皮にある、2つの三日月形の細胞（孔辺細胞）に囲まれたすき間を何というか。② そこから水が水蒸気となって出ていくことを何というか。", "a": "① 気孔 ② 蒸散" },
-      "lv2": { "q": "葉の数と大きさをそろえた枝で、水の減った量を調べた。\nA：何もしない 15mL　B：葉の表にワセリン 12mL　C：葉の裏にワセリン 5mL　D：葉を全部取る 2mL\n葉の表、葉の裏から出た水の量を、それぞれ求めよ。式も書け。", "a": "表：15−12＝3mL（5−2＝3 でもよい） ／ 裏：15−5＝10mL（12−2＝10 でもよい）。確かめ：表3＋裏10＋茎2＝15mL" },
-      "lv3": { "q": "多くの陸上の植物で、気孔が葉の表より裏に多いのは、生きるうえでどんな利点があると考えられるか。「日光」「水」という言葉を使って説明せよ。\nまた、水面に葉をうかべるスイレンでは、気孔は表と裏のどちらに多いと予想できるか。理由も書け。", "a": "表は日光が直接当たって温度が上がりやすい。裏に多ければ、必要以上に水を失うのを防げると考えられる。／ スイレンは表。裏は水にふれていて、空気と気体をやりとりできないから。" }
+      "lv1": { "items": [{ "question": "葉の表皮にある、2つの三日月の形の細胞に囲まれたすき間は？", "accept": ["気孔", "きこう"], "hint": "気体が出入りする「あな」。", "good": "気孔。" }, { "question": "植物の体の中の水が、水蒸気になって出ていくことを何という？", "accept": ["蒸散", "じょうさん"], "hint": "「蒸発」ににているが、ちがう言葉。", "good": "蒸散。" }] },
+      "lv2": { "items": [{ "question": "葉の数と大きさをそろえた枝で、水のへった量を調べた。\nA：何もしない 15mL\nB：葉の表にワセリン 12mL\nC：葉の裏にワセリン 5mL\nD：葉を全部取る 2mL\n葉の「表」から出た水は？", "unit": "mL", "answer": 3, "hint": "Bは、表をふさいだ。Aとくらべて、何が消えた？", "good": "15−12＝3。表をふさいだら、その分だけへった。", "routes": { "12": "12mLは、裏と茎から出た水。表の分は、そこにふくまれていない。" } }, { "question": "同じ実験で、\nA：何もしない 15mL\nB：葉の表にワセリン 12mL\nC：葉の裏にワセリン 5mL\nD：葉を全部取る 2mL\n葉の「裏」から出た水は？", "unit": "mL", "answer": 10, "hint": "Cは、裏をふさいだ。Aとの差は？", "good": "15−5＝10。たしかめ：表3＋裏10＋茎2＝15。", "routes": { "5": "5mLは、表と茎から出た水。" } }] },
+      "lv3": { "items": [{ "question": "水面に葉をうかべるスイレンの気孔は、どこに多いと考えられる？", "options": ["葉の裏。どの植物も裏に多いから", "葉の表。裏は水にふれていて、空気と気体をやりとりできないから", "茎の中。水が通る所だから", "どこにもない。水の上では蒸散しないから"], "answer": "葉の表。裏は水にふれていて、空気と気体をやりとりできないから", "hint": "気孔は、空気とやりとりをする所。スイレンの葉で、空気にふれているのは？", "good": "空気にふれているのは表だけ。はたらきから考えると、表に多いと予想できる。" }], "write": { "q": "多くの陸上の植物で、気孔が葉の表より裏に多いのは、生きるうえでどんな利点があると考えられるか。「日光」「水」という言葉を使って説明せよ。\nまた、水面に葉をうかべるスイレンでは、気孔は表と裏のどちらに多いと予想できるか。理由も書け。", "a": "表は日光が直接当たって温度が上がりやすい。裏に多ければ、必要以上に水を失うのを防げると考えられる。／ スイレンは表。裏は水にふれていて、空気と気体をやりとりできないから。" } }
     },
     "communication_gallery": {
       "prompt": "自分たちのデータの数字を入れた英文を投稿しよう。友達の投稿を読んだら、「その数字だけで、本当にそう言える？」という目でコメントしよう。"
@@ -1261,9 +1461,9 @@
       ]
     },
     "exercises": {
-      "lv1": { "q": "水・肥料分が通る管、栄養分が通る管、それらの束をそれぞれ何というか？", "a": "道管 ／ 師管 ／ 維管束" },
-      "lv2": { "q": "色水が輪の形で内側が赤く染まった。単子葉類か双子葉類か？染まったのは道管か師管か？", "a": "双子葉類 ／ 道管" },
-      "lv3": { "q": "水に溶けにくいデンプンが、師管を通って運ばれるときに植物がしている工夫は？", "a": "水に溶けやすい別の物質（糖など）に変えてから運んでいる。" }
+      "lv1": { "items": [{ "question": "根から吸った水や肥料分が通る管は？", "accept": ["道管", "どうかん"], "hint": "赤い色水で染まった管。", "good": "道管。" }, { "question": "葉でつくられた栄養分が通る管は？", "accept": ["師管", "しかん", "篩管"], "hint": "維管束の中で、茎の外側にある管。", "good": "師管。" }] },
+      "lv2": { "items": [{ "question": "道管と師管が集まった束を何という？", "accept": ["維管束", "いかんそく"], "hint": "葉では「葉脈」に見えるもの。", "good": "維管束。" }, { "question": "茎を赤い色水にさして切ると、輪のように並んだ束の、内側が赤く染まっていた。この植物と、染まった管は？", "options": ["双子葉類／道管", "双子葉類／師管", "単子葉類／道管", "単子葉類／師管"], "answer": "双子葉類／道管", "hint": "並び方が輪なら、どちらのなかま？　水が通る管は？", "good": "輪のように並ぶのは双子葉類。内側の、水が通る道管が染まった。" }] },
+      "lv3": { "items": [{ "question": "デンプンは水にとけにくい。植物は、葉でつくったデンプンをどうやって運ぶ？", "options": ["粒のまま、道管に流す", "水にとけやすい物質に変えて、師管で運ぶ", "気孔から出して、根で吸う", "運ばずに、全部葉で使う"], "answer": "水にとけやすい物質に変えて、師管で運ぶ", "hint": "水にとけないものは、管の中を流れにくい。", "good": "水にとけやすい物質（糖など）に変えて、師管で体全体へ運ぶ。" }], "write": { "q": "水に溶けにくいデンプンが、師管を通って運ばれるときに植物がしている工夫は？", "a": "水に溶けやすい別の物質（糖など）に変えてから運んでいる。" } }
     },
     "communication_gallery": {
       "prompt": "道管と師管のシステムをどう表現したか、クラスページで見比べよう。"
@@ -1327,9 +1527,9 @@
       ]
     },
     "exercises": {
-      "lv1": { "q": "根の先端近くにある細かな毛のようなつくりと、その利点を答えよ。", "a": "根毛 ／ 表面積を大きくし、水や肥料分を効率よく吸収できる。" },
-      "lv2": { "q": "太い主根から側根が枝分かれする根と、同じ太さのひげ根は、それぞれどちらの植物か？", "a": "主根・側根：双子葉類 ／ ひげ根：単子葉類" },
-      "lv3": { "q": "植え替え時に根の土をゴシゴシ洗い流すと枯れることがある。理由は？", "a": "細くもろい根毛が切れてしまい、水を吸収する表面積が急激に減るから。" }
+      "lv1": { "items": [{ "question": "根の先に近い所にある、細かい毛のようなつくりは？", "accept": ["根毛", "こんもう"], "hint": "「根」と「毛」。", "good": "根毛。" }, { "question": "根毛があると、どんなよい点がある？", "options": ["根の色がこくなる", "土にふれる表面積が大きくなり、水を吸いやすい", "光合成ができる", "胞子をつくれる"], "answer": "土にふれる表面積が大きくなり、水を吸いやすい", "hint": "細い毛がたくさんあると、土にふれる広さは？", "good": "表面積が大きいほど、水や肥料分を効率よく吸える。" }] },
+      "lv2": { "items": [{ "question": "太い根から、細い根が枝分かれしている。この植物の子葉は？", "options": ["1枚", "2枚", "ない"], "answer": "2枚", "hint": "主根と側根をもつのは、どちらのなかま？", "good": "主根と側根は双子葉類。子葉は2枚。" }, { "question": "イネをぬくと、同じくらいの太さの細い根がたくさんあった。この根の名前は？", "options": ["主根", "側根", "ひげ根", "仮根"], "answer": "ひげ根", "hint": "形をそのまま表した名前。", "good": "ひげ根。単子葉類の特徴だ。", "routes": { "仮根": "仮根は、コケ植物の体を固定するもの。" } }] },
+      "lv3": { "items": [{ "question": "植えかえのとき、根の土をゴシゴシ洗い流すと、かれることがある。いちばん考えられる理由は？", "options": ["根の色が変わるから", "根毛が切れて、水を吸う表面積がへるから", "土の中の胞子がなくなるから", "根が光合成をできなくなるから"], "answer": "根毛が切れて、水を吸う表面積がへるから", "hint": "根の、いちばん細くて切れやすい部分は？", "good": "根毛はとても細い。切れると、水を吸う力が急に落ちる。" }], "write": { "q": "植え替え時に根の土をゴシゴシ洗い流すと枯れることがある。理由は？", "a": "細くもろい根毛が切れてしまい、水を吸収する表面積が急激に減るから。" } }
     },
     "communication_gallery": {
       "prompt": "表面積の利点を、自分の選んだレンズで一文にしてクラスに共有しよう。"
@@ -1394,9 +1594,9 @@
       ]
     },
     "exercises": {
-      "lv1": { "q": "砂漠の植物（サボテン等）が葉をトゲのように細くする理由は？", "a": "表面積を減らして蒸散を抑え、水分の損失を防ぐため。" },
-      "lv2": { "q": "暗い森の下で生きる植物が、大きな葉を広げる理由は？", "a": "わずかな光をできるだけ多く集めて光合成をするため。" },
-      "lv3": { "q": "あなたの設計した植物が、環境変化（例：6か月間雨なし）に耐えられる理由を構造と機能で説明せよ。", "a": "（生徒のオリジナル設計に対する根拠ある記述）" }
+      "lv1": { "items": [{ "question": "サボテンの葉がとげの形だと、どんなよい点がある？", "options": ["光合成がさかんになる", "表面積が小さく、水が出ていきにくい", "根がのびやすい", "花粉が飛びやすい"], "answer": "表面積が小さく、水が出ていきにくい", "hint": "さばくで、いちばんたりないものは？", "good": "表面積が小さいので、蒸散で失う水が少ない。" }, { "question": "サボテンの太い茎のはたらきは？", "options": ["水をたくわえ、光合成もする", "胞子をつくる", "虫をつかまえる", "空気から水だけを吸う"], "answer": "水をたくわえ、光合成もする", "hint": "葉がとげになった。では、光合成はどこでする？", "good": "緑色の茎が、葉のかわりに光合成をし、水もたくわえる。" }] },
+      "lv2": { "items": [{ "question": "暗い森の下に、大きくうすい葉の植物が多いのはなぜ？", "options": ["風に飛ばされやすくするため", "少ない光を、できるだけ多く受けるのに合うから", "水を早く失うのに合うから", "虫からかくれるのに合うから"], "answer": "少ない光を、できるだけ多く受けるのに合うから", "hint": "森の下で、たりないものは？", "good": "光が少ない所では、広い葉のほうが光を多く受けられる。" }, { "question": "次の植物を、強い光が当たるかわいた場所に植えた。いちばん水を失いやすいのは？", "options": ["葉が小さく、表面がかたい膜でおおわれた植物", "葉が大きく、うすい植物", "葉がとげの植物", "葉が厚く、気孔が少ない植物"], "answer": "葉が大きく、うすい植物", "hint": "蒸散は、どこから起きる？　表面積と気孔で考えよう。", "good": "大きくうすい葉は、森の下では有利。でも、かわいた場所では水を失いやすい。" }] },
+      "lv3": { "items": [{ "question": "6か月間、雨がふらない島で生きる植物を設計する。いちばん長く生きられそうなのは？", "options": ["大きな葉をたくさんつけ、根は浅く短い", "葉は小さく、茎に水をたくわえ、根は広くのびる", "葉は大きく、気孔をいつも開いておく", "葉も茎もうすくして、早く背をのばす"], "answer": "葉は小さく、茎に水をたくわえ、根は広くのびる", "hint": "「失う水をへらす」「たくわえる」「集める」。3つともできるのは？", "good": "失う水をへらし、たくわえ、雨のときに広く集める。つくりがたがいに助け合う設計だ。" }] }
     },
     "communication_gallery": {
       "prompt": "オリジナル植物の設計図とプレゼン英語を投稿し、お互いにコメント・質問し合おう。"
@@ -1458,9 +1658,9 @@
       ]
     },
     "exercises": {
-      "lv1": { "q": "単元全体の基本用語チェック（実技・ワークシート併用）。", "a": "（全14話のLv.1総括）" },
-      "lv2": { "q": "公立入試レベル総合問題（実験データ・計算・分類の融合）。", "a": "（全14話のLv.2総括）" },
-      "lv3": { "q": "難関私立レベル総合記述（科学的根拠に基づく反証と説明）。", "a": "（全14話のLv.3総括）" }
+      "lv1": { "items": [{ "question": "種子でふえる植物は？（あてはまるものを全部）", "options": ["マツ", "スギゴケ", "アブラナ", "イヌワラビ", "トウモロコシ"], "answers": ["マツ", "アブラナ", "トウモロコシ"], "hint": "胞子でふえる2つを外そう。", "good": "スギゴケはコケ植物、イヌワラビはシダ植物。どちらも胞子でふえる。" }, { "question": "光合成で、デンプンなどといっしょにできる気体は？", "accept": ["酸素", "さんそ"], "hint": "オオカナダモに光を当てると、あわになって出てくる。", "good": "酸素。" }] },
+      "lv2": { "items": [{ "question": "葉の数と大きさをそろえた枝で、水のへった量を調べた。\nA：何もしない 18mL\nB：葉の表にワセリン 14mL\nC：葉の裏にワセリン 6mL\nD：葉を全部取る 2mL\n葉の「裏」から出た水は？", "unit": "mL", "answer": 12, "hint": "裏をふさいだ枝と、何もしない枝の差は？", "good": "18−6＝12。たしかめ：表4＋裏12＋茎2＝18。", "routes": { "4": "4mLは、葉の表から出た水だ。", "6": "6mLは、表と茎から出た水だ。" } }, { "question": "葉脈が平行な植物を、赤い色水にさした。茎を横に切ると、赤い所はどう見える？", "options": ["輪のように並ぶ", "ばらばらに散らばる", "茎のまん中だけ", "茎の外側の皮だけ"], "answer": "ばらばらに散らばる", "hint": "平行な葉脈は、どちらのなかま？　その茎の維管束は？", "good": "単子葉類なので、維管束は散らばっている。その中の道管が赤く染まる。" }] },
+      "lv3": { "items": [{ "question": "「植物は、昼は光合成だけをして、呼吸は夜だけする」という意見に、正しく反対しているのは？", "options": ["植物は、昼も夜も光合成をしている", "昼も呼吸をしている。ただ、光合成で使う二酸化炭素のほうが多いので、呼吸が見えにくい", "植物は、夜も呼吸をしない", "呼吸をするのは根だけで、葉はしない"], "answer": "昼も呼吸をしている。ただ、光合成で使う二酸化炭素のほうが多いので、呼吸が見えにくい", "hint": "光合成には光が必要。呼吸には？", "good": "呼吸は一日中続いている。昼は、光合成の量のほうが大きいので、かくれて見える。" }], "write": { "q": "同じ種類の植物の鉢を2つ用意し、1つは明るい所、もう1つは真っ暗な所に置いた。どちらも、とう明な袋をかぶせておくと、暗い所の袋の中だけ二酸化炭素がふえた。この結果から「明るい所の植物は呼吸をしていない」と言ってよいか。理由も書け。", "a": "言ってよいとはいえない。明るい所でも呼吸で二酸化炭素を出しているが、光合成で使う量のほうが多いと、袋の中の二酸化炭素はふえないから。" } }
     },
     "communication_gallery": {
       "prompt": "15時間の探究で一番気に入った「科学のメガネ」と発見をクラス全体で振り返って共有しよう。"

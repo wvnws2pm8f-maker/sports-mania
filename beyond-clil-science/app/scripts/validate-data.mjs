@@ -25,6 +25,14 @@ const FIELDS = { card: ['label', 'detail'], hint: ['text'], fill_in: ['template'
 const text = (v) => typeof v === 'string' && v.trim() !== ''
 const list = (v) => Array.isArray(v) && v.length > 0 && v.every(text)
 
+// 自動で正誤を判定できる問題か。1つ選ぶ(answer)／全部選ぶ(answers)／言葉(accept)／数(unit)
+const goodQ = (q) => text(q.question) && text(q.hint) && (q.accept ? list(q.accept)
+  : q.options ? list(q.options) && new Set(q.options).size === q.options.length && (q.answers ? list(q.answers) && q.answers.every((a) => q.options.includes(a)) : q.options.includes(q.answer))
+    : text(q.unit) && Number.isFinite(q.answer)) && Object.keys(q.routes || {}).every((k) => k !== String(q.answer) && (!q.options || q.options.includes(k)))
+// 英文の形。空らんの数と、入れる言葉の組が合っているか
+const goodFrame = (words) => (f) => text(f.use) && text(f.example?.en) && text(f.example?.ja) && list(f.slots)
+  && f.slots.every((s, i) => words[s] && f.en.includes(`{${i + 1}}`) && f.ja.includes(`{${i + 1}}`)) && !f.en.includes(`{${f.slots.length + 1}}`)
+
 const dirs = fs.readdirSync(root).filter((d) => fs.existsSync(path.join(root, d, 'episodes.json')))
 for (const dir of dirs) {
   const rel = `${dir}/episodes.json`
@@ -52,7 +60,9 @@ for (const dir of dirs) {
     need(Array.isArray(ids) && ids.length > 0 && ids.every((x) => lensIds.has(x)), 'step4_clil.recommended_lens_ids')
     need(list(e.step4_clil?.recommended_frames), 'step4_clil.recommended_frames')
     need(text(e.step4_clil?.example_output), 'step4_clil.example_output')
-    for (const lv of ['lv1', 'lv2', 'lv3']) need(text(e.exercises?.[lv]?.q) && text(e.exercises?.[lv]?.a), `exercises.${lv}`)
+    for (const lv of ['lv1', 'lv2', 'lv3']) need(Array.isArray(e.exercises?.[lv]?.items) && e.exercises[lv].items.length > 0 && e.exercises[lv].items.every(goodQ), `exercises.${lv}.items（問題と答えの形）`)
+    const wr = e.exercises?.lv3?.write
+    if (wr) need(text(wr.q) && text(wr.a), 'exercises.lv3.write')
     // 教材を深くするための項目（第5章）。無くても動くが、あるときは形式を確かめる
     for (const [v, f] of [[e.grade, 'grade（学年）'], [e.story?.journal || e.story?.failure_note, 'story.journal か failure_note'], [e.story?.mislead, 'story.mislead（わな）'], [e.step3_puzzle?.pair_talk || e.step3_puzzle?.pair_cards, 'step3_puzzle.pair_talk か pair_cards（ペアの活動）'], [e.step4_clil?.word_bank, 'step4_clil.word_bank（単語カード）']]) {
       if (!v) warns.push(`${at}: ${f} がありません`)
@@ -61,11 +71,10 @@ for (const dir of dirs) {
     const bq = e.step1_riddle?.big_question
     if (bq) need(text(bq.question) && text(bq.hint), 'step1_riddle.big_question')
     if (e.step2_plan) need(text(e.step2_plan.question) && text(e.step2_plan.hint), 'step2_plan')
-    if (e.pair_relay) need(e.pair_relay.cards?.length === 2 && e.pair_relay.cards.every((c) => list(c.lineup) && c.lineup.includes(c.plant) && text(c.key)) && e.step2_verification.length === 3, 'pair_relay（カード2枚と、step2_verification 3つ）')
+    if (e.pair_relay) need(e.pair_relay.cards?.length === 2 && e.pair_relay.cards.every((c) => list(c.lineup) && c.lineup.includes(c.plant) && text(c.key)) && e.step2_verification.length === 5 && text(e.closeup?.question) && text(e.closeup?.hint) && list(e.closeup?.rules) && e.explainer, 'pair_relay（カード2枚、step2_verification 5つ、closeup、explainer）')
     if (e.scientist) need(['situation', 'question', 'what_they_did'].every((k) => text(e.scientist[k])), 'scientist')
-    if (e.product) need(text(e.product.title) && text(e.product.test) && Array.isArray(e.product.fields) && e.product.fields.every((f) => text(f.label) && text(f.hint)), 'product')
     const lc = e.step4_clil?.lens_choices
-    if (e.product || lc) need(Array.isArray(lc) && lc.length === 3 && lc.every((l) => lensIds.has(l.lens_id) && text(l.question) && text(l.example) && [...l.starters, ...l.words].every((w) => text(w.en) && text(w.ja))), 'step4_clil.lens_choices（3つ。product を書いたら必要）')
+    if (e.product || lc) need(Array.isArray(lc) && lc.length === 3 && lc.every((l) => lensIds.has(l.lens_id) && text(l.question) && Array.isArray(l.frames) && l.frames.every(goodFrame(l.words)) && Object.values(l.words).every((g) => text(g.title) && g.list.every((w) => text(w.en) && text(w.ja)))), 'step4_clil.lens_choices（3つ。product を書いたら必要）')
     if (e.product) need(text(e.product.poster_title), 'product.poster_title')
     if (e.explainer) need(text(e.explainer.id) && text(e.explainer.title) && list(e.explainer.steps), 'explainer')
     for (const q of e.step3_puzzle?.checks || []) if (q.pictures) need(q.pictures.length === q.options?.length, 'checks.pictures（options と同じ数）')
@@ -75,7 +84,7 @@ for (const dir of dirs) {
     if (e.step4_clil?.word_bank) need(Array.isArray(e.step4_clil.word_bank) && e.step4_clil.word_bank.every((w) => text(w.en) && text(w.ja)), 'step4_clil.word_bank')
     const pr = e.step1_riddle?.prediction
     if (pr) need(text(pr.question) && list(pr.options), 'step1_riddle.prediction')
-    if (e.step3_puzzle?.checks) need(Array.isArray(e.step3_puzzle.checks) && e.step3_puzzle.checks.every((q) => text(q.question) && text(q.hint) && (q.options ? list(q.options) && q.options.includes(q.answer) : text(q.unit) && Number.isFinite(q.answer))), 'step3_puzzle.checks')
+    if (e.step3_puzzle?.checks) need(Array.isArray(e.step3_puzzle.checks) && e.step3_puzzle.checks.every(goodQ), 'step3_puzzle.checks')
     const tb = e.step2_table
     if (tb) {
       need(text(tb.caption) && text(tb.unit) && list(tb.rows), 'step2_table')
