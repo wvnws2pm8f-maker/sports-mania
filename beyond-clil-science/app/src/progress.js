@@ -5,7 +5,7 @@ export const pageOf = (ep, w) => (ep.product?.fields || []).map((f, i) => [f.lab
 
 export function marksOf(ep, w) {
   return [
-    ['やった', filled(w.checks) || !!w.evidence?.trim() || !!w.trouble?.trim()],
+    ['やった', filled(w.checks) || !!w.evidence?.trim() || !!w.trouble?.trim() || !!w.relay?.open],
     ['わかった', !!w.knowOpen],
     ...(ep.product ? [['つくった', pageOf(ep, w).length === ep.product.fields.length]] : []),
     ['つたえた', !!w.en?.trim() || !!w.posted]

@@ -5,6 +5,7 @@ import { Area, FrameBuilder, ImagePicker, Reveal } from './parts.jsx'
 import { Crow, Say } from './Crow.jsx'
 import { Scene } from './Pictures.jsx'
 import { Celebrate, Explain, Quiz, toNumber } from './Quiz.jsx'
+import PairRelay, { Compare, RelayResult } from './PairRelay.jsx'
 import LensWriter from './LensWriter.jsx'
 import { gotPieces } from './progress.js'
 import Gallery from './Gallery.jsx'
@@ -52,7 +53,7 @@ export default function Episode({ unit, ep, stage, store }) {
       </header>
       <main className="wrap stage">
         {stage === 'riddle' && <Riddle {...props} />}
-        {stage === 'field' && <Field {...props} />}
+        {stage === 'field' && (ep.pair_relay ? <PairRelay {...props} /> : <Field {...props} />)}
         {stage === 'logic' && <Logic {...props} />}
         {stage === 'output' && <Output {...props} />}
         {stage === 'gallery' && <Gallery {...props} />}
@@ -200,6 +201,13 @@ function Logic({ unit, ep, work, set, store }) {
       {table?.figure && <img className="figure" src={figureUrl(unit.id, table.figure)} alt={table.figure_alt} />}
       {!story && recall}
       {p.pair_cards && <PairCards cards={p.pair_cards} work={work} set={set} />}
+      {p.before && (
+        <>
+          <RelayResult ep={ep} work={work} />
+          <Area id="before" label={p.before.question} hint={p.before.hint} value={work.before} onChange={(before) => set({ before })} />
+          <section className="journal"><Crow mood="sad" /><div><h2>クロウ教授の失敗メモ</h2><p>{ep.story.failure_note}</p></div></section>
+        </>
+      )}
       {p.checks && <Quiz checks={p.checks} work={work} set={set} store={store} name={story ? '理解の確認' : p.closing ? '錠' : '計算の確認'} />}
       {story && (recall || p.pair_talk) && (
         <details className="more"><summary>自分の記録を見ながら、ペアで話す</summary>
@@ -220,11 +228,17 @@ function Logic({ unit, ep, work, set, store }) {
           {work.predict && <p>最初の予想：{work.predict}</p>}
         </section>
       )}
-      <Area id="reason" rows={6} label={p.closing?.question || '推理メモ'} hint={p.closing?.hint || '日本語でも英語でも、得意な言葉で書いてよい。図や表は紙に描いて、あとで写真を投稿できる。'}
+      {p.closing?.options && (
+        <fieldset className="vote"><legend>{p.closing.question}</legend>
+          {p.closing.options.map((o) => <button key={o} aria-pressed={work.vote === o} onClick={() => set({ vote: o })}>{o}</button>)}
+        </fieldset>
+      )}
+      <Area id="reason" rows={p.closing?.options ? 3 : 6} label={p.closing?.options ? 'そう考えた理由' : p.closing?.question || '推理メモ'} hint={p.closing?.hint || '日本語でも英語でも、得意な言葉で書いてよい。図や表は紙に描いて、あとで写真を投稿できる。'}
         value={work.reason} onChange={(reason) => set({ reason })} />
-      <Reveal label={story ? '答えをとどけて、ガラスを1枚はめる' : p.closing ? '教授の封印を開ける' : '必須知識と照らし合わせる'} locked={locked || !work.reason?.trim()} lockedText={locked ? (story ? '確認を全部終えると開ける。' : '錠を全部開けると、封印が開く。') : story ? '最初の疑問に答えると開ける。' : p.closing ? '最初の謎に答えると開ける。' : '先に推理メモを書くと開ける。'}
+      <Reveal label={story ? '答えをとどけて、ガラスを1枚はめる' : p.closing ? '教授の封印を開ける' : '必須知識と照らし合わせる'} locked={locked || !work.reason?.trim() || (!!p.closing?.options && !work.vote)} lockedText={locked ? (story ? '確認を全部終えると開ける。' : '錠を全部開けると、封印が開く。') : story ? '最初の疑問に答えると開ける。' : p.closing ? '最初の謎に答えると開ける。' : '先に推理メモを書くと開ける。'}
         open={work.knowOpen} onOpen={() => { set({ knowOpen: true }); setParty(true) }}>
-        {ep.explainer && !ep.explainer.in_field && <Explain x={ep.explainer} />}
+        {p.closing?.summary && <Compare c={p.closing} />}
+        {ep.explainer && !ep.explainer.in_field && !ep.explainer.in_product && <Explain x={ep.explainer} />}
         {ep.story?.mislead && <><h3>この回のわな</h3><p>{ep.story.mislead}</p></>}
         <h3>必須知識</h3>
         <ul className="know">{p.key_knowledge.map((k) => <li key={k}>{k}</li>)}</ul>
@@ -279,6 +293,8 @@ function Product({ unit, ep, work, set, store }) {
   return (
     <section className="product">
       <h2>{p.title}</h2>
+      {p.how && <ol className="how">{p.how.map((t) => <li key={t}>{t}</li>)}</ol>}
+      {ep.explainer?.in_product && <details className="more"><summary>ルーペの使い方を、うごく図解で見る</summary><Explain x={ep.explainer} /></details>}
       {past.length > 0 && (
         <details>
           <summary>これまでに作ったページを見る</summary>

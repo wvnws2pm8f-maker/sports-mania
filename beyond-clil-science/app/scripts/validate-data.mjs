@@ -61,6 +61,7 @@ for (const dir of dirs) {
     const bq = e.step1_riddle?.big_question
     if (bq) need(text(bq.question) && text(bq.hint), 'step1_riddle.big_question')
     if (e.step2_plan) need(text(e.step2_plan.question) && text(e.step2_plan.hint), 'step2_plan')
+    if (e.pair_relay) need(e.pair_relay.cards?.length === 2 && e.pair_relay.cards.every((c) => list(c.lineup) && c.lineup.includes(c.plant) && text(c.key)) && e.step2_verification.length === 3, 'pair_relay（カード2枚と、step2_verification 3つ）')
     if (e.scientist) need(['situation', 'question', 'what_they_did'].every((k) => text(e.scientist[k])), 'scientist')
     if (e.product) need(text(e.product.title) && text(e.product.test) && Array.isArray(e.product.fields) && e.product.fields.every((f) => text(f.label) && text(f.hint)), 'product')
     const lc = e.step4_clil?.lens_choices
